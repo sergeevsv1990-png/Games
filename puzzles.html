@@ -2,3271 +2,4709 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#d9edff">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0,
+    maximum-scale=1.0, user-scalable=no"
+>
 
 <title>Волшебные пазлы</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
-
 :root {
-  --blue: #77baff;
-  --pink: #ff9bce;
-  --ink: #65548b;
-  --board: 300px;
-  --gap: 10px;
-  --button: 50px;
-  --picture: 56px;
+    --purple: #8054db;
+    --purple-dark: #6740c5;
+    --purple-light: #eee6ff;
+    --pink: #ff83b5;
+    --yellow: #ffd66b;
+    --green: #52c995;
+    --text: #49386e;
+    --white: #ffffff;
+    --board: #d9dce3;
 }
 
-html {
-  width: 100%;
-  height: 100%;
-  background: #d9edff;
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }
 
 body {
-  margin: 0;
-  width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
-  font-family: system-ui, sans-serif;
-  color: var(--ink);
-  background:
-    radial-gradient(ellipse at 10% 10%, #fff9fc 0, transparent 32%),
-    radial-gradient(ellipse at 90% 70%, #ffe4f5 0, transparent 40%),
-    linear-gradient(160deg, #cceaff, #eee2ff, #ffdcec);
-  text-align: center;
-  overflow-x: hidden;
-  overscroll-behavior: none;
-  user-select: none;
-  -webkit-user-select: none;
-}
+    font-family:
+        "Trebuchet MS",
+        "Arial Rounded MT Bold",
+        Arial,
+        sans-serif;
 
-html:fullscreen,
-html:-webkit-full-screen {
-  background: #d9edff;
-}
+    color: var(--text);
 
-button, a {
-  font: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  border: 0;
-  text-decoration: none;
-  color: var(--ink);
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            #fff5cc 0%,
+            transparent 29%
+        ),
+        radial-gradient(
+            circle at 95% 85%,
+            #ffdff1 0%,
+            transparent 32%
+        ),
+        linear-gradient(
+            145deg,
+            #e3f5ff,
+            #f1e9ff 55%,
+            #fff2f7
+        );
+
+    user-select: none;
+    -webkit-user-select: none;
+    overscroll-behavior: none;
 }
 
 button {
-  transition: transform .15s, box-shadow .2s;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: 0;
+    outline: none;
+    touch-action: manipulation;
 }
 
-button:active, a:active {
-  transform: scale(.91);
+button:focus-visible {
+    outline: 3px solid #9865ee;
+    outline-offset: 3px;
 }
 
-button:focus-visible, a:focus-visible {
-  outline: 4px solid #6554bb;
-  outline-offset: 2px;
+button:active {
+    transform: scale(.95);
 }
 
-button:disabled {
-  opacity: .5;
+button[hidden] {
+    display: none !important;
 }
 
 [hidden] {
-  display: none !important;
+    display: none !important;
 }
 
-/* ФОН */
-
-.sky {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+svg {
+    display: block;
 }
 
-.sky span {
-  position: absolute;
-  animation: floating 5s ease-in-out infinite;
-  opacity: .5;
+.decoration {
+    position: fixed;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .35;
+    font-size: 44px;
+    animation: float 5s ease-in-out infinite;
 }
 
-.sky span:nth-child(2n) {
-  animation-delay: -2s;
+.d1 {
+    top: 12%;
+    left: 5%;
 }
 
-@keyframes floating {
-  0%, 100% {
-    transform: translateY(0) rotate(-5deg);
-  }
-  50% {
-    transform: translateY(-14px) rotate(6deg);
-  }
+.d2 {
+    top: 30%;
+    right: 5%;
+    animation-delay: -2s;
 }
 
-/* ОСНОВНАЯ ОБЛАСТЬ */
-
-.app {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 780px);
-  height: 100vh;
-  height: 100dvh;
-  min-height: 490px;
-  margin: auto;
-  padding: 10px;
-
-  padding-top: max(10px, env(safe-area-inset-top));
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
-  padding-left: max(10px, env(safe-area-inset-left));
-  padding-right: max(10px, env(safe-area-inset-right));
-
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto auto minmax(150px, 1fr) auto;
-  grid-template-areas:
-    "header"
-    "levels"
-    "pictures"
-    "board"
-    "panel";
-  gap: var(--gap);
+.d3 {
+    bottom: 20%;
+    left: 4%;
+    animation-delay: -3s;
 }
+
+.d4 {
+    top: 7%;
+    right: 15%;
+    animation-delay: -1s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-14px) rotate(8deg);
+    }
+}
+
+/* Основное окно игры */
+
+#app {
+    width: min(1100px, 100%);
+    height: 100vh;
+    height: 100dvh;
+    margin: auto;
+    padding: 14px 18px;
+
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Верхняя панель */
 
 .header {
-  grid-area: header;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 7px;
-  min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
-.header-buttons {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.round {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--button);
-  height: var(--button);
-  padding: 0;
-  flex-shrink: 0;
-  border-radius: 18px;
-  font-size: 25px;
-  background: #ffffffee;
-  border: 2px solid white;
-  box-shadow: 0 4px 0 #d5c9ef;
+.logo-icon {
+    font-size: 37px;
+    transform: rotate(-12deg);
 }
 
-.title-wrap {
-  flex: 1;
-  min-width: 0;
+.logo h1 {
+    margin: 0;
+    font-size: clamp(21px, 3.4vw, 34px);
+    font-weight: 900;
+    color: var(--purple-dark);
+    letter-spacing: -.8px;
+    line-height: 1.1;
 }
 
-.title {
-  font-size: clamp(15px, 4.5vw, 25px);
-  font-weight: 900;
-  color: #8262b1;
-  line-height: 1.12;
+.logo small {
+    display: block;
+    color: #9984bb;
+    font-size: 13px;
+    margin-top: 4px;
+    font-weight: 700;
 }
 
-.stars {
-  display: inline-block;
-  margin-top: 4px;
-  padding: 3px 13px;
-  border-radius: 30px;
-  background: #ffffffda;
-  color: #b57a22;
-  font-weight: 900;
-  font-size: 16px;
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-/* ПОЛНОЭКРАННАЯ КНОПКА */
+.icon-button {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: white;
+    font-size: 23px;
 
-.fullscreen-button {
-  background: linear-gradient(145deg, #ffffff, #e8e0ff);
-  color: #8062c5;
+    display: grid;
+    place-items: center;
+
+    border: 2px solid #ffffff;
+    box-shadow:
+        0 4px 0 #dcd2f1,
+        0 5px 14px #694ab414;
+
+    transition:
+        transform .15s,
+        background .2s;
 }
 
-.fullscreen-button svg {
-  width: 27px;
-  height: 27px;
-  display: block;
-  pointer-events: none;
+.icon-button:hover {
+    background: #f8f3ff;
+    transform: translateY(-2px);
 }
 
-.fullscreen-button.active {
-  color: white;
-  background: linear-gradient(135deg, #78bdff, #a58bf7);
-  box-shadow: 0 4px 0 #9075d1;
+.icon-button.active {
+    background: #fff0b2;
+    border-color: #ffdb6c;
+    box-shadow: 0 4px 0 #eec653;
 }
 
-.fullscreen-button .exit-icon {
-  display: none;
+.icon-button:active {
+    transform: translateY(2px);
+    box-shadow: none;
 }
 
-.fullscreen-button.active .enter-icon {
-  display: none;
+/* Панель выбора уровня */
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+
+    background: #ffffffd9;
+    border: 2px solid white;
+    border-radius: 24px;
+
+    box-shadow: 0 6px 20px #7453bd10;
+
+    flex-shrink: 0;
 }
 
-.fullscreen-button.active .exit-icon {
-  display: block;
+#pictures {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 5px 14px 5px 6px;
+    border-radius: 16px;
+
+    background: #f0e9ff;
+    color: var(--purple-dark);
+
+    font-weight: 800;
+    font-size: 15px;
+
+    transition: background .2s;
 }
 
-.toast {
-  position: fixed;
-  z-index: 3000;
-  left: 50%;
-  bottom: max(22px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  background: #65548bf2;
-  color: white;
-  border: 2px solid #ffffffaa;
-  padding: 12px 18px;
-  border-radius: 20px;
-  width: max-content;
-  max-width: 90%;
-  font-size: 15px;
-  font-weight: 750;
-  box-shadow: 0 8px 22px #65499444;
-  pointer-events: none;
+#pictures:hover {
+    background: #e7dcff;
 }
 
-/* УРОВНИ */
+#miniPicture {
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 2px solid white;
+    background: #dcefff;
+    flex-shrink: 0;
+}
+
+#miniPicture svg {
+    width: 100%;
+    height: 100%;
+}
+
+.picture-arrow {
+    font-size: 13px;
+}
 
 .levels {
-  grid-area: levels;
-  display: flex;
-  justify-content: center;
-  gap: 9px;
-  min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 
 .level {
-  flex: 1;
-  max-width: 165px;
-  min-width: 0;
-  min-height: 46px;
-  padding: 4px;
-  border-radius: 17px;
-  background: #ffffffdc;
-  border: 3px solid white;
-  box-shadow: 0 4px 0 #d7c9ed;
-  font-size: clamp(15px, 4.5vw, 21px);
-  font-weight: 900;
-  white-space: nowrap;
+    background: #f0ebfa;
+    color: #846cae;
+    padding: 10px 20px;
+    font-weight: 900;
+    font-size: 18px;
+    border-radius: 15px;
+    transition: all .2s;
+}
+
+.level:hover {
+    background: #e5d9fd;
 }
 
 .level.active {
-  background: linear-gradient(135deg, #76bcff, #a28af7);
-  color: white;
-  box-shadow: 0 4px 0 #8971d0;
+    background: linear-gradient(
+        145deg,
+        #ab83fa,
+        #8054db
+    );
+
+    color: white;
+    box-shadow: 0 4px 0 #6841c0;
 }
 
-/* КАРТИНКИ */
-
-.pictures {
-  grid-area: pictures;
-  display: flex;
-  overflow-x: auto;
-  overflow-y: hidden;
-  gap: 9px;
-  min-width: 0;
-  padding: 5px 5px 8px;
-  scrollbar-width: none;
-  scroll-snap-type: x proximity;
-  touch-action: pan-x;
+.progress-box {
+    min-width: 125px;
 }
 
-.pictures::-webkit-scrollbar {
-  display: none;
-}
-
-.picture {
-  flex: 0 0 var(--picture);
-  height: var(--picture);
-  border-radius: 17px;
-  background: #ffffffdc;
-  border: 3px solid white;
-  padding: 2px;
-  overflow: hidden;
-  box-shadow: 0 4px 0 #d8cbea;
-  scroll-snap-align: center;
-}
-
-.picture:first-child {
-  margin-left: auto;
-}
-
-.picture:last-child {
-  margin-right: auto;
-}
-
-.picture svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 11px;
-  pointer-events: none;
-}
-
-.picture.active {
-  border-color: #ff72ba;
-  background: #fff1f9;
-  box-shadow: 0 4px 0 #f795c5;
-  transform: translateY(-2px);
-}
-
-/* ИГРОВОЕ ПОЛЕ */
-
-.board-space {
-  grid-area: board;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding: 3px 3px 9px;
-}
-
-.board-wrap {
-  width: var(--board);
-  height: var(--board);
-  flex-shrink: 0;
-  position: relative;
-}
-
-.board {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  display: grid;
-  background: white;
-  border: 6px solid white;
-  border-radius: 25px;
-  overflow: hidden;
-  box-shadow:
-    0 7px 0 #c7b5ec,
-    0 15px 25px #74539928;
-}
-
-.cell {
-  position: relative;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  background: #fff;
-}
-
-.cell svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  opacity: .32;
-  pointer-events: none;
-}
-
-.cell:not(.filled)::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.5px dashed #a596cf99;
-  pointer-events: none;
-}
-
-.cell.hint {
-  background: #fff4b6;
-}
-
-.cell.hint::after {
-  border: 3px dashed #ffac30;
-}
-
-.cell.near::after {
-  border: 4px solid #54d99e;
-  background: #b5ffcb40;
-}
-
-.cell.filled svg {
-  opacity: 1;
-  animation: install .35s ease-out;
-}
-
-@keyframes install {
-  0% { transform: scale(.70); }
-  65% { transform: scale(1.06); }
-  100% { transform: scale(1); }
-}
-
-.board.complete {
-  animation: celebrate .7s ease-in-out;
-}
-
-@keyframes celebrate {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.025); }
-}
-
-/* ПАНЕЛЬ ИГРЫ */
-
-.panel {
-  grid-area: panel;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-width: 0;
-  min-height: 0;
-}
-
-.progress {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
-  font-size: 19px;
-  font-weight: 900;
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 6px;
 }
 
 .progress-track {
-  width: 42%;
-  max-width: 250px;
-  height: 14px;
-  background: #ffffffda;
-  border: 2px solid white;
-  border-radius: 20px;
-  overflow: hidden;
+    height: 12px;
+    background: #eee7fa;
+    overflow: hidden;
+    border-radius: 20px;
 }
 
-.progress-fill {
-  width: 0;
-  height: 100%;
-  border-radius: 20px;
-  background: linear-gradient(90deg, #ff87bf, #ac91ff, #73c5ff);
-  transition: width .3s;
+#progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(
+        90deg,
+        #5cd6aa,
+        #9be479
+    );
+    border-radius: 20px;
+    transition: width .35s;
 }
 
-/* ЛОТОК */
+/* Игровое поле */
 
-.tray {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  padding: 9px;
-  width: min(100%, 52vh, 540px);
-  width: min(100%, 52dvh, 540px);
-  border: 3px solid #ffffffdc;
-  border-radius: 23px;
-  background: #ffffff75;
-  box-shadow: 0 6px 0 #d7c5ed;
+.game-area {
+    flex: 1;
+    min-height: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+}
+
+.board-frame {
+    background: #ffffff;
+    border-radius: 29px;
+
+    padding: 12px;
+
+    box-shadow:
+        0 8px 0 #d6c9ef,
+        0 15px 35px #7253ac23;
+
+    position: relative;
+
+    width: 100px;
+    height: 100px;
+
+    flex-shrink: 0;
+}
+
+#board {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 19px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #e1e3e9,
+            #d3d5dd
+        );
+
+    overflow: hidden;
+    position: relative;
+
+    box-shadow: inset 0 3px 8px #66687b25;
+
+    touch-action: none;
+}
+
+#board svg {
+    width: 100%;
+    height: 100%;
 }
 
 .slot {
-  width: 100%;
-  aspect-ratio: 1;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 15px;
-  background: #e4dafa80;
-  position: relative;
+    stroke: #a8acb7;
+    stroke-width: 2.3;
+    stroke-linejoin: round;
+
+    transition:
+        fill .2s,
+        stroke .2s;
+
+    cursor: pointer;
 }
 
-.slot.empty::after {
-  content: "♡";
-  position: absolute;
-  color: #ffffffcc;
-  font-size: 32px;
+.slot.target {
+    fill: #d8c7f5 !important;
+    stroke: #9a6be4;
+    stroke-width: 4;
+}
+
+.slot.wrong {
+    fill: #ffc9d2 !important;
+    stroke: #f47791;
+}
+
+.placed-piece {
+    animation: installPiece .3s ease-out;
+    pointer-events: none;
+}
+
+@keyframes installPiece {
+    from {
+        opacity: .25;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+#board.complete .piece-edge {
+    opacity: 0;
+}
+
+#board.complete {
+    animation: boardWin .6s ease;
+}
+
+@keyframes boardWin {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.035);
+    }
+}
+
+/* Лента деталей */
+
+.tray-panel {
+    flex-shrink: 0;
+
+    background: #ffffffed;
+    border: 2px solid white;
+    border-radius: 26px;
+
+    padding: 10px 14px 8px;
+
+    box-shadow:
+        0 5px 0 #dfd4f1,
+        0 10px 25px #704ca916;
+}
+
+.tray-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 6px;
+    margin-bottom: 5px;
+}
+
+.tray-title {
+    font-size: 16px;
+    font-weight: 900;
+    color: #7452bd;
+    white-space: nowrap;
+}
+
+.tray-help {
+    font-size: 13px;
+    font-weight: 700;
+    color: #a18cbb;
+    text-align: right;
+}
+
+.tray-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.tray-arrow {
+    width: 38px;
+    height: 65px;
+    flex-shrink: 0;
+
+    background: #f0e9fc;
+    color: #986add;
+
+    border-radius: 14px;
+    font-size: 30px;
+    font-weight: 900;
+
+    display: grid;
+    place-items: center;
+
+    transition: background .2s;
+}
+
+.tray-arrow:hover {
+    background: #e4d6fb;
+}
+
+.tray-arrow:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+#tray {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 10px;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 132px;
+    padding: 7px 5px 10px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c8aaf1 #f0eafd;
+
+    overscroll-behavior-x: contain;
+
+    touch-action: none;
+    -webkit-overflow-scrolling: touch;
+
+    cursor: grab;
+
+    scroll-behavior: auto;
+}
+
+#tray::-webkit-scrollbar {
+    height: 8px;
+}
+
+#tray::-webkit-scrollbar-track {
+    background: #f0eafd;
+    border-radius: 20px;
+}
+
+#tray::-webkit-scrollbar-thumb {
+    background: #c9acee;
+    border-radius: 20px;
+}
+
+#tray::-webkit-scrollbar-thumb:hover {
+    background: #af87e2;
+}
+
+#tray.scrolling {
+    cursor: grabbing;
 }
 
 .piece {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 0;
-  background: white;
-  border: 3px solid white;
-  border-radius: 15px;
-  overflow: hidden;
-  touch-action: none;
-  cursor: grab;
-  box-shadow: 0 4px 7px #6a529a35;
-  animation: appear .3s ease-out;
+    position: relative;
+
+    flex: 0 0 auto;
+
+    width: 110px;
+    height: 110px;
+
+    padding: 4px;
+    border: 2px solid #eee6fb;
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fdfbff,
+            #f5f0ff
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: grab;
+    touch-action: none;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        box-shadow .2s;
 }
 
 .piece svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    filter:
+        drop-shadow(
+            0px 3px 2px
+            rgba(60, 40, 95, .22)
+        );
+}
+
+.piece:hover {
+    background: #ede2ff;
+    border-color: #d2b7fa;
+}
+
+.piece.selected {
+    background: #fff1b8;
+    border-color: #ffcc54;
+    box-shadow:
+        0 0 0 3px #ffe49a80;
 }
 
 .piece.dragging {
-  opacity: .2;
+    opacity: .2;
 }
 
 .piece:active {
-  transform: none;
+    transform: none;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: scale(.5);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
+.empty-tray {
+    width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-.ghost {
-  position: fixed;
-  z-index: 1000;
-  pointer-events: none;
-  overflow: hidden;
-  border: 3px solid white;
-  border-radius: 13px;
-  background: white;
-  box-shadow: 0 12px 30px #58407a55;
-  transform: translate(-50%, -50%);
-}
-
-.ghost svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* КНОПКИ */
-
-.actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  padding-top: 3px;
-  padding-bottom: 4px;
-}
-
-.action {
-  min-height: 48px;
-  min-width: 65px;
-  border-radius: 18px;
-  padding: 8px 18px;
-  background: white;
-  font-size: 22px;
-  font-weight: 900;
-  box-shadow: 0 5px 0 #cdbce8;
-}
-
-/* ПОБЕДА */
-
-.winner {
-  width: min(100%, 440px);
-  padding: 12px 10px 16px;
-  background: #ffffffed;
-  border: 3px solid white;
-  border-radius: 25px;
-  box-shadow: 0 7px 0 #d3bde9;
-  animation: appear .5s ease;
-}
-
-.winner-stars {
-  font-size: 33px;
-}
-
-.praise {
-  font-size: 20px;
-  line-height: 1.2;
-  font-weight: 900;
-  color: #b5559c;
-  margin: 7px 0 12px;
-}
-
-.next {
-  background: linear-gradient(135deg, #ff8fc7, #ae8cf5);
-  color: white;
-  font-size: 18px;
-}
-
-/* ЭФФЕКТЫ */
-
-.effects-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.effect {
-  position: absolute;
-  pointer-events: none;
-  animation: fly 1.1s ease-out forwards;
-}
-
-@keyframes fly {
-  from {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(.6);
-  }
-  to {
-    opacity: 0;
-    transform:
-      translate(calc(-50% + var(--dx)), var(--dy))
-      rotate(var(--turn))
-      scale(1.3);
-  }
-}
-
-.confetti {
-  position: absolute;
-  top: -40px;
-  pointer-events: none;
-  animation: fall linear forwards;
-}
-
-@keyframes fall {
-  from {
-    transform: translateY(-40px) rotate(0deg);
-    opacity: 1;
-  }
-  to {
-    transform:
-      translate(var(--dx), 115vh)
-      rotate(620deg);
-    opacity: .1;
-  }
-}
-
-/* НЕБОЛЬШИЕ ТЕЛЕФОНЫ */
-
-@media (max-width: 390px) {
-  :root {
-    --button: 42px;
-    --picture: 47px;
-    --gap: 7px;
-  }
-
-  .header,
-  .header-buttons {
-    gap: 5px;
-  }
-
-  .round {
-    font-size: 22px;
-    border-radius: 15px;
-  }
-
-  .title {
-    font-size: 15px;
-  }
-
-  .stars {
-    font-size: 14px;
-    padding: 2px 9px;
-  }
-
-  .level {
-    min-height: 40px;
-    font-size: 16px;
-  }
-
-  .panel {
-    gap: 8px;
-  }
-
-  .action {
-    min-height: 43px;
-  }
-}
-
-@media (max-height: 730px) {
-  :root {
-    --button: 43px;
-    --picture: 46px;
-    --gap: 6px;
-  }
-
-  .app {
-    padding-top: max(6px, env(safe-area-inset-top));
-    padding-bottom: max(8px, env(safe-area-inset-bottom));
-  }
-
-  .level {
-    min-height: 39px;
-  }
-
-  .round {
-    font-size: 22px;
-  }
-
-  .panel {
-    gap: 7px;
-  }
-
-  .progress {
-    font-size: 16px;
-  }
-
-  .action {
-    min-height: 40px;
-    padding: 6px 16px;
-    font-size: 19px;
-  }
-
-  .winner {
-    padding: 8px 8px 12px;
-  }
-
-  .winner-stars {
-    font-size: 26px;
-  }
-
-  .praise {
-    font-size: 17px;
-    margin: 5px 0 8px;
-  }
-}
-
-/* БОЛЬШИЕ ПЛАНШЕТЫ */
-
-@media (min-width: 700px) and (orientation: portrait) {
-  :root {
-    --button: 58px;
-    --picture: 72px;
-    --gap: 13px;
-  }
-
-  .title {
-    font-size: 28px;
-  }
-
-  .level {
-    min-height: 54px;
-    max-width: 200px;
-  }
-
-  .action {
-    min-width: 85px;
-    min-height: 56px;
-    font-size: 25px;
-  }
-}
-
-/* ГОРИЗОНТАЛЬНЫЙ РЕЖИМ И КОМПЬЮТЕР */
-
-@media (orientation: landscape) and (min-width: 560px) {
-  .app {
-    width: min(100%, 1550px);
-    min-height: 320px;
-    grid-template-columns: minmax(0, 1.35fr) minmax(235px, 1fr);
-    grid-template-rows: auto auto minmax(0, 1fr);
-    grid-template-areas:
-      "header levels"
-      "board pictures"
-      "board panel";
-    column-gap: clamp(12px, 3vw, 45px);
-  }
-
-  .header {
-    padding: 0 4px;
-  }
-
-  .levels {
-    align-self: center;
-  }
-
-  .level {
-    max-width: 180px;
-  }
-
-  .pictures {
-    align-self: center;
-  }
-
-  .panel {
-    gap: clamp(8px, 2vh, 22px);
-  }
-
-  .tray {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, 48vh, 460px);
-    width: min(100%, 48dvh, 460px);
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .board {
-    border-radius: 29px;
-    border-width: 7px;
-  }
-
-  .progress {
-    font-size: 22px;
-  }
-
-  .action {
-    min-width: 78px;
-  }
-}
-
-/* ТЕЛЕФОН В ГОРИЗОНТАЛЬНОМ ПОЛОЖЕНИИ */
-
-@media (orientation: landscape) and (max-height: 600px)
-       and (min-width: 560px) {
-  :root {
-    --button: 39px;
-    --picture: 43px;
-    --gap: 5px;
-  }
-
-  .app {
-    min-height: 280px;
-    padding-top: max(5px, env(safe-area-inset-top));
-    padding-bottom: max(7px, env(safe-area-inset-bottom));
-    column-gap: 12px;
-    grid-template-columns: minmax(0, 1fr) minmax(235px, 1fr);
-  }
-
-  .title {
-    font-size: 16px;
-  }
-
-  .stars {
-    font-size: 13px;
-    margin-top: 2px;
-    padding: 1px 8px;
-  }
-
-  .round {
+    color: #51b889;
     font-size: 20px;
+    font-weight: 900;
+    min-height: 90px;
+}
+
+/* Перетаскиваемая деталь */
+
+#dragGhost {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+
+    left: 0;
+    top: 0;
+
+    filter:
+        drop-shadow(
+            0 8px 8px
+            rgba(42, 30, 70, .3)
+        );
+
+    will-change: transform;
+}
+
+#dragGhost svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Уведомления */
+
+#toast {
+    position: fixed;
+    z-index: 1100;
+
+    left: 50%;
+    top: 15%;
+
+    padding: 14px 25px;
+
+    background: white;
+    border-radius: 20px;
+
+    box-shadow: 0 8px 30px #58428525;
+
+    font-size: 17px;
+    font-weight: 900;
+
+    color: #7052ad;
+
+    pointer-events: none;
+
+    opacity: 0;
+    transform: translate(-50%, -15px);
+
+    transition:
+        opacity .2s,
+        transform .2s;
+
+    white-space: nowrap;
+}
+
+#toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Модальные окна */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+
+    background: #49336c60;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    animation: fadeIn .2s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+
+    border-radius: 32px;
+    padding: 24px;
+
+    width: min(680px, 100%);
+    max-height: 95vh;
+    max-height: 95dvh;
+
+    overflow: auto;
+
+    box-shadow:
+        0 12px 0 #d6c3f5,
+        0 24px 70px #38215c40;
+
+    animation: modalIn .3s ease-out;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    color: #7448cc;
+    font-size: 26px;
+}
+
+.close-button {
+    width: 42px;
+    height: 42px;
+
     border-radius: 14px;
-  }
+    background: #f0eafb;
+    color: #8f6bcc;
 
-  .fullscreen-button svg {
-    width: 23px;
-    height: 23px;
-  }
-
-  .level {
-    font-size: 15px;
-    min-height: 36px;
-    border-radius: 13px;
-  }
-
-  .levels,
-  .pictures {
-    gap: 6px;
-  }
-
-  .picture {
-    border-radius: 13px;
-  }
-
-  .tray {
-    width: min(100%, 95vh, 500px);
-    width: min(100%, 95dvh, 500px);
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px;
-    padding: 6px;
-    border-radius: 17px;
-  }
-
-  .piece,
-  .slot {
-    border-radius: 10px;
-  }
-
-  .piece {
-    border-width: 2px;
-  }
-
-  .panel {
-    gap: 8px;
-  }
-
-  .action {
-    min-height: 36px;
-    min-width: 55px;
-    font-size: 18px;
-    padding: 5px 13px;
-    border-radius: 13px;
-  }
-
-  .progress {
-    font-size: 16px;
-  }
-
-  .winner {
-    padding: 5px 8px 9px;
-    border-radius: 18px;
-  }
-
-  .winner-stars {
-    font-size: 22px;
-  }
-
-  .praise {
-    font-size: 15px;
-    margin: 3px 0 6px;
-  }
-
-  .board {
-    border-width: 4px;
-    border-radius: 19px;
-  }
+    font-size: 25px;
+    font-weight: 900;
+    flex-shrink: 0;
 }
 
-/* ОЧЕНЬ НИЗКИЙ ЭКРАН */
+#pictureGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
 
-@media (orientation: landscape) and (max-height: 350px)
-       and (min-width: 560px) {
-  :root {
-    --button: 35px;
-    --picture: 36px;
-    --gap: 4px;
-  }
+.picture-card {
+    background: #f6f1ff;
+    padding: 7px;
+    border: 3px solid transparent;
+    border-radius: 20px;
 
-  .panel {
-    gap: 5px;
-  }
+    transition:
+        transform .2s,
+        border-color .2s;
+}
 
-  .tray {
-    width: min(100%, 78vh);
-    width: min(100%, 78dvh);
-  }
+.picture-card:hover {
+    transform: translateY(-4px);
+    border-color: #c6a6fb;
+}
 
-  .winner-stars {
-    display: none;
-  }
+.picture-card.active {
+    border-color: #9865e5;
+    background: #e9dfff;
+}
 
-  .title {
+.picture-card svg {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.picture-card span {
+    display: block;
+    margin: 9px 0 4px;
     font-size: 14px;
-  }
-
-  .action {
-    min-height: 33px;
-    font-size: 16px;
-  }
+    font-weight: 800;
 }
 
-/* РЕЗЕРВНОЕ РАЗВОРАЧИВАНИЕ */
+/* Окно победы */
 
-html.pseudo-fullscreen,
-html.pseudo-fullscreen body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
+.win-content {
+    max-width: 430px;
+    text-align: center;
 }
 
-html.pseudo-fullscreen .app {
-  width: 100%;
-  max-width: none;
+.win-stars {
+    font-size: 48px;
+    letter-spacing: 4px;
+    animation: stars 1s ease infinite alternate;
 }
 
-html.pseudo-fullscreen body {
-  background:
-    radial-gradient(ellipse at 10% 10%, #fff9fc, transparent 32%),
-    radial-gradient(ellipse at 90% 70%, #ffe4f5, transparent 40%),
-    linear-gradient(160deg, #cceaff, #eee2ff, #ffdcec);
+@keyframes stars {
+    from {
+        transform: scale(.95);
+    }
+
+    to {
+        transform: scale(1.07);
+    }
+}
+
+.win-content h2 {
+    color: #7950cf;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.win-content p {
+    font-weight: 700;
+    color: #9680b8;
+    font-size: 17px;
+}
+
+#winPicture {
+    width: min(200px, 60vw);
+    aspect-ratio: 1;
+    margin: 15px auto;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 6px solid #f0e9ff;
+}
+
+#winPicture svg {
+    width: 100%;
+    height: 100%;
+}
+
+.win-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.big-button {
+    width: 100%;
+    border-radius: 18px;
+    padding: 15px;
+
+    font-size: 19px;
+    font-weight: 900;
+
+    background: linear-gradient(
+        135deg,
+        #ac83f9,
+        #8150de
+    );
+
+    color: white;
+    box-shadow: 0 5px 0 #693dc2;
+}
+
+.big-button.secondary {
+    background: #f1eaff;
+    color: #8056c6;
+    box-shadow: 0 5px 0 #dfd1f5;
+}
+
+/* Конфетти */
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2200;
+    overflow: hidden;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -25px;
+    width: 12px;
+    height: 18px;
+
+    border-radius: 3px;
+
+    animation:
+        confettiFall
+        3s
+        linear
+        forwards;
+}
+
+@keyframes confettiFall {
+    from {
+        transform:
+            translate3d(0, 0, 0)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate3d(
+                var(--drift),
+                110vh,
+                0
+            )
+            rotate(900deg);
+    }
+}
+
+/* Адаптация */
+
+@media (max-width: 700px) {
+
+    #app {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .logo-icon {
+        font-size: 29px;
+    }
+
+    .logo small {
+        display: none;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+    .actions {
+        gap: 5px;
+    }
+
+    .icon-button {
+        width: 41px;
+        height: 41px;
+        border-radius: 13px;
+        font-size: 20px;
+    }
+
+    .controls {
+        padding: 7px;
+        gap: 7px;
+        border-radius: 19px;
+    }
+
+    #pictures {
+        padding: 4px;
+        gap: 5px;
+    }
+
+    #pictureName {
+        display: none;
+    }
+
+    .picture-arrow {
+        margin-right: 4px;
+    }
+
+    #miniPicture {
+        width: 36px;
+        height: 36px;
+    }
+
+    .level {
+        padding: 9px 13px;
+        font-size: 16px;
+    }
+
+    .levels {
+        gap: 5px;
+    }
+
+    .progress-box {
+        min-width: 75px;
+    }
+
+    .progress-label {
+        font-size: 12px;
+    }
+
+    .progress-word {
+        display: none;
+    }
+
+    .progress-track {
+        height: 9px;
+    }
+
+    .board-frame {
+        padding: 9px;
+        border-radius: 23px;
+    }
+
+    #board {
+        border-radius: 15px;
+    }
+
+    .tray-panel {
+        padding: 9px 8px 5px;
+        border-radius: 20px;
+    }
+
+    .tray-title {
+        font-size: 14px;
+    }
+
+    .tray-help {
+        font-size: 11px;
+    }
+
+    .tray-wrapper {
+        gap: 3px;
+    }
+
+    .tray-arrow {
+        width: 29px;
+        height: 55px;
+        font-size: 23px;
+    }
+
+    #tray {
+        min-height: 107px;
+        gap: 8px;
+        padding: 6px 4px 8px;
+    }
+
+    .piece {
+        width: 90px;
+        height: 90px;
+        border-radius: 16px;
+    }
+
+    #pictureGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .modal-content {
+        padding: 17px;
+    }
+
+    .modal-header h2 {
+        font-size: 23px;
+    }
+
+    .decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 410px) {
+
+    .logo {
+        gap: 3px;
+    }
+
+    .logo-icon {
+        font-size: 23px;
+    }
+
+    .logo h1 {
+        font-size: 19px;
+    }
+
+    .icon-button {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+        border-radius: 11px;
+    }
+
+    .level {
+        padding: 9px 10px;
+        font-size: 15px;
+    }
+
+    .progress-box {
+        min-width: 58px;
+    }
+
+    .tray-help {
+        font-size: 10px;
+    }
+
+    .piece {
+        width: 82px;
+        height: 82px;
+    }
+
+    #tray {
+        min-height: 100px;
+    }
+}
+
+@media (max-height: 650px) {
+
+    #app {
+        padding-top: 7px;
+        padding-bottom: 7px;
+        gap: 7px;
+    }
+
+    .logo small {
+        display: none;
+    }
+
+    .logo h1 {
+        font-size: 22px;
+    }
+
+    .logo-icon {
+        font-size: 27px;
+    }
+
+    .icon-button {
+        width: 37px;
+        height: 37px;
+        font-size: 18px;
+    }
+
+    .controls {
+        padding: 5px 8px;
+    }
+
+    #miniPicture {
+        width: 31px;
+        height: 31px;
+    }
+
+    .level {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .piece {
+        width: 76px;
+        height: 76px;
+    }
+
+    #tray {
+        min-height: 91px;
+        padding-top: 3px;
+        padding-bottom: 5px;
+    }
+
+    .tray-panel {
+        padding-top: 6px;
+        padding-bottom: 3px;
+    }
+
+    .tray-header {
+        margin-bottom: 1px;
+    }
+
+    .tray-arrow {
+        height: 46px;
+    }
+
+    .board-frame {
+        padding: 7px;
+    }
+}
+
+@media (max-height: 440px) and (orientation: landscape) {
+
+    #app {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto 1fr;
+        gap: 7px 14px;
+        padding: 8px 14px;
+    }
+
+    .header {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .controls {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .game-area {
+        grid-column: 2;
+        grid-row: 1 / 4;
+        min-width: 0;
+    }
+
+    .tray-panel {
+        grid-column: 1;
+        grid-row: 3;
+        align-self: center;
+        min-width: 0;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    .logo-icon {
+        display: none;
+    }
+
+    .icon-button {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    #pictureName {
+        display: none;
+    }
+
+    .level {
+        padding: 7px 10px;
+        font-size: 14px;
+    }
+
+    .progress-box {
+        min-width: 48px;
+    }
+
+    .progress-word {
+        display: none;
+    }
+
+    .tray-help {
+        display: none;
+    }
+
+    .piece {
+        width: 79px;
+        height: 79px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="sky" aria-hidden="true">
-  <span style="left:4%;top:12%;font-size:38px">☁️</span>
-  <span style="right:3%;top:27%;font-size:28px">✨</span>
-  <span style="left:6%;top:65%;font-size:25px">🩷</span>
-  <span style="right:5%;top:80%;font-size:32px">☁️</span>
-  <span style="left:9%;top:89%;font-size:22px">⭐</span>
-  <span style="right:15%;top:9%;font-size:24px">🌸</span>
-  <span style="left:18%;top:42%;font-size:24px">✨</span>
-</div>
+<div class="decoration d1">⭐</div>
+<div class="decoration d2">🌸</div>
+<div class="decoration d3">✨</div>
+<div class="decoration d4">☁️</div>
 
-<main class="app" id="app">
+<!--
+    Хранилище SVG-рисунков и масок деталей.
+    Не удалять.
+-->
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="0"
+    height="0"
+    aria-hidden="true"
+    style="position:absolute;pointer-events:none"
+>
+    <defs id="svgDefs"></defs>
+</svg>
 
-  <header class="header">
+<main id="app">
 
-    <a href="./index.html"
-       class="round"
-       aria-label="Домой"
-       title="Домой">🏠</a>
+    <header class="header">
 
-    <div class="title-wrap">
-      <div class="title">Волшебные пазлы</div>
+        <div class="logo">
+            <div class="logo-icon">🧩</div>
 
-      <div class="stars">
-        ⭐ <span id="stars">0</span>
-      </div>
-    </div>
+            <div>
+                <h1>Волшебные пазлы</h1>
+                <small>Собирай, играй и удивляйся!</small>
+            </div>
+        </div>
 
-    <div class="header-buttons">
+        <div class="actions">
 
-      <button class="round"
-              id="sound"
-              aria-label="Включить или выключить звук"
-              title="Звук">
-        🔊
-      </button>
+            <button
+                class="icon-button"
+                id="sound"
+                title="Включить или выключить звук"
+                aria-label="Звук"
+            >🔊</button>
 
-      <button class="round fullscreen-button"
-              id="fullscreen"
-              aria-label="На весь экран"
-              aria-pressed="false"
-              title="На весь экран">
+            <button
+                class="icon-button"
+                id="hint"
+                title="Показать подсказку"
+                aria-label="Подсказка"
+            >💡</button>
 
-        <svg class="enter-icon"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2.5"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+            <button
+                class="icon-button"
+                id="restart"
+                title="Начать заново"
+                aria-label="Начать заново"
+            >🔄</button>
 
-          <path d="M8 3H3V8"/>
-          <path d="M16 3H21V8"/>
-          <path d="M3 16V21H8"/>
-          <path d="M21 16V21H16"/>
+            <button
+                class="icon-button"
+                id="fullscreen"
+                title="На весь экран"
+                aria-label="Полный экран"
+            >⛶</button>
 
-        </svg>
+        </div>
 
-        <svg class="exit-icon"
-             viewBox="0 0 24 24"
-             fill="none"
-             stroke="currentColor"
-             stroke-width="2.5"
-             stroke-linecap="round"
-             stroke-linejoin="round"
-             aria-hidden="true">
+    </header>
 
-          <path d="M3 8H8V3"/>
-          <path d="M21 8H16V3"/>
-          <path d="M8 21V16H3"/>
-          <path d="M16 21V16H21"/>
+    <section class="controls">
 
-        </svg>
+        <button id="pictures" title="Выбрать рисунок">
 
-      </button>
+            <div id="miniPicture"></div>
 
-    </div>
+            <span id="pictureName">
+                Рисунок
+            </span>
 
-  </header>
+            <span class="picture-arrow">▼</span>
 
-  <div class="levels">
+        </button>
 
-    <button class="level active" data-size="2">
-      🌸 2×2
-    </button>
+        <div class="levels">
 
-    <button class="level" data-size="3">
-      ⭐ 3×3
-    </button>
+            <button class="level active" data-level="2">
+                2×2
+            </button>
 
-    <button class="level" data-size="4">
-      👑 4×4
-    </button>
+            <button class="level" data-level="3">
+                3×3
+            </button>
 
-  </div>
+            <button class="level" data-level="4">
+                4×4
+            </button>
 
-  <div class="pictures" id="pictures"></div>
+        </div>
 
-  <div class="board-space" id="boardSpace">
+        <div class="progress-box">
 
-    <div class="board-wrap">
+            <div class="progress-label">
 
-      <div class="board"
-           id="board"
-           aria-label="Полотно для пазлов">
-      </div>
+                <span class="progress-word">Собрано</span>
 
-    </div>
+                <span id="counter">0 / 4</span>
 
-  </div>
+            </div>
 
-  <div class="panel">
+            <div class="progress-track">
+                <div id="progress"></div>
+            </div>
 
-    <div class="progress">
-
-      <span id="counter">🧩 0 / 4</span>
-
-      <div class="progress-track">
-        <div class="progress-fill" id="fill"></div>
-      </div>
-
-    </div>
-
-    <div class="tray" id="tray"></div>
-
-    <section class="winner" id="winner" hidden>
-
-      <div class="winner-stars">🌟 👑 🌟</div>
-
-      <div class="praise"
-           id="praise"
-           aria-live="polite">
-        Молодец!
-      </div>
-
-      <button class="action"
-              id="repeat"
-              aria-label="Повторить похвалу">
-        🔊
-      </button>
-
-      <button class="action next" id="next">
-        Дальше ➜
-      </button>
+        </div>
 
     </section>
 
-    <div class="actions">
+    <section class="game-area" id="gameArea">
 
-      <button class="action"
-              id="restart"
-              title="Собрать заново"
-              aria-label="Собрать заново">
-        🔄
-      </button>
+        <div class="board-frame" id="boardFrame">
 
-      <button class="action"
-              id="hint"
-              title="Подсказка"
-              aria-label="Показать подсказку">
-        💡
-      </button>
+            <div
+                id="board"
+                aria-label="Игровое поле"
+            ></div>
 
-    </div>
+        </div>
 
-  </div>
+    </section>
+
+    <section class="tray-panel">
+
+        <div class="tray-header">
+
+            <div class="tray-title">
+                🧩 Детали пазла
+            </div>
+
+            <div class="tray-help">
+                Листай ленту и перетаскивай детали
+            </div>
+
+        </div>
+
+        <div class="tray-wrapper">
+
+            <button
+                class="tray-arrow"
+                id="trayLeft"
+                aria-label="Прокрутить влево"
+            >‹</button>
+
+            <div id="tray"></div>
+
+            <button
+                class="tray-arrow"
+                id="trayRight"
+                aria-label="Прокрутить вправо"
+            >›</button>
+
+        </div>
+
+    </section>
 
 </main>
 
-<div class="effects-layer"
-     id="effectsLayer"
-     aria-hidden="true"></div>
+<!-- Перетаскиваемая деталь -->
 
-<div class="toast"
-     id="toast"
-     role="status"
-     hidden></div>
+<div id="dragGhost" hidden></div>
+
+<!-- Уведомление -->
+
+<div id="toast" aria-live="polite"></div>
+
+<!-- Выбор рисунков -->
+
+<div
+    class="modal"
+    id="picturesModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Выбор рисунка"
+    hidden
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>🎨 Выбери рисунок</h2>
+
+            <button
+                class="close-button"
+                id="closePictures"
+                aria-label="Закрыть"
+            >×</button>
+
+        </div>
+
+        <div id="pictureGrid"></div>
+
+    </div>
+
+</div>
+
+<!-- Победа -->
+
+<div
+    class="modal"
+    id="winModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Победа"
+    hidden
+>
+
+    <div class="modal-content win-content">
+
+        <div class="win-stars">⭐⭐⭐</div>
+
+        <h2>Молодец!</h2>
+
+        <p>Ты собрал весь пазл!</p>
+
+        <div id="winPicture"></div>
+
+        <div class="win-actions">
+
+            <button
+                class="big-button"
+                id="nextPicture"
+            >
+                Следующий рисунок →
+            </button>
+
+            <button
+                class="big-button secondary"
+                id="playAgain"
+            >
+                Собрать ещё раз
+            </button>
+
+            <button
+                class="big-button secondary"
+                id="choosePicture"
+            >
+                Выбрать рисунок
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="confetti"></div>
 
 <script>
 "use strict";
+
+/* =========================================================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================================================= */
+
+const SIZE = 600;
 
 const $ = id => document.getElementById(id);
 
 const board = $("board");
 const tray = $("tray");
-const pictures = $("pictures");
-const root = document.documentElement;
+const svgDefs = $("svgDefs");
+const dragGhost = $("dragGhost");
 
-let size = 2;
-let selected = 0;
-let placed = 0;
-let queue = [];
-let cells = [];
-let drag = null;
-let completed = false;
-let hintTimer = null;
+let level = 2;
+let pictureIndex = 0;
 
-let stars = 0;
+let pieces = [];
+let placedCount = 0;
+
+let selectedPiece = null;
+let interaction = null;
+
+let hintEnabled = false;
 let soundEnabled = true;
-let lastPraise = "";
-let audioContext = null;
-let currentSpeech = null;
+let completed = false;
 
-let pseudoFullscreen = false;
-let fullscreenBusy = false;
 let toastTimer = null;
-let resizeFrame = null;
+let winTimer = null;
+let audioContext = null;
 
-try {
-  const savedStars = Number(
-    localStorage.getItem("magicPuzzleStars")
-  );
+/* =========================================================
+   ВСПОМОГАТЕЛЬНЫЕ ЭЛЕМЕНТЫ ИЛЛЮСТРАЦИЙ
+========================================================= */
 
-  stars = Number.isFinite(savedStars)
-    ? Math.max(0, Math.floor(savedStars))
-    : 0;
-
-  soundEnabled =
-    localStorage.getItem("magicPuzzleSound") !== "off";
-} catch (error) {}
-
-$("stars").textContent = stars;
-
-function saveSettings() {
-  try {
-    localStorage.setItem(
-      "magicPuzzleStars",
-      String(stars)
-    );
-
-    localStorage.setItem(
-      "magicPuzzleSound",
-      soundEnabled ? "on" : "off"
-    );
-  } catch (error) {}
+function circle(x, y, r, fill) {
+    return `
+        <circle
+            cx="${x}"
+            cy="${y}"
+            r="${r}"
+            fill="${fill}"
+        />
+    `;
 }
 
-/* ========================================
-   АДАПТАЦИЯ РАЗМЕРА ИГРОВОГО ПОЛЯ
-======================================== */
-
-function fitBoard() {
-  const space = $("boardSpace");
-
-  if (!space) return;
-
-  const style = getComputedStyle(space);
-
-  const availableWidth =
-    space.clientWidth -
-    parseFloat(style.paddingLeft) -
-    parseFloat(style.paddingRight);
-
-  const availableHeight =
-    space.clientHeight -
-    parseFloat(style.paddingTop) -
-    parseFloat(style.paddingBottom);
-
-  const maxSize = Math.floor(
-    Math.min(availableWidth, availableHeight)
-  );
-
-  if (maxSize < 40) return;
-
-  root.style.setProperty(
-    "--board",
-    maxSize + "px"
-  );
+function ellipse(x, y, rx, ry, fill) {
+    return `
+        <ellipse
+            cx="${x}"
+            cy="${y}"
+            rx="${rx}"
+            ry="${ry}"
+            fill="${fill}"
+        />
+    `;
 }
 
-function scheduleFit() {
-  if (resizeFrame !== null) {
-    cancelAnimationFrame(resizeFrame);
-  }
-
-  resizeFrame = requestAnimationFrame(() => {
-    resizeFrame = null;
-    fitBoard();
-  });
+function rect(x, y, w, h, fill, radius = 0) {
+    return `
+        <rect
+            x="${x}"
+            y="${y}"
+            width="${w}"
+            height="${h}"
+            rx="${radius}"
+            fill="${fill}"
+        />
+    `;
 }
 
-function handleResize() {
-  cancelDrag();
-  scheduleFit();
+function path(d, fill, extra = "") {
+    return `
+        <path
+            d="${d}"
+            fill="${fill}"
+            ${extra}
+        />
+    `;
 }
 
-if ("ResizeObserver" in window) {
-  const resizeObserver = new ResizeObserver(() => {
-    scheduleFit();
-  });
-
-  resizeObserver.observe($("boardSpace"));
+function group(x, y, scale, content) {
+    return `
+        <g transform="
+            translate(${x} ${y})
+            scale(${scale})
+        ">
+            ${content}
+        </g>
+    `;
 }
-
-window.addEventListener("resize", handleResize);
-
-window.addEventListener("orientationchange", () => {
-  handleResize();
-
-  setTimeout(scheduleFit, 150);
-  setTimeout(scheduleFit, 450);
-});
-
-if (window.visualViewport) {
-  window.visualViewport.addEventListener(
-    "resize",
-    scheduleFit
-  );
-}
-
-/* ========================================
-   ПОЛНОЭКРАННЫЙ РЕЖИМ
-======================================== */
-
-function showToast(text, duration = 2600) {
-  clearTimeout(toastTimer);
-
-  $("toast").textContent = text;
-  $("toast").hidden = false;
-
-  toastTimer = setTimeout(() => {
-    $("toast").hidden = true;
-  }, duration);
-}
-
-function getFullscreenElement() {
-  return (
-    document.fullscreenElement ||
-    document.webkitFullscreenElement ||
-    document.mozFullScreenElement ||
-    document.msFullscreenElement ||
-    null
-  );
-}
-
-function fullscreenIsActive() {
-  return Boolean(
-    getFullscreenElement() || pseudoFullscreen
-  );
-}
-
-function updateFullscreenButton() {
-  const active = fullscreenIsActive();
-  const button = $("fullscreen");
-
-  button.classList.toggle("active", active);
-
-  button.setAttribute(
-    "aria-pressed",
-    String(active)
-  );
-
-  const label = active
-    ? "Выйти из полноэкранного режима"
-    : "На весь экран";
-
-  button.setAttribute("aria-label", label);
-  button.title = label;
-
-  scheduleFit();
-}
-
-function enterPseudoFullscreen() {
-  pseudoFullscreen = true;
-
-  root.classList.add("pseudo-fullscreen");
-
-  window.scrollTo(0, 0);
-
-  updateFullscreenButton();
-
-  showToast(
-    "Игра развёрнута на доступную область экрана. Браузер не разрешил скрыть панели.",
-    3800
-  );
-}
-
-function exitPseudoFullscreen() {
-  pseudoFullscreen = false;
-
-  root.classList.remove("pseudo-fullscreen");
-
-  updateFullscreenButton();
-
-  window.scrollTo(0, 0);
-}
-
-async function toggleFullscreen() {
-  if (fullscreenBusy) return;
-
-  fullscreenBusy = true;
-
-  cancelDrag();
-
-  try {
-    if (getFullscreenElement()) {
-      const exit =
-        document.exitFullscreen ||
-        document.webkitExitFullscreen ||
-        document.mozCancelFullScreen ||
-        document.msExitFullscreen;
-
-      if (exit) {
-        await exit.call(document);
-      }
-
-      exitPseudoFullscreen();
-
-    } else if (pseudoFullscreen) {
-      exitPseudoFullscreen();
-
-    } else {
-      const request =
-        root.requestFullscreen ||
-        root.webkitRequestFullscreen ||
-        root.mozRequestFullScreen ||
-        root.msRequestFullscreen;
-
-      if (!request) {
-        enterPseudoFullscreen();
-        return;
-      }
-
-      try {
-        await request.call(root);
-
-        if (getFullscreenElement()) {
-          pseudoFullscreen = false;
-
-          root.classList.remove(
-            "pseudo-fullscreen"
-          );
-        } else {
-          setTimeout(() => {
-            if (
-              !getFullscreenElement() &&
-              !pseudoFullscreen
-            ) {
-              enterPseudoFullscreen();
-            }
-          }, 450);
-        }
-
-      } catch (error) {
-        enterPseudoFullscreen();
-      }
-    }
-
-  } catch (error) {
-    showToast(
-      "Не удалось изменить режим экрана"
-    );
-
-  } finally {
-    fullscreenBusy = false;
-
-    updateFullscreenButton();
-
-    setTimeout(scheduleFit, 120);
-    setTimeout(scheduleFit, 350);
-  }
-}
-
-function fullscreenChanged() {
-  if (getFullscreenElement()) {
-    pseudoFullscreen = false;
-
-    root.classList.remove(
-      "pseudo-fullscreen"
-    );
-  }
-
-  cancelDrag();
-
-  updateFullscreenButton();
-
-  setTimeout(scheduleFit, 150);
-}
-
-[
-  "fullscreenchange",
-  "webkitfullscreenchange",
-  "mozfullscreenchange",
-  "MSFullscreenChange"
-].forEach(eventName => {
-  document.addEventListener(
-    eventName,
-    fullscreenChanged
-  );
-});
-
-$("fullscreen").addEventListener("click", () => {
-  toggleFullscreen();
-
-  unlockAudio();
-  tone(700, .16, 0, .045);
-  tone(950, .18, .08, .045);
-});
-
-document.addEventListener("keydown", event => {
-  if (
-    event.key === "Escape" &&
-    pseudoFullscreen
-  ) {
-    exitPseudoFullscreen();
-  }
-});
-
-/* ========================================
-   РИСУНКИ
-======================================== */
 
 function cloud(x, y, scale = 1) {
-  return `
-    <g transform="translate(${x} ${y}) scale(${scale})"
-       fill="#ffffff" opacity=".9">
-      <ellipse cx="0" cy="0" rx="36" ry="15"/>
-      <circle cx="-15" cy="-9" r="14"/>
-      <circle cx="7" cy="-15" r="20"/>
-      <circle cx="24" cy="-7" r="13"/>
-    </g>
-  `;
+    return group(x, y, scale, `
+        ${ellipse(0, 0, 72, 28, "#ffffff")}
+        ${circle(-30, -15, 29, "#ffffff")}
+        ${circle(8, -28, 38, "#ffffff")}
+        ${circle(39, -12, 26, "#ffffff")}
+    `);
 }
 
-function flower(x, y, color, scale = 1) {
-  return `
-    <g transform="translate(${x} ${y}) scale(${scale})">
-      <g fill="${color}">
-        <circle cx="0" cy="-9" r="7"/>
-        <circle cx="9" cy="-2" r="7"/>
-        <circle cx="6" cy="8" r="7"/>
-        <circle cx="-6" cy="8" r="7"/>
-        <circle cx="-9" cy="-2" r="7"/>
-      </g>
-      <circle r="5" fill="#ffcf49"/>
-    </g>
-  `;
+function sun(x, y, r = 52) {
+    let rays = "";
+
+    for (let i = 0; i < 12; i++) {
+        rays += `
+            <rect
+                x="-5"
+                y="${-r - 24}"
+                width="10"
+                height="19"
+                rx="5"
+                fill="#ffcc4d"
+                transform="rotate(${i * 30})"
+            />
+        `;
+    }
+
+    return `
+        <g transform="translate(${x} ${y})">
+
+            ${rays}
+
+            ${circle(0, 0, r, "#ffdb55")}
+            ${circle(-16, -5, 5, "#754f35")}
+            ${circle(16, -5, 5, "#754f35")}
+
+            <path
+                d="M -16 12 Q 0 27 16 12"
+                fill="none"
+                stroke="#754f35"
+                stroke-width="5"
+                stroke-linecap="round"
+            />
+
+            ${ellipse(-30, 10, 8, 5, "#ffae6c")}
+            ${ellipse(30, 10, 8, 5, "#ffae6c")}
+
+        </g>
+    `;
 }
 
-function sparkle(x, y, color = "#fff4a3", scale = 1) {
-  return `
-    <path transform="translate(${x} ${y}) scale(${scale})"
-      d="M0 -16 Q3 -3 14 0 Q3 3 0 16
-         Q-3 3 -14 0 Q-3 -3 0 -16Z"
-      fill="${color}"/>
-  `;
+function flower(x, y, scale, color) {
+    let petals = "";
+
+    for (let i = 0; i < 6; i++) {
+        petals += `
+            <ellipse
+                cx="0"
+                cy="-12"
+                rx="8"
+                ry="12"
+                fill="${color}"
+                transform="rotate(${i * 60})"
+            />
+        `;
+    }
+
+    return group(x, y, scale, `
+        <path
+            d="M0 0 Q-6 21 1 38"
+            stroke="#419652"
+            stroke-width="5"
+            fill="none"
+            stroke-linecap="round"
+        />
+
+        <path
+            d="M0 24 Q-26 5 -21 23 Q-15 35 0 28"
+            fill="#53b65e"
+        />
+
+        ${petals}
+
+        ${circle(0, 0, 8, "#ffdc54")}
+    `);
 }
 
-function meadow(sky = "#aaddff") {
-  return `
-    <rect width="400" height="400" fill="${sky}"/>
+function flowers() {
+    const colors = [
+        "#ff799f",
+        "#ffffff",
+        "#c995ff",
+        "#ff9e57",
+        "#fff092"
+    ];
 
-    <circle cx="337" cy="61" r="38" fill="#ffe68d"/>
-    <circle cx="326" cy="51" r="26" fill="#fff1ae"/>
+    let result = "";
 
-    ${cloud(58, 65, 1.25)}
-    ${cloud(258, 35, .8)}
+    for (let i = 0; i < 12; i++) {
+        const x = 24 + i * 51;
+        const y = 495 + (i % 3) * 34;
 
-    <path d="M0 289 Q95 227 208 285
-             Q318 222 400 271 V400 H0Z"
-          fill="#a7dfbb"/>
+        result += flower(
+            x,
+            y,
+            .65 + (i % 3) * .14,
+            colors[i % colors.length]
+        );
+    }
 
-    <path d="M0 325 Q118 274 241 318
-             Q337 280 400 311 V400 H0Z"
-          fill="#85d5a8"/>
-
-    ${flower(35, 329, "#ff98c8")}
-    ${flower(366, 319, "#fff7fc", 1.1)}
-    ${flower(76, 378, "#d1a6ff", .9)}
-    ${flower(321, 369, "#ffabc9", 1.1)}
-    ${flower(155, 381, "#ffffff", .65)}
-    ${flower(245, 368, "#ffdf80", .7)}
-
-    ${sparkle(30, 170, "#ffffff", .7)}
-    ${sparkle(370, 195, "#fff7b0", .9)}
-  `;
+    return result;
 }
 
-function eye(x, y, scale = 1) {
-  return `
-    <g transform="translate(${x} ${y}) scale(${scale})">
-      <ellipse rx="14" ry="18" fill="#493649"/>
-      <circle cx="-4" cy="-6" r="5" fill="white"/>
-      <circle cx="5" cy="6" r="2.6" fill="#d4b8ec"/>
-    </g>
-  `;
+function tree(x, y, scale = 1) {
+    return group(x, y, scale, `
+        ${rect(-14, -85, 28, 110, "#98613d", 10)}
+        ${circle(-35, -90, 45, "#50ae67")}
+        ${circle(35, -90, 45, "#52b972")}
+        ${circle(0, -130, 55, "#68cc77")}
+        ${circle(-10, -80, 47, "#68c765")}
+        ${circle(-30, -126, 8, "#f66e65")}
+        ${circle(32, -101, 8, "#f66e65")}
+        ${circle(-8, -67, 8, "#ff806b")}
+    `);
 }
 
-function bow(x, y, scale = 1) {
-  return `
-    <g transform="translate(${x} ${y}) scale(${scale})"
-       stroke="#df5b9d" stroke-width="3">
-      <path d="M0 0 Q-48 -40 -43 0
-               Q-43 40 0 8Z" fill="#ff94cd"/>
-      <path d="M0 0 Q48 -40 43 0
-               Q43 40 0 8Z" fill="#ff94cd"/>
-      <circle cy="3" r="11" fill="#ffdaeb"/>
-    </g>
-  `;
+function star(x, y, radius, color = "#ffe47b") {
+    const points = [];
+
+    for (let i = 0; i < 10; i++) {
+        const angle = -Math.PI / 2 + i * Math.PI / 5;
+
+        const r = i % 2 === 0
+            ? radius
+            : radius * .46;
+
+        points.push(
+            [
+                x + Math.cos(angle) * r,
+                y + Math.sin(angle) * r
+            ].join(",")
+        );
+    }
+
+    return `
+        <polygon
+            points="${points.join(" ")}"
+            fill="${color}"
+        />
+    `;
 }
 
-function heart(x, y, color, scale = 1) {
-  return `
-    <path transform="translate(${x} ${y}) scale(${scale})"
-      d="M0 15
-         C-46 -11 -13 -37 0 -16
-         C13 -37 46 -11 0 15Z"
-      fill="${color}"/>
-  `;
+function landscape(sky = "#98dfff") {
+    return `
+        ${rect(0, 0, 600, 600, sky)}
+
+        ${sun(100, 98, 47)}
+
+        ${cloud(290, 95, .78)}
+        ${cloud(500, 155, .88)}
+
+        ${path(
+            "M0 385 Q120 260 290 387 Q440 255 600 350 V600 H0Z",
+            "#8fdc80"
+        )}
+
+        ${path(
+            "M0 420 Q145 337 315 420 Q466 350 600 411 V600 H0Z",
+            "#70cd75"
+        )}
+
+        ${path(
+            "M0 490 Q213 435 370 480 Q505 520 600 452 V600 H0Z",
+            "#9be47b"
+        )}
+    `;
 }
 
-/* МОНЯ */
+function eyes(x, y, distance = 54) {
+    return `
+        ${ellipse(x - distance, y, 14, 19, "#43344f")}
+        ${ellipse(x + distance, y, 14, 19, "#43344f")}
 
-function monya() {
-  return `
-    ${meadow("#bce9ff")}
-
-    ${heart(54, 143, "#ff88bc", .75)}
-    ${heart(346, 144, "#eb8dca", .65)}
-
-    <ellipse cx="200" cy="337"
-             rx="112" ry="20" fill="#6fba9580"/>
-
-    <path d="M269 277 Q337 235 316 203
-             Q362 253 286 307Z"
-          fill="#897d80"/>
-
-    <ellipse cx="200" cy="267"
-             rx="93" ry="78" fill="#807881"/>
-
-    <ellipse cx="200" cy="284"
-             rx="59" ry="58" fill="#eec28f"/>
-
-    <ellipse cx="143" cy="330"
-             rx="37" ry="23" fill="#e6b47c"/>
-
-    <ellipse cx="257" cy="330"
-             rx="37" ry="23" fill="#e6b47c"/>
-
-    <path d="M93 149 L95 42
-             Q101 25 125 51 L172 117Z"
-          fill="#73584f"/>
-
-    <path d="M307 149 L305 42
-             Q299 25 275 51 L228 117Z"
-          fill="#73584f"/>
-
-    <path d="M112 112 L110 58 L155 116Z"
-          fill="#f5a4ae"/>
-
-    <path d="M288 112 L290 58 L245 116Z"
-          fill="#f5a4ae"/>
-
-    <ellipse cx="200" cy="167"
-             rx="121" ry="108" fill="#a17a5a"/>
-
-    <path d="M89 126 Q91 63 174 61
-             L202 44 L230 64
-             Q310 70 316 139
-             Q277 112 248 118
-             L200 91 L151 119
-             Q122 106 89 126Z"
-          fill="#706a76"/>
-
-    <path d="M121 119 Q95 149 84 221
-             L106 206 L112 247
-             L139 225 L171 266
-             L200 222 L229 266
-             L261 225 L288 247
-             L294 206 L316 221
-             Q305 149 279 119
-             Q234 143 200 99
-             Q166 143 121 119Z"
-          fill="#e5b37d"/>
-
-    <ellipse cx="149" cy="155"
-             rx="31" ry="34" fill="#f2cb96"/>
-
-    <ellipse cx="251" cy="155"
-             rx="31" ry="34" fill="#f2cb96"/>
-
-    ${eye(150, 157, 1.18)}
-    ${eye(250, 157, 1.18)}
-
-    <ellipse cx="121" cy="191"
-             rx="19" ry="11" fill="#f398a3"/>
-
-    <ellipse cx="279" cy="191"
-             rx="19" ry="11" fill="#f398a3"/>
-
-    <ellipse cx="200" cy="207"
-             rx="54" ry="40" fill="#f8d7ab"/>
-
-    <path d="M183 218 Q200 263 217 218"
-          fill="#ff8ba4"/>
-
-    <path d="M200 202 Q178 226 164 208
-             M200 202 Q222 226 236 208"
-          fill="none" stroke="#664732"
-          stroke-width="5" stroke-linecap="round"/>
-
-    <path d="M180 189 Q200 179 220 189
-             Q215 211 200 211 Q185 211 180 189"
-          fill="#413643"/>
-
-    <ellipse cx="192" cy="189"
-             rx="6" ry="3" fill="#ffffff99"/>
-
-    ${bow(200, 66, 1.05)}
-    ${heart(200, 286, "#ff70af", .8)}
-  `;
+        ${circle(x - distance - 4, y - 7, 5, "#ffffff")}
+        ${circle(x + distance - 4, y - 7, 5, "#ffffff")}
+    `;
 }
 
-/* ЛОШАДКА */
-
-function horse() {
-  return `
-    ${meadow("#d6caff")}
-
-    <ellipse cx="200" cy="344"
-             rx="128" ry="19" fill="#70bc9980"/>
-
-    <path d="M119 219 Q33 178 38 278
-             Q40 334 94 310
-             Q54 282 100 250Z"
-          fill="#ae83ed"/>
-
-    <rect x="108" y="252" width="38" height="89"
-          rx="18" fill="#ef91ba"/>
-
-    <rect x="225" y="252" width="38" height="89"
-          rx="18" fill="#ef91ba"/>
-
-    <rect x="104" y="321" width="46" height="25"
-          rx="12" fill="#a777a5"/>
-
-    <rect x="221" y="321" width="46" height="25"
-          rx="12" fill="#a777a5"/>
-
-    <ellipse cx="185" cy="238"
-             rx="108" ry="72" fill="#ffb5d6"/>
-
-    <path d="M196 231 Q232 136 225 96
-             L294 121 L270 253Z"
-          fill="#ffb5d6"/>
-
-    <path d="M224 91 Q148 114 170 177
-             Q151 218 200 215
-             Q211 169 245 127Z"
-          fill="#ad82ed"/>
-
-    <path d="M232 104 Q208 28 245 46
-             Q269 58 266 106Z"
-          fill="#ffa1cc"/>
-
-    <path d="M275 91 Q296 21 315 55
-             Q327 81 295 114Z"
-          fill="#ffa1cc"/>
-
-    <ellipse cx="274" cy="135"
-             rx="75" ry="76" fill="#ffbad9"/>
-
-    <ellipse cx="297" cy="174"
-             rx="64" ry="42" fill="#ffe1ee"/>
-
-    <path d="M205 116 Q212 43 288 68
-             Q268 103 231 118Z"
-          fill="#b68bf7"/>
-
-    ${eye(257, 128, .9)}
-    ${eye(312, 122, .8)}
-
-    <ellipse cx="280" cy="169"
-             rx="6" ry="8" fill="#b97592"/>
-
-    <ellipse cx="326" cy="166"
-             rx="6" ry="8" fill="#b97592"/>
-
-    <path d="M285 187 Q302 198 321 184"
-          stroke="#ad6688" stroke-width="4"
-          stroke-linecap="round" fill="none"/>
-
-    ${heart(146, 230, "#ffffff", 1)}
-    ${bow(219, 92, .65)}
-    ${sparkle(95, 130)}
-    ${sparkle(355, 247, "#fff6b4", 1.2)}
-  `;
-}
-
-/* ЗАМОК */
-
-function castle() {
-  return `
-    ${meadow("#b7ddff")}
-
-    <path d="M143 400 L178 314
-             H222 L274 400Z"
-          fill="#ffe2b9"/>
-
-    <rect x="72" y="154" width="256" height="170"
-          rx="12" fill="#ffd4ec"
-          stroke="#d493c6" stroke-width="5"/>
-
-    <rect x="145" y="91" width="110" height="206"
-          rx="8" fill="#e7c6ff"
-          stroke="#b48bd7" stroke-width="5"/>
-
-    <path d="M128 104 L200 21 L272 104Z"
-          fill="#8978da"/>
-
-    <path d="M200 25 V5 H243 L224 17 L243 29 H200"
-          fill="#ff71b1"/>
-
-    <rect x="43" y="146" width="80" height="181"
-          rx="8" fill="#ffc0de"
-          stroke="#d78eb3" stroke-width="5"/>
-
-    <rect x="277" y="146" width="80" height="181"
-          rx="8" fill="#ffc0de"
-          stroke="#d78eb3" stroke-width="5"/>
-
-    <path d="M28 153 L83 67 L138 153Z"
-          fill="#7da9f5"/>
-
-    <path d="M262 153 L317 67 L372 153Z"
-          fill="#7da9f5"/>
-
-    <circle cx="83" cy="66" r="10" fill="#ffd35d"/>
-    <circle cx="317" cy="66" r="10" fill="#ffd35d"/>
-
-    <path d="M177 183 V145
-             A23 23 0 0 1 223 145
-             V183Z"
-          fill="#8d79c9" stroke="white" stroke-width="6"/>
-
-    <path d="M65 232 V192
-             A18 18 0 0 1 101 192
-             V232Z"
-          fill="#9579cf" stroke="white" stroke-width="5"/>
-
-    <path d="M299 232 V192
-             A18 18 0 0 1 335 192
-             V232Z"
-          fill="#9579cf" stroke="white" stroke-width="5"/>
-
-    <path d="M154 325 V267
-             A46 46 0 0 1 246 267
-             V325Z"
-          fill="#a675bf" stroke="#fff1c8" stroke-width="7"/>
-
-    <path d="M200 223 V325"
-          stroke="#734f9e" stroke-width="5"/>
-
-    <circle cx="186" cy="282" r="6" fill="#ffdc73"/>
-    <circle cx="214" cy="282" r="6" fill="#ffdc73"/>
-
-    ${heart(200, 205, "#ff72ad", .65)}
-
-    ${flower(118, 335, "#fff", 1)}
-    ${flower(282, 335, "#ff83b8", 1.2)}
-
-    ${sparkle(32, 120)}
-    ${sparkle(365, 101)}
-    ${sparkle(137, 65, "#fff", .8)}
-  `;
-}
-
-/* БАБОЧКА */
-
-function butterfly() {
-  return `
-    ${meadow("#ffdaef")}
-
-    <path d="M190 199
-             C76 -8 -15 101 53 199
-             Q105 264 190 222Z"
-          fill="#b98aff"
-          stroke="#9564db" stroke-width="6"/>
-
-    <path d="M210 199
-             C324 -8 415 101 347 199
-             Q295 264 210 222Z"
-          fill="#7fc8ff"
-          stroke="#6198de" stroke-width="6"/>
-
-    <path d="M190 204
-             C50 177 33 333 130 324
-             Q185 322 190 204Z"
-          fill="#ff9bcd"
-          stroke="#db70b4" stroke-width="6"/>
-
-    <path d="M210 204
-             C350 177 367 333 270 324
-             Q215 322 210 204Z"
-          fill="#ffbb83"
-          stroke="#e69660" stroke-width="6"/>
-
-    <ellipse cx="110" cy="140"
-             rx="39" ry="44" fill="#f6d9ff"/>
-
-    <ellipse cx="290" cy="140"
-             rx="39" ry="44" fill="#dbf4ff"/>
-
-    ${heart(110, 143, "#e282cf", 1.1)}
-    ${heart(290, 143, "#8ca1f2", 1.1)}
-
-    <circle cx="118" cy="259" r="26" fill="#fff0a7"/>
-    <circle cx="282" cy="259" r="26" fill="#fff0a7"/>
-
-    <path d="M187 143 Q168 79 145 91
-             M213 143 Q232 79 255 91"
-          fill="none" stroke="#644d88"
-          stroke-width="6" stroke-linecap="round"/>
-
-    <circle cx="145" cy="91" r="8" fill="#765597"/>
-    <circle cx="255" cy="91" r="8" fill="#765597"/>
-
-    <ellipse cx="200" cy="224"
-             rx="22" ry="76" fill="#8462a6"/>
-
-    <ellipse cx="200" cy="211"
-             rx="22" ry="11" fill="#aa88d5"/>
-
-    <ellipse cx="200" cy="248"
-             rx="20" ry="10" fill="#aa88d5"/>
-
-    <circle cx="200" cy="150" r="40" fill="#f5d3ff"/>
-
-    ${eye(185, 144, .5)}
-    ${eye(215, 144, .5)}
-
-    <path d="M188 162 Q200 176 212 162"
-          stroke="#795186" stroke-width="4"
-          stroke-linecap="round" fill="none"/>
-
-    ${sparkle(69, 227, "#ffffff")}
-    ${sparkle(331, 227, "#ffffff")}
-    ${sparkle(200, 52)}
-  `;
-}
-
-/* КОТЁНОК */
-
-function cat() {
-  return `
-    ${meadow("#cdeeff")}
-
-    <path d="M258 300 Q370 344 350 244
-             Q343 222 327 240
-             Q318 294 271 263"
-          fill="none" stroke="#eea968"
-          stroke-width="29" stroke-linecap="round"/>
-
-    <ellipse cx="200" cy="268"
-             rx="91" ry="79" fill="#ffc588"/>
-
-    <ellipse cx="200" cy="281"
-             rx="57" ry="56" fill="#fff0d4"/>
-
-    <ellipse cx="145" cy="327"
-             rx="37" ry="21" fill="#fff0d4"/>
-
-    <ellipse cx="255" cy="327"
-             rx="37" ry="21" fill="#fff0d4"/>
-
-    <path d="M91 144 L78 48
-             Q76 30 100 42 L167 90Z"
-          fill="#ffbc77"/>
-
-    <path d="M309 144 L322 48
-             Q324 30 300 42 L233 90Z"
-          fill="#ffbc77"/>
-
-    <path d="M108 110 L95 61 L145 100Z"
-          fill="#ff9aa9"/>
-
-    <path d="M292 110 L305 61 L255 100Z"
-          fill="#ff9aa9"/>
-
-    <ellipse cx="200" cy="160"
-             rx="125" ry="102" fill="#ffcb8e"/>
-
-    <path d="M165 66 L177 104
-             M200 59 V101
-             M235 66 L223 104"
-          stroke="#dd9756" stroke-width="10"
-          stroke-linecap="round"/>
-
-    ${eye(149, 151, 1.2)}
-    ${eye(251, 151, 1.2)}
-
-    <ellipse cx="200" cy="201"
-             rx="65" ry="42" fill="#fff0db"/>
-
-    <path d="M188 184 Q200 178 212 184
-             L200 198Z"
-          fill="#ed8da3"/>
-
-    <path d="M200 199 Q182 224 163 204
-             M200 199 Q218 224 237 204"
-          stroke="#895d4b" stroke-width="5"
-          stroke-linecap="round" fill="none"/>
-
-    <path d="M131 187 L55 172
-             M131 201 L48 205
-             M269 187 L345 172
-             M269 201 L352 205"
-          stroke="#a57359" stroke-width="4"
-          stroke-linecap="round"/>
-
-    ${bow(200, 259, .8)}
-    ${heart(67, 273, "#ff90bd", .8)}
-    ${sparkle(335, 110)}
-  `;
-}
-
-/* КОРОНА */
-
-function crown() {
-  return `
-    <rect width="400" height="400" fill="#cbb8ff"/>
-
-    <circle cx="200" cy="200" r="166"
-            fill="#e4d6ff"/>
-
-    <circle cx="200" cy="200" r="139"
-            fill="#f3e6ff"/>
-
-    ${cloud(52, 59, .9)}
-    ${cloud(337, 325, 1.1)}
-
-    ${sparkle(60, 101, "#fff", 1.3)}
-    ${sparkle(339, 80, "#fff", 1.2)}
-    ${sparkle(56, 294, "#fff", 1)}
-    ${sparkle(342, 237, "#fff", 1.2)}
-    ${sparkle(270, 42, "#fff4a3", 1)}
-    ${sparkle(132, 344, "#fff4a3", 1)}
-
-    <path d="M55 124
-             L127 189
-             L200 72
-             L273 189
-             L345 124
-             L307 295
-             L93 295Z"
-          stroke="#da9430"
-          stroke-width="8"
-          stroke-linejoin="round"
-          fill="#ffda63"/>
-
-    <path d="M89 200 L126 230
-             L200 135 L274 230
-             L311 200 L298 261 H102Z"
-          fill="#ffb83d"/>
-
-    <rect x="83" y="260"
-          width="234" height="49" rx="19"
-          fill="#ffdf71"
-          stroke="#df9935" stroke-width="7"/>
-
-    <circle cx="55" cy="123" r="17"
-            fill="#ff83bb" stroke="#fff" stroke-width="5"/>
-
-    <circle cx="200" cy="70" r="20"
-            fill="#88caff" stroke="#fff" stroke-width="5"/>
-
-    <circle cx="345" cy="123" r="17"
-            fill="#ff83bb" stroke="#fff" stroke-width="5"/>
-
-    <path d="M200 162 L232 205
-             L200 243 L168 205Z"
-          fill="#ff70ac"
-          stroke="#fff" stroke-width="6"/>
-
-    <circle cx="124" cy="282" r="11" fill="#8ec9ff"/>
-    <circle cx="162" cy="282" r="11" fill="#ee8fcc"/>
-    <circle cx="200" cy="282" r="11" fill="#ad8af4"/>
-    <circle cx="238" cy="282" r="11" fill="#ee8fcc"/>
-    <circle cx="276" cy="282" r="11" fill="#8ec9ff"/>
-
-    ${heart(200, 355, "#ff8ac5", .8)}
-    ${heart(54, 352, "#ffffff", .6)}
-  `;
-}
-
-/* РАДУГА */
-
-function rainbow() {
-  const colors = [
-    "#ff81a5",
-    "#ffaf6d",
-    "#ffe36e",
-    "#85dfaf",
-    "#80caff",
-    "#888bea",
-    "#ca8aef"
-  ];
-
-  return `
-    ${meadow("#bce9ff")}
-
-    ${colors.map((color, index) => {
-      const radius = 165 - index * 18;
-
-      return `
-        <path d="M${200 - radius} 259
-                 A${radius} ${radius} 0 0 1
-                 ${200 + radius} 259"
-              fill="none"
-              stroke="${color}"
-              stroke-width="19"/>
-      `;
-    }).join("")}
-
-    ${cloud(68, 262, 1.8)}
-    ${cloud(329, 262, 1.8)}
-
-    ${eye(48, 255, .43)}
-    ${eye(85, 255, .43)}
-    ${eye(310, 255, .43)}
-    ${eye(347, 255, .43)}
-
-    <path d="M59 264 Q67 274 75 264
-             M321 264 Q329 274 337 264"
-          stroke="#886990"
-          stroke-width="3" fill="none"/>
-
-    ${heart(200, 232, "#ff82b9", .95)}
-    ${heart(131, 315, "#fff", .7)}
-    ${heart(280, 345, "#ff83b6", .7)}
-
-    ${sparkle(42, 130, "#fff")}
-    ${sparkle(350, 130, "#fff")}
-    ${sparkle(200, 55)}
-  `;
-}
-
-/* ЗАЙЧИК */
-
-function bunny() {
-  return `
-    ${meadow("#ffdaed")}
-
-    <ellipse cx="200" cy="334"
-             rx="110" ry="19" fill="#6dbd9780"/>
-
-    <ellipse cx="151" cy="102"
-             rx="35" ry="89"
-             transform="rotate(-15 151 102)"
-             fill="#fff9f8"
-             stroke="#e7cadf" stroke-width="5"/>
-
-    <ellipse cx="249" cy="102"
-             rx="35" ry="89"
-             transform="rotate(15 249 102)"
-             fill="#fff9f8"
-             stroke="#e7cadf" stroke-width="5"/>
-
-    <ellipse cx="151" cy="95"
-             rx="17" ry="61"
-             transform="rotate(-15 151 95)"
-             fill="#ffb8d4"/>
-
-    <ellipse cx="249" cy="95"
-             rx="17" ry="61"
-             transform="rotate(15 249 95)"
-             fill="#ffb8d4"/>
-
-    <ellipse cx="200" cy="270"
-             rx="83" ry="76"
-             fill="#fff9fb"
-             stroke="#e7cadf" stroke-width="5"/>
-
-    <ellipse cx="200" cy="278"
-             rx="49" ry="50" fill="#ffe1eb"/>
-
-    <ellipse cx="141" cy="331"
-             rx="36" ry="20" fill="#fff9fb"/>
-
-    <ellipse cx="259" cy="331"
-             rx="36" ry="20" fill="#fff9fb"/>
-
-    <ellipse cx="200" cy="172"
-             rx="112" ry="88"
-             fill="#fffafa"
-             stroke="#e7cadf" stroke-width="5"/>
-
-    ${eye(153, 163, .95)}
-    ${eye(247, 163, .95)}
-
-    <ellipse cx="128" cy="191"
-             rx="18" ry="11" fill="#ffb4cb"/>
-
-    <ellipse cx="272" cy="191"
-             rx="18" ry="11" fill="#ffb4cb"/>
-
-    <path d="M188 182 Q200 176 212 182
-             L200 195Z"
-          fill="#e98caa"/>
-
-    <path d="M200 195 Q184 215 168 199
-             M200 195 Q216 215 232 199"
-          stroke="#a27790" stroke-width="4"
-          stroke-linecap="round" fill="none"/>
-
-    ${bow(260, 93, .7)}
-    ${heart(200, 281, "#ff82ba", 1)}
-    ${sparkle(51, 221)}
-    ${sparkle(347, 148)}
-  `;
-}
-
-const artworks = [
-  { name: "Моня", drawing: monya() },
-  { name: "Лошадка", drawing: horse() },
-  { name: "Замок", drawing: castle() },
-  { name: "Бабочка", drawing: butterfly() },
-  { name: "Котёнок", drawing: cat() },
-  { name: "Корона", drawing: crown() },
-  { name: "Радуга", drawing: rainbow() },
-  { name: "Зайчик", drawing: bunny() }
+/* =========================================================
+   8 ВСТРОЕННЫХ РИСУНКОВ
+========================================================= */
+
+const pictures = [
+
+    /* 1. Котёнок */
+
+    {
+        name: "Котёнок",
+
+        art: () => `
+            ${landscape("#a9e3ff")}
+
+            ${tree(80, 405, .85)}
+            ${tree(524, 388, .75)}
+
+            ${ellipse(310, 493, 168, 27, "#5bb363")}
+
+            <path
+                d="
+                    M386 446
+                    C550 500 532 330 466 358
+                    C424 379 471 418 489 393
+                "
+                fill="none"
+                stroke="#ec9146"
+                stroke-width="44"
+                stroke-linecap="round"
+            />
+
+            ${ellipse(300, 401, 105, 117, "#f6a54c")}
+            ${ellipse(300, 414, 70, 86, "#fff0d3")}
+
+            ${ellipse(236, 474, 50, 31, "#ffbd71")}
+            ${ellipse(364, 474, 50, 31, "#ffbd71")}
+
+            ${path(
+                "M172 247 L162 126 Q171 108 190 127 L274 184Z",
+                "#f5a14d"
+            )}
+
+            ${path(
+                "M428 247 L438 126 Q429 108 410 127 L326 184Z",
+                "#f5a14d"
+            )}
+
+            ${path(
+                "M188 204 L184 149 L238 192Z",
+                "#ffacb6"
+            )}
+
+            ${path(
+                "M412 204 L416 149 L362 192Z",
+                "#ffacb6"
+            )}
+
+            ${ellipse(300, 266, 145, 126, "#ffb763")}
+
+            ${path(
+                "M253 149 Q259 194 279 197 L286 143Z",
+                "#e98c40"
+            )}
+
+            ${path(
+                "M286 142 Q296 193 309 190 L320 142Z",
+                "#e98c40"
+            )}
+
+            ${path(
+                "M323 144 Q332 190 344 186 L359 151Z",
+                "#e98c40"
+            )}
+
+            ${ellipse(300, 305, 94, 61, "#fff0d3")}
+
+            ${eyes(300, 254, 55)}
+
+            ${ellipse(204, 286, 22, 12, "#ff9d99")}
+            ${ellipse(396, 286, 22, 12, "#ff9d99")}
+
+            ${path(
+                "M283 284 Q300 273 317 284 Q319 296 300 305 Q281 296 283 284Z",
+                "#d8757f"
+            )}
+
+            <path
+                d="
+                    M300 304
+                    Q283 332 263 310
+                    M300 304
+                    Q317 332 337 310
+                "
+                fill="none"
+                stroke="#845442"
+                stroke-width="5"
+                stroke-linecap="round"
+            />
+
+            <path
+                d="
+                    M237 300 L153 286
+                    M237 315 L149 323
+                    M363 300 L447 286
+                    M363 315 L451 323
+                "
+                fill="none"
+                stroke="#a76e49"
+                stroke-width="4"
+                stroke-linecap="round"
+            />
+
+            ${rect(236, 365, 128, 18, "#ec617f", 9)}
+            ${circle(300, 383, 17, "#ffd548")}
+            ${circle(300, 388, 4, "#b98930")}
+
+            ${flowers()}
+        `
+    },
+
+    /* 2. Домик */
+
+    {
+        name: "Домик",
+
+        art: () => `
+            ${landscape("#9fdfff")}
+
+            ${tree(65, 417, .92)}
+            ${tree(532, 414, 1.03)}
+
+            ${path(
+                "M276 430 Q195 496 202 600 H428 Q342 494 335 430Z",
+                "#f4d49c"
+            )}
+
+            ${rect(155, 237, 290, 225, "#ffe497", 12)}
+
+            ${rect(375, 128, 48, 122, "#bd7257", 5)}
+            ${rect(367, 120, 64, 20, "#a86043", 5)}
+
+            ${path(
+                "M119 255 L286 104 Q300 88 314 104 L483 255 Q488 273 470 276 H130 Q112 272 119 255Z",
+                "#e96368"
+            )}
+
+            ${path(
+                "M154 263 L300 133 L446 263Z",
+                "#ff8c78"
+            )}
+
+            ${circle(300, 206, 35, "#fff3cc")}
+            ${circle(300, 206, 26, "#80d9fb")}
+
+            <path
+                d="M300 180 V232 M274 206 H326"
+                stroke="#ffffff"
+                stroke-width="7"
+            />
+
+            ${rect(262, 328, 76, 134, "#ae704d", 26)}
+            ${rect(274, 349, 52, 110, "#c9865a", 16)}
+            ${circle(320, 404, 7, "#ffe184")}
+
+            ${rect(177, 305, 67, 76, "#ffffff", 9)}
+            ${rect(185, 313, 51, 60, "#85d7f5", 5)}
+
+            ${rect(356, 305, 67, 76, "#ffffff", 9)}
+            ${rect(364, 313, 51, 60, "#85d7f5", 5)}
+
+            <path
+                d="
+                    M210 313 V373
+                    M185 343 H236
+                    M390 313 V373
+                    M364 343 H415
+                "
+                stroke="#ffffff"
+                stroke-width="6"
+            />
+
+            ${rect(170, 380, 82, 12, "#d69761", 6)}
+            ${rect(349, 380, 82, 12, "#d69761", 6)}
+
+            ${flower(190, 370, .65, "#ff77a9")}
+            ${flower(228, 368, .65, "#ff9c65")}
+            ${flower(374, 370, .65, "#fa79b8")}
+            ${flower(406, 369, .65, "#da8dff")}
+
+            ${circle(139, 450, 33, "#4eb867")}
+            ${circle(172, 449, 40, "#65ce70")}
+            ${circle(444, 451, 36, "#56bc65")}
+            ${circle(479, 449, 33, "#6bcc76")}
+
+            ${flowers()}
+        `
+    },
+
+    /* 3. Ракета */
+
+    {
+        name: "Ракета",
+
+        art: () => {
+
+            let stars = "";
+
+            for (let i = 0; i < 45; i++) {
+                const x = (i * 137 + 37) % 600;
+                const y = (i * 83 + 21) % 600;
+
+                stars += star(
+                    x,
+                    y,
+                    3 + (i % 5) * 2,
+                    i % 3 === 0
+                        ? "#ffe78c"
+                        : "#ffffff"
+                );
+            }
+
+            return `
+                ${rect(0, 0, 600, 600, "#36366e")}
+
+                ${circle(480, 120, 105, "#45417f")}
+                ${circle(70, 470, 145, "#41437c")}
+
+                ${stars}
+
+                ${circle(105, 126, 54, "#f1b8ed")}
+                ${circle(92, 105, 12, "#d88ed3")}
+                ${circle(122, 140, 18, "#d88ed3")}
+                ${circle(79, 145, 7, "#d88ed3")}
+
+                <g transform="rotate(-18 490 430)">
+
+                    ${ellipse(490, 430, 103, 28, "#d0975d")}
+                    ${circle(490, 430, 65, "#ffcc79")}
+
+                    <path
+                        d="M388 430 Q489 484 592 430"
+                        stroke="#ffe1a7"
+                        stroke-width="16"
+                        fill="none"
+                    />
+
+                </g>
+
+                <g transform="rotate(18 300 300)">
+
+                    ${path(
+                        "M254 404 Q216 496 300 562 Q383 496 346 404Z",
+                        "#ff833f"
+                    )}
+
+                    ${path(
+                        "M279 402 Q252 482 300 529 Q348 482 321 402Z",
+                        "#ffde67"
+                    )}
+
+                    ${path(
+                        "M245 303 Q142 350 163 462 L261 397Z",
+                        "#f06079"
+                    )}
+
+                    ${path(
+                        "M355 303 Q458 350 437 462 L339 397Z",
+                        "#f06079"
+                    )}
+
+                    ${path(
+                        "M300 58 Q178 175 230 393 Q300 438 370 393 Q422 175 300 58Z",
+                        "#f0f5ff"
+                    )}
+
+                    ${path(
+                        "M300 58 Q354 111 376 191 Q300 217 224 191 Q246 111 300 58Z",
+                        "#ff6c80"
+                    )}
+
+                    ${path(
+                        "M300 58 Q316 196 308 416 Q344 410 370 393 Q422 175 300 58Z",
+                        "#bfcce9",
+                        'opacity=".42"'
+                    )}
+
+                    ${circle(300, 263, 60, "#6b79b2")}
+                    ${circle(300, 263, 47, "#90e1f8")}
+                    ${circle(284, 247, 14, "#e3fbff")}
+
+                    ${rect(232, 382, 136, 32, "#727fb8", 12)}
+
+                </g>
+
+                ${star(467, 245, 24)}
+                ${star(116, 312, 20)}
+                ${star(420, 56, 14)}
+            `;
+        }
+    },
+
+    /* 4. Рыбка */
+
+    {
+        name: "Рыбка",
+
+        art: () => {
+
+            let bubbles = "";
+
+            for (let i = 0; i < 18; i++) {
+                const x = (i * 137 + 38) % 600;
+                const y = (i * 87 + 25) % 500;
+                const r = 5 + (i % 5) * 4;
+
+                bubbles += `
+                    <circle
+                        cx="${x}"
+                        cy="${y}"
+                        r="${r}"
+                        fill="#ffffff"
+                        fill-opacity=".18"
+                        stroke="#c9f7ff"
+                        stroke-width="3"
+                    />
+                `;
+            }
+
+            return `
+                ${rect(0, 0, 600, 600, "#57cbe8")}
+
+                ${path(
+                    "M0 0 H600 V100 Q480 155 332 100 Q170 35 0 118Z",
+                    "#87e2f2"
+                )}
+
+                ${path(
+                    "M0 407 Q150 350 312 425 Q460 485 600 399 V600 H0Z",
+                    "#39b8d5"
+                )}
+
+                ${bubbles}
+
+                ${path(
+                    "M0 500 Q115 436 282 506 Q470 449 600 491 V600 H0Z",
+                    "#ffdf9e"
+                )}
+
+                <path
+                    d="
+                        M69 527 Q14 431 85 353
+                        M99 520 Q172 431 90 386
+                        M524 529 Q461 441 523 382
+                        M550 515 Q610 415 548 347
+                    "
+                    stroke="#3cae81"
+                    stroke-width="24"
+                    stroke-linecap="round"
+                    fill="none"
+                />
+
+                ${path(
+                    "M192 267 Q83 169 43 222 Q86 291 43 367 Q90 397 192 315Z",
+                    "#ff925b"
+                )}
+
+                ${path(
+                    "M224 218 Q282 98 362 165 L347 245Z",
+                    "#ff8d56"
+                )}
+
+                ${path(
+                    "M240 338 Q285 438 360 385 L338 326Z",
+                    "#ff8d56"
+                )}
+
+                ${ellipse(315, 286, 182, 118, "#ffb84f")}
+
+                ${path(
+                    "M254 175 Q205 285 262 399 Q299 406 327 401 Q269 281 321 168Z",
+                    "#fff1da"
+                )}
+
+                ${path(
+                    "M176 206 Q153 279 188 369 L219 387 Q174 285 212 190Z",
+                    "#fff1da"
+                )}
+
+                ${ellipse(411, 262, 38, 43, "#ffffff")}
+                ${ellipse(421, 264, 21, 26, "#344864")}
+                ${circle(428, 253, 8, "#ffffff")}
+
+                ${ellipse(404, 310, 24, 13, "#ff8e84")}
+
+                <path
+                    d="M431 322 Q459 345 477 313"
+                    stroke="#aa583a"
+                    stroke-width="7"
+                    stroke-linecap="round"
+                    fill="none"
+                />
+
+                ${path(
+                    "M330 290 Q237 252 259 330 Q308 356 330 290Z",
+                    "#f48b43"
+                )}
+
+                ${star(178, 521, 46, "#f9828e")}
+                ${star(427, 550, 29, "#ef8a75")}
+
+                ${ellipse(294, 555, 30, 14, "#e5b87f")}
+                ${ellipse(357, 508, 24, 12, "#ecc78e")}
+
+                ${circle(513, 259, 15, "#a8f0fb")}
+                ${circle(545, 214, 20, "#b8f5ff")}
+                ${circle(516, 161, 12, "#a8f0fb")}
+            `;
+        }
+    },
+
+    /* 5. Машинка */
+
+    {
+        name: "Машинка",
+
+        art: () => `
+            ${landscape("#a4e5ff")}
+
+            ${tree(85, 360, .94)}
+            ${tree(509, 372, .95)}
+
+            ${path(
+                "M0 417 Q270 380 600 416 V600 H0Z",
+                "#9ba2b3"
+            )}
+
+            <path
+                d="M0 548 Q300 516 600 548"
+                fill="none"
+                stroke="#fff7d1"
+                stroke-width="13"
+                stroke-dasharray="56 36"
+            />
+
+            ${ellipse(300, 453, 222, 27, "#717888")}
+
+            ${path(
+                "M98 310 L165 283 L217 191 Q229 172 257 172 H365 Q388 172 404 194 L458 282 L511 305 Q538 317 538 348 V405 Q535 430 507 430 H92 Q65 430 65 405 V351 Q67 324 98 310Z",
+                "#f76c69"
+            )}
+
+            ${path(
+                "M191 283 L235 208 Q243 195 263 195 H286 V283Z",
+                "#ace8fa"
+            )}
+
+            ${path(
+                "M309 195 H354 Q370 195 382 212 L426 283 H309Z",
+                "#ace8fa"
+            )}
+
+            ${path(
+                "M240 211 L212 265 L270 211Z",
+                "#e1f9ff"
+            )}
+
+            ${path(
+                "M327 208 L327 262 L375 210Z",
+                "#e1f9ff"
+            )}
+
+            ${rect(82, 306, 442, 20, "#ff9690", 10)}
+
+            ${rect(78, 395, 445, 34, "#dc555e", 15)}
+
+            ${rect(443, 329, 67, 38, "#fff2ab", 16)}
+            ${rect(86, 335, 39, 32, "#ffb4a3", 12)}
+
+            ${rect(263, 341, 47, 10, "#ab4850", 5)}
+
+            ${circle(171, 422, 66, "#43475b")}
+            ${circle(171, 422, 40, "#cfd5e5")}
+            ${circle(171, 422, 21, "#8c95ab")}
+            ${circle(171, 422, 9, "#f1f4fb")}
+
+            ${circle(430, 422, 66, "#43475b")}
+            ${circle(430, 422, 40, "#cfd5e5")}
+            ${circle(430, 422, 21, "#8c95ab")}
+            ${circle(430, 422, 9, "#f1f4fb")}
+
+            ${rect(46, 386, 47, 25, "#e1e2e9", 10)}
+            ${rect(511, 386, 43, 25, "#e1e2e9", 10)}
+
+            ${flower(39, 395, .8, "#fff2a5")}
+            ${flower(567, 390, .8, "#fda4d4")}
+        `
+    },
+
+    /* 6. Бабочка */
+
+    {
+        name: "Бабочка",
+
+        art: () => `
+            ${landscape("#c0e9ff")}
+
+            ${flower(81, 428, 1.8, "#ff95bc")}
+            ${flower(510, 412, 1.9, "#ffb06c")}
+
+            <g transform="translate(300 284)">
+
+                ${path(
+                    "M-13 -9 C-73 -222 -277 -214 -244 -55 C-222 39 -116 42 -13 21Z",
+                    "#ae79e9"
+                )}
+
+                ${path(
+                    "M13 -9 C73 -222 277 -214 244 -55 C222 39 116 42 13 21Z",
+                    "#ae79e9"
+                )}
+
+                ${path(
+                    "M-8 10 C-145 -8 -224 92 -154 156 C-95 206 -20 137 -8 10Z",
+                    "#f27eb2"
+                )}
+
+                ${path(
+                    "M8 10 C145 -8 224 92 154 156 C95 206 20 137 8 10Z",
+                    "#f27eb2"
+                )}
+
+                ${path(
+                    "M-38 -19 C-91 -166 -221 -163 -204 -66 Q-176 -4 -38 -19Z",
+                    "#f8b0ea"
+                )}
+
+                ${path(
+                    "M38 -19 C91 -166 221 -163 204 -66 Q176 -4 38 -19Z",
+                    "#f8b0ea"
+                )}
+
+                ${circle(-141, -75, 33, "#ffe585")}
+                ${circle(141, -75, 33, "#ffe585")}
+
+                ${circle(-141, -75, 17, "#ffffff")}
+                ${circle(141, -75, 17, "#ffffff")}
+
+                ${circle(-106, 90, 39, "#ffbbcd")}
+                ${circle(106, 90, 39, "#ffbbcd")}
+
+                ${star(-106, 90, 25, "#ffffff")}
+                ${star(106, 90, 25, "#ffffff")}
+
+                ${circle(-193, -17, 11, "#ffffff")}
+                ${circle(193, -17, 11, "#ffffff")}
+
+                ${circle(-181, 10, 8, "#ffffff")}
+                ${circle(181, 10, 8, "#ffffff")}
+
+                <path
+                    d="
+                        M-10 -66 Q-57 -126 -75 -78
+                        M10 -66 Q57 -126 75 -78
+                    "
+                    fill="none"
+                    stroke="#664b83"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                />
+
+                ${circle(-75, -78, 10, "#7d5a9c")}
+                ${circle(75, -78, 10, "#7d5a9c")}
+
+                ${ellipse(0, 42, 25, 99, "#735396")}
+                ${ellipse(0, 38, 11, 79, "#9775bb")}
+
+                ${circle(0, -47, 42, "#8661ad")}
+
+                ${circle(-14, -54, 7, "#ffffff")}
+                ${circle(14, -54, 7, "#ffffff")}
+
+                ${circle(-14, -53, 4, "#41344f")}
+                ${circle(14, -53, 4, "#41344f")}
+
+                <path
+                    d="M-12 -34 Q0 -22 12 -34"
+                    stroke="#ffffff"
+                    stroke-width="4"
+                    fill="none"
+                    stroke-linecap="round"
+                />
+
+            </g>
+
+            ${flowers()}
+        `
+    },
+
+    /* 7. Медвежонок */
+
+    {
+        name: "Медвежонок",
+
+        art: () => `
+            ${landscape("#b9e8ff")}
+
+            ${tree(80, 405, .95)}
+            ${tree(526, 385, .87)}
+
+            ${ellipse(300, 494, 162, 29, "#62b765")}
+
+            ${ellipse(300, 389, 120, 119, "#b87849")}
+            ${ellipse(300, 406, 77, 91, "#e7b781")}
+
+            ${ellipse(193, 377, 49, 84, "#b87849")}
+            ${ellipse(407, 377, 49, 84, "#b87849")}
+
+            ${ellipse(213, 463, 64, 55, "#ac6f45")}
+            ${ellipse(387, 463, 64, 55, "#ac6f45")}
+
+            ${ellipse(213, 472, 40, 32, "#e7b781")}
+            ${ellipse(387, 472, 40, 32, "#e7b781")}
+
+            ${circle(189, 165, 59, "#b8794c")}
+            ${circle(411, 165, 59, "#b8794c")}
+
+            ${circle(189, 165, 34, "#e6a381")}
+            ${circle(411, 165, 34, "#e6a381")}
+
+            ${ellipse(300, 243, 148, 128, "#c98b56")}
+
+            ${ellipse(300, 279, 89, 68, "#f3d4a1")}
+
+            ${eyes(300, 233, 54)}
+
+            ${ellipse(300, 265, 25, 19, "#523a35")}
+            ${ellipse(292, 259, 8, 5, "#906c60")}
+
+            <path
+                d="
+                    M300 282
+                    V294
+                    M300 294 Q281 319 261 296
+                    M300 294 Q319 319 339 296
+                "
+                stroke="#765040"
+                stroke-width="5"
+                fill="none"
+                stroke-linecap="round"
+            />
+
+            ${ellipse(199, 269, 19, 11, "#ec9680")}
+            ${ellipse(401, 269, 19, 11, "#ec9680")}
+
+            ${path(
+                "M300 367 Q242 324 230 359 Q215 406 300 380Z",
+                "#f36f86"
+            )}
+
+            ${path(
+                "M300 367 Q358 324 370 359 Q385 406 300 380Z",
+                "#f36f86"
+            )}
+
+            ${circle(300, 371, 17, "#db536d")}
+
+            ${flowers()}
+        `
+    },
+
+    /* 8. Парусник */
+
+    {
+        name: "Парусник",
+
+        art: () => `
+            ${rect(0, 0, 600, 600, "#a8e5ff")}
+
+            ${sun(480, 104, 51)}
+
+            ${cloud(125, 105, .93)}
+            ${cloud(346, 145, .67)}
+
+            ${path(
+                "M0 355 Q130 310 274 359 Q430 310 600 351 V600 H0Z",
+                "#57c8e7"
+            )}
+
+            ${path(
+                "M0 428 Q135 367 278 424 Q449 377 600 417 V600 H0Z",
+                "#3db3dc"
+            )}
+
+            ${path(
+                "M0 505 Q133 446 284 499 Q445 456 600 497 V600 H0Z",
+                "#389acb"
+            )}
+
+            ${rect(289, 106, 15, 309, "#95613e", 7)}
+
+            ${path(
+                "M302 114 L404 139 L302 169Z",
+                "#f75d75"
+            )}
+
+            ${path(
+                "M276 140 L276 352 L79 352 Q198 282 276 140Z",
+                "#fff8e3"
+            )}
+
+            ${path(
+                "M318 173 L318 352 L514 352 Q458 235 318 173Z",
+                "#fff1cd"
+            )}
+
+            ${path(
+                "M131 316 Q219 263 264 177 L264 229 Q216 295 185 316Z",
+                "#ff8587"
+            )}
+
+            ${path(
+                "M332 204 Q425 249 477 332 H421 Q382 268 332 250Z",
+                "#ffbd59"
+            )}
+
+            ${path(
+                "M76 373 H526 L458 465 Q300 496 146 465Z",
+                "#e96467"
+            )}
+
+            ${path(
+                "M99 403 H505 L490 425 H115Z",
+                "#fff2c7"
+            )}
+
+            ${rect(69, 363, 466, 25, "#a66043", 10)}
+
+            ${circle(200, 439, 16, "#913f4b")}
+            ${circle(300, 439, 16, "#913f4b")}
+            ${circle(400, 439, 16, "#913f4b")}
+
+            ${circle(200, 439, 10, "#c5edff")}
+            ${circle(300, 439, 10, "#c5edff")}
+            ${circle(400, 439, 10, "#c5edff")}
+
+            <path
+                d="
+                    M0 466
+                    Q55 430 110 466
+                    T220 466
+                    T330 466
+                    T440 466
+                    T550 466
+                    T660 466
+                    V600 H0Z
+                "
+                fill="#42b9de"
+            />
+
+            <path
+                d="
+                    M-20 516
+                    Q35 480 90 516
+                    T200 516
+                    T310 516
+                    T420 516
+                    T530 516
+                    T640 516
+                "
+                fill="none"
+                stroke="#a1ebf5"
+                stroke-width="12"
+                stroke-linecap="round"
+            />
+
+            <path
+                d="
+                    M42 573
+                    Q87 545 132 573
+                    M226 563
+                    Q272 535 318 563
+                    M380 570
+                    Q432 539 484 570
+                "
+                stroke="#90e5f2"
+                stroke-width="9"
+                fill="none"
+                stroke-linecap="round"
+            />
+
+            <path
+                d="
+                    M80 193 Q97 174 114 193 Q131 174 148 193
+                    M429 221 Q443 205 457 221 Q471 205 485 221
+                "
+                fill="none"
+                stroke="#658cab"
+                stroke-width="6"
+                stroke-linecap="round"
+            />
+        `
+    }
 ];
 
-function fullImage(index) {
-  return `
-    <svg viewBox="0 0 400 400"
-         aria-hidden="true"
-         focusable="false">
-      ${artworks[index].drawing}
-    </svg>
-  `;
+/* =========================================================
+   СОЗДАНИЕ SVG-РИСУНКОВ
+========================================================= */
+
+function createArtwork() {
+    svgDefs.innerHTML = pictures.map((picture, index) => `
+        <g id="art-${index}">
+            ${picture.art()}
+        </g>
+    `).join("");
 }
 
-function fragment(index) {
-  const side = 400 / size;
-
-  const x = (index % size) * side;
-  const y = Math.floor(index / size) * side;
-
-  return `
-    <svg viewBox="${x} ${y} ${side} ${side}"
-         preserveAspectRatio="none"
-         aria-hidden="true"
-         focusable="false">
-      ${artworks[selected].drawing}
-    </svg>
-  `;
+function getPictureSVG(index) {
+    return `
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 ${SIZE} ${SIZE}"
+            preserveAspectRatio="xMidYMid meet"
+            aria-hidden="true"
+        >
+            <use href="#art-${index}"/>
+        </svg>
+    `;
 }
 
-/* ========================================
-   ЗВУКИ
-======================================== */
+function updatePreview() {
+    $("miniPicture").innerHTML =
+        getPictureSVG(pictureIndex);
 
-function unlockAudio() {
-  if (!soundEnabled) return;
+    $("pictureName").textContent =
+        pictures[pictureIndex].name;
+}
 
-  try {
-    const AudioClass =
-      window.AudioContext ||
-      window.webkitAudioContext;
+/* =========================================================
+   ФИГУРНЫЕ ГРАНИЦЫ ПАЗЛОВ
 
-    if (!AudioClass) return;
+   Все соседние детали используют одну и ту же
+   геометрию общей границы.
 
-    if (
-      !audioContext ||
-      audioContext.state === "closed"
-    ) {
-      audioContext = new AudioClass();
+   0  — ровная сторона.
+   1  — изгиб в одну сторону.
+   -1 — изгиб в другую сторону.
+========================================================= */
+
+function randomDirection() {
+    return Math.random() < .5 ? -1 : 1;
+}
+
+function makeEdge(x1, y1, x2, y2, direction) {
+
+    if (direction === 0) {
+        return `L ${x2} ${y2}`;
     }
 
-    if (
-      audioContext.state === "suspended" ||
-      audioContext.state === "interrupted"
-    ) {
-      audioContext.resume().catch(() => {});
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+
+    /*
+        Нормаль к стороне.
+
+        Координаты задаются относительно длины
+        стороны детали.
+    */
+
+    const nx = -dy * direction;
+    const ny = dx * direction;
+
+    function point(t, height) {
+        return [
+            x1 + dx * t + nx * height,
+            y1 + dy * t + ny * height
+        ].join(" ");
     }
 
-  } catch (error) {}
+    return `
+        L ${point(.32, 0)}
+
+        C
+            ${point(.42, 0)}
+            ${point(.44, .025)}
+            ${point(.415, .075)}
+
+        C
+            ${point(.345, .205)}
+            ${point(.655, .205)}
+            ${point(.585, .075)}
+
+        C
+            ${point(.56, .025)}
+            ${point(.58, 0)}
+            ${point(.68, 0)}
+
+        L ${point(1, 0)}
+    `;
+}
+
+function createPiecePath(
+    row,
+    col,
+    cell,
+    horizontal,
+    vertical
+) {
+
+    const x = col * cell;
+    const y = row * cell;
+
+    /*
+        У соседних деталей направление обхода
+        общей стороны противоположное.
+
+        Поэтому знак изгиба на нижней и левой
+        стороне инвертируется.
+    */
+
+    const top = row === 0
+        ? 0
+        : horizontal[row - 1][col];
+
+    const right = col === level - 1
+        ? 0
+        : vertical[row][col];
+
+    const bottom = row === level - 1
+        ? 0
+        : -horizontal[row][col];
+
+    const left = col === 0
+        ? 0
+        : -vertical[row][col - 1];
+
+    return `
+        M ${x} ${y}
+
+        ${makeEdge(
+            x,
+            y,
+            x + cell,
+            y,
+            top
+        )}
+
+        ${makeEdge(
+            x + cell,
+            y,
+            x + cell,
+            y + cell,
+            right
+        )}
+
+        ${makeEdge(
+            x + cell,
+            y + cell,
+            x,
+            y + cell,
+            bottom
+        )}
+
+        ${makeEdge(
+            x,
+            y + cell,
+            x,
+            y,
+            left
+        )}
+
+        Z
+    `;
+}
+
+/* =========================================================
+   СОЗДАНИЕ ВСЕХ ДЕТАЛЕЙ
+========================================================= */
+
+function generatePieces() {
+
+    const cell = SIZE / level;
+
+    pieces = [];
+
+    const horizontal = Array.from(
+        { length: level - 1 },
+        () => Array.from(
+            { length: level },
+            randomDirection
+        )
+    );
+
+    const vertical = Array.from(
+        { length: level },
+        () => Array.from(
+            { length: level - 1 },
+            randomDirection
+        )
+    );
+
+    /*
+        Удаляем только прежние маски деталей.
+        Встроенные иллюстрации остаются.
+    */
+
+    svgDefs
+        .querySelectorAll("clipPath")
+        .forEach(element => element.remove());
+
+    let clipPaths = "";
+
+    for (let row = 0; row < level; row++) {
+
+        for (let col = 0; col < level; col++) {
+
+            const id = row * level + col;
+
+            const piecePath = createPiecePath(
+                row,
+                col,
+                cell,
+                horizontal,
+                vertical
+            );
+
+            const piece = {
+                id,
+                row,
+                col,
+
+                x: col * cell,
+                y: row * cell,
+
+                cell,
+
+                path: piecePath,
+
+                placed: false
+            };
+
+            pieces.push(piece);
+
+            clipPaths += `
+                <clipPath
+                    id="clip-${id}"
+                    clipPathUnits="userSpaceOnUse"
+                >
+                    <path d="${piecePath}"/>
+                </clipPath>
+            `;
+        }
+    }
+
+    svgDefs.insertAdjacentHTML(
+        "beforeend",
+        clipPaths
+    );
+}
+
+/* =========================================================
+   СЕРОЕ ИГРОВОЕ ПОЛЕ
+========================================================= */
+
+function renderBoard() {
+
+    let slots = "";
+
+    for (const piece of pieces) {
+
+        const gray =
+            (piece.row + piece.col) % 2 === 0
+                ? "#d9dce3"
+                : "#dfe1e7";
+
+        slots += `
+            <path
+                id="slot-${piece.id}"
+                class="slot"
+                data-slot="${piece.id}"
+                d="${piece.path}"
+                fill="${gray}"
+                role="button"
+                tabindex="0"
+                aria-label="
+                    Место ${piece.id + 1}
+                "
+            />
+        `;
+    }
+
+    board.classList.remove("complete");
+
+    board.innerHTML = `
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 ${SIZE} ${SIZE}"
+            preserveAspectRatio="xMidYMid meet"
+        >
+
+            <rect
+                width="${SIZE}"
+                height="${SIZE}"
+                fill="#d9dce3"
+            />
+
+            <g id="slotLayer">
+                ${slots}
+            </g>
+
+            <g
+                id="hintLayer"
+                opacity="0"
+                pointer-events="none"
+                style="transition:opacity .25s"
+            >
+                <use href="#art-${pictureIndex}"/>
+            </g>
+
+            <g
+                id="placedLayer"
+                pointer-events="none"
+            ></g>
+
+        </svg>
+    `;
+}
+
+/* =========================================================
+   SVG ОТДЕЛЬНОЙ ДЕТАЛИ
+
+   Дополнительное пространство вокруг детали
+   необходимо, чтобы не обрезать выступы.
+========================================================= */
+
+function getPieceSVG(piece) {
+
+    const padding = piece.cell * .225;
+
+    const x = piece.x - padding;
+    const y = piece.y - padding;
+
+    const size = piece.cell + padding * 2;
+
+    return `
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="${x} ${y} ${size} ${size}"
+            preserveAspectRatio="xMidYMid meet"
+            aria-hidden="true"
+        >
+
+            <g clip-path="url(#clip-${piece.id})">
+
+                <use href="#art-${pictureIndex}"/>
+
+            </g>
+
+            <path
+                d="${piece.path}"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="${piece.cell * .018}"
+                stroke-linejoin="round"
+            />
+
+        </svg>
+    `;
+}
+
+/* =========================================================
+   ПЕРЕМЕШИВАНИЕ
+========================================================= */
+
+function shuffle(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(
+            Math.random() * (i + 1)
+        );
+
+        [
+            result[i],
+            result[j]
+        ] = [
+            result[j],
+            result[i]
+        ];
+    }
+
+    /*
+        Не оставляем полностью исходный порядок.
+    */
+
+    if (
+        result.length > 1 &&
+        result.every((piece, i) => piece.id === i)
+    ) {
+        result.push(result.shift());
+    }
+
+    return result;
+}
+
+/* =========================================================
+   ЛЕНТА
+
+   ВАЖНО:
+   В ленту сразу добавляются ВСЕ детали:
+   2×2 = 4
+   3×3 = 9
+   4×4 = 16
+
+   Нет очереди, выдачи следующих деталей
+   или ограничения в четыре места.
+========================================================= */
+
+function renderTray() {
+
+    tray.innerHTML = "";
+
+    const shuffled = shuffle(
+        pieces.filter(piece => !piece.placed)
+    );
+
+    for (const piece of shuffled) {
+
+        const element =
+            document.createElement("button");
+
+        element.type = "button";
+
+        element.className = "piece";
+
+        element.dataset.id = piece.id;
+
+        element.setAttribute(
+            "aria-label",
+            `Деталь ${piece.id + 1}`
+        );
+
+        element.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        element.innerHTML = getPieceSVG(piece);
+
+        element.addEventListener(
+            "click",
+            event => {
+
+                /*
+                    Нажатие клавишей Enter
+                    или пробелом.
+                */
+
+                if (event.detail === 0) {
+                    selectPiece(piece.id);
+                }
+            }
+        );
+
+        tray.appendChild(element);
+    }
+
+    tray.scrollLeft = 0;
+
+    requestAnimationFrame(updateTrayArrows);
+}
+
+/* =========================================================
+   ПРОКРУТКА ЛЕНТЫ
+========================================================= */
+
+function updateTrayArrows() {
+
+    const maxScroll =
+        tray.scrollWidth - tray.clientWidth;
+
+    $("trayLeft").disabled =
+        tray.scrollLeft <= 2;
+
+    $("trayRight").disabled =
+        tray.scrollLeft >= maxScroll - 2;
+}
+
+tray.addEventListener(
+    "scroll",
+    updateTrayArrows,
+    { passive: true }
+);
+
+$("trayLeft").addEventListener("click", () => {
+
+    tray.scrollBy({
+        left: -Math.max(
+            120,
+            tray.clientWidth * .72
+        ),
+
+        behavior: "smooth"
+    });
+
+});
+
+$("trayRight").addEventListener("click", () => {
+
+    tray.scrollBy({
+        left: Math.max(
+            120,
+            tray.clientWidth * .72
+        ),
+
+        behavior: "smooth"
+    });
+
+});
+
+/*
+    Прокрутка обычным колёсиком мыши
+    и горизонтальным жестом тачпада.
+*/
+
+tray.addEventListener("wheel", event => {
+
+    if (tray.scrollWidth <= tray.clientWidth) {
+        return;
+    }
+
+    event.preventDefault();
+
+    let delta =
+        Math.abs(event.deltaX) > Math.abs(event.deltaY)
+            ? event.deltaX
+            : event.deltaY;
+
+    if (event.deltaMode === 1) {
+        delta *= 18;
+    }
+
+    if (event.deltaMode === 2) {
+        delta *= tray.clientWidth;
+    }
+
+    tray.scrollLeft += delta;
+
+}, {
+    passive: false
+});
+
+/* =========================================================
+   ВЫБОР ДЕТАЛИ НАЖАТИЕМ
+========================================================= */
+
+function clearSelection() {
+
+    selectedPiece = null;
+
+    tray
+        .querySelectorAll(".piece")
+        .forEach(element => {
+
+            element.classList.remove("selected");
+
+            element.setAttribute(
+                "aria-pressed",
+                "false"
+            );
+        });
+}
+
+function selectPiece(id) {
+
+    if (completed) return;
+
+    const piece = pieces[id];
+
+    if (!piece || piece.placed) return;
+
+    if (selectedPiece === id) {
+
+        clearSelection();
+
+        return;
+    }
+
+    clearSelection();
+
+    selectedPiece = id;
+
+    const element = tray.querySelector(
+        `.piece[data-id="${id}"]`
+    );
+
+    if (element) {
+
+        element.classList.add("selected");
+
+        element.setAttribute(
+            "aria-pressed",
+            "true"
+        );
+    }
+
+    playSound("select");
+}
+
+/* =========================================================
+   ОПРЕДЕЛЕНИЕ МЕСТА НА ПОЛЕ
+
+   Проверяется именно фигурный контур,
+   а не только прямоугольная сетка.
+========================================================= */
+
+function getSlotAt(clientX, clientY) {
+
+    const svg = board.querySelector("svg");
+
+    if (!svg) return null;
+
+    const bounds = board.getBoundingClientRect();
+
+    if (
+        clientX < bounds.left ||
+        clientX > bounds.right ||
+        clientY < bounds.top ||
+        clientY > bounds.bottom
+    ) {
+        return null;
+    }
+
+    const point = svg.createSVGPoint();
+
+    point.x = clientX;
+    point.y = clientY;
+
+    const matrix = svg.getScreenCTM();
+
+    if (!matrix) return null;
+
+    const local = point.matrixTransform(
+        matrix.inverse()
+    );
+
+    for (const piece of pieces) {
+
+        if (piece.placed) continue;
+
+        const slot = $(`slot-${piece.id}`);
+
+        if (
+            slot &&
+            typeof slot.isPointInFill === "function" &&
+            slot.isPointInFill(local)
+        ) {
+            return piece.id;
+        }
+    }
+
+    /*
+        Запасной вариант для браузеров,
+        в которых недоступен isPointInFill.
+    */
+
+    const col = Math.floor(
+        local.x / (SIZE / level)
+    );
+
+    const row = Math.floor(
+        local.y / (SIZE / level)
+    );
+
+    if (
+        col < 0 ||
+        col >= level ||
+        row < 0 ||
+        row >= level
+    ) {
+        return null;
+    }
+
+    const id = row * level + col;
+
+    return pieces[id] && !pieces[id].placed
+        ? id
+        : null;
+}
+
+/* =========================================================
+   УСТАНОВКА НАЖАТИЕМ
+
+   Можно сначала выбрать деталь,
+   затем нажать на нужное место.
+========================================================= */
+
+board.addEventListener("click", event => {
+
+    if (
+        completed ||
+        selectedPiece === null
+    ) {
+        return;
+    }
+
+    const target = getSlotAt(
+        event.clientX,
+        event.clientY
+    );
+
+    if (target !== null) {
+
+        tryPlace(
+            selectedPiece,
+            target
+        );
+    }
+});
+
+board.addEventListener("keydown", event => {
+
+    if (
+        event.key !== "Enter" &&
+        event.key !== " "
+    ) {
+        return;
+    }
+
+    const slot = event.target.closest("[data-slot]");
+
+    if (!slot) return;
+
+    event.preventDefault();
+
+    if (selectedPiece !== null) {
+
+        tryPlace(
+            selectedPiece,
+            Number(slot.dataset.slot)
+        );
+    }
+});
+
+/* =========================================================
+   ПЕРЕТАСКИВАНИЕ И ПРОКРУТКА
+
+   Горизонтальное движение — прокрутка.
+   Движение к игровому полю — перенос детали.
+   Короткое нажатие — выбор детали.
+   Долгое нажатие — начало переноса.
+========================================================= */
+
+tray.addEventListener("pointerdown", event => {
+
+    if (
+        completed ||
+        interaction ||
+        !event.isPrimary ||
+        (event.pointerType === "mouse" &&
+            event.button !== 0)
+    ) {
+        return;
+    }
+
+    const element = event.target.closest(".piece");
+
+    /*
+        Позволяем взаимодействовать
+        с системной полосой прокрутки.
+    */
+
+    const bounds = tray.getBoundingClientRect();
+
+    if (
+        !element &&
+        event.clientY >= bounds.top + tray.clientHeight
+    ) {
+        return;
+    }
+
+    const id = element
+        ? Number(element.dataset.id)
+        : null;
+
+    interaction = {
+
+        pointerId: event.pointerId,
+
+        pointerType: event.pointerType,
+
+        element,
+        id,
+
+        startX: event.clientX,
+        startY: event.clientY,
+
+        x: event.clientX,
+        y: event.clientY,
+
+        scrollStart: tray.scrollLeft,
+
+        mode: "pending",
+
+        timer: null
+    };
+
+    try {
+        tray.setPointerCapture(event.pointerId);
+    } catch (error) {
+        // Захват указателя может быть недоступен.
+    }
+
+    /*
+        Долгое нажатие позволяет начать перенос,
+        даже если первоначальное движение
+        будет горизонтальным.
+    */
+
+    if (element) {
+
+        interaction.timer = setTimeout(() => {
+
+            if (
+                interaction &&
+                interaction.mode === "pending"
+            ) {
+                beginDrag();
+            }
+
+        }, 280);
+    }
+
+    event.preventDefault();
+});
+
+function beginDrag() {
+
+    if (
+        !interaction ||
+        interaction.id === null
+    ) {
+        return;
+    }
+
+    const piece = pieces[interaction.id];
+
+    if (!piece || piece.placed) return;
+
+    clearTimeout(interaction.timer);
+
+    interaction.mode = "drag";
+
+    clearSelection();
+
+    interaction.element.classList.add("dragging");
+
+    const boardRect = board.getBoundingClientRect();
+
+    /*
+        Размер переносимой детали соответствует
+        размеру её места на поле.
+    */
+
+    const ghostSize =
+        boardRect.width / level * 1.45;
+
+    interaction.ghostSize = ghostSize;
+
+    dragGhost.style.width = ghostSize + "px";
+    dragGhost.style.height = ghostSize + "px";
+
+    dragGhost.innerHTML = getPieceSVG(piece);
+
+    dragGhost.hidden = false;
+
+    moveGhost(
+        interaction.x,
+        interaction.y
+    );
+
+    playSound("select");
+}
+
+function moveGhost(x, y) {
+
+    if (!interaction) return;
+
+    const size = interaction.ghostSize;
+
+    /*
+        На сенсорном экране немного приподнимаем
+        деталь над пальцем.
+    */
+
+    const lift = interaction.pointerType === "touch"
+        ? Math.min(27, size * .13)
+        : 0;
+
+    interaction.centerX = x;
+    interaction.centerY = y - lift;
+
+    dragGhost.style.transform = `
+        translate3d(
+            ${x - size / 2}px,
+            ${y - size / 2 - lift}px,
+            0
+        )
+    `;
+
+    document
+        .querySelectorAll(".slot.target")
+        .forEach(slot => {
+            slot.classList.remove("target");
+        });
+
+    const target = getSlotAt(
+        interaction.centerX,
+        interaction.centerY
+    );
+
+    if (target !== null) {
+
+        const slot = $(`slot-${target}`);
+
+        if (slot) {
+            slot.classList.add("target");
+        }
+    }
+}
+
+window.addEventListener("pointermove", event => {
+
+    if (
+        !interaction ||
+        event.pointerId !== interaction.pointerId
+    ) {
+        return;
+    }
+
+    const state = interaction;
+
+    state.x = event.clientX;
+    state.y = event.clientY;
+
+    const dx = event.clientX - state.startX;
+    const dy = event.clientY - state.startY;
+
+    const absX = Math.abs(dx);
+    const absY = Math.abs(dy);
+
+    if (state.mode === "pending") {
+
+        if (Math.hypot(dx, dy) < 7) {
+            return;
+        }
+
+        clearTimeout(state.timer);
+
+        /*
+            В альбомной ориентации поле может
+            находиться справа от ленты.
+        */
+
+        const boardBounds =
+            board.getBoundingClientRect();
+
+        const trayBounds =
+            tray.getBoundingClientRect();
+
+        const boardOnRight =
+            boardBounds.left >= trayBounds.right - 5;
+
+        const movingToBoard =
+            boardOnRight &&
+            dx > 0 &&
+            absX > absY;
+
+        const canScroll =
+            tray.scrollWidth > tray.clientWidth + 2;
+
+        if (
+            state.element &&
+            (
+                absY > absX * .72 ||
+                !canScroll ||
+                movingToBoard
+            )
+        ) {
+
+            beginDrag();
+
+        } else {
+
+            state.mode = "scroll";
+
+            tray.classList.add("scrolling");
+        }
+    }
+
+    if (state.mode === "scroll") {
+
+        tray.scrollLeft =
+            state.scrollStart - dx;
+
+    } else if (state.mode === "drag") {
+
+        moveGhost(
+            event.clientX,
+            event.clientY
+        );
+    }
+
+    if (event.cancelable) {
+        event.preventDefault();
+    }
+
+}, {
+    passive: false
+});
+
+function finishInteraction(event, cancelled = false) {
+
+    if (!interaction) return;
+
+    if (
+        event &&
+        event.pointerId !== interaction.pointerId
+    ) {
+        return;
+    }
+
+    const state = interaction;
+
+    clearTimeout(state.timer);
+
+    let target = null;
+
+    if (
+        !cancelled &&
+        state.mode === "drag"
+    ) {
+
+        target = getSlotAt(
+            state.centerX,
+            state.centerY
+        );
+    }
+
+    if (state.element) {
+        state.element.classList.remove("dragging");
+    }
+
+    tray.classList.remove("scrolling");
+
+    dragGhost.hidden = true;
+    dragGhost.innerHTML = "";
+
+    document
+        .querySelectorAll(".slot.target")
+        .forEach(slot => {
+            slot.classList.remove("target");
+        });
+
+    interaction = null;
+
+    try {
+
+        if (tray.hasPointerCapture(state.pointerId)) {
+
+            tray.releasePointerCapture(
+                state.pointerId
+            );
+        }
+
+    } catch (error) {
+        // Указатель уже отпущен.
+    }
+
+    if (cancelled) return;
+
+    if (
+        state.mode === "pending" &&
+        state.id !== null
+    ) {
+
+        selectPiece(state.id);
+
+    } else if (
+        state.mode === "drag" &&
+        target !== null
+    ) {
+
+        tryPlace(
+            state.id,
+            target
+        );
+    }
+}
+
+window.addEventListener("pointerup", event => {
+    finishInteraction(event);
+});
+
+window.addEventListener("pointercancel", event => {
+    finishInteraction(event, true);
+});
+
+window.addEventListener("blur", () => {
+    finishInteraction(null, true);
+});
+
+tray.addEventListener("dragstart", event => {
+    event.preventDefault();
+});
+
+tray.addEventListener("contextmenu", event => {
+    event.preventDefault();
+});
+
+/* =========================================================
+   ПРОВЕРКА ПРАВИЛЬНОСТИ УСТАНОВКИ
+========================================================= */
+
+function tryPlace(pieceId, slotId) {
+
+    if (completed) return;
+
+    const piece = pieces[pieceId];
+
+    if (!piece || piece.placed) return;
+
+    if (
+        !pieces[slotId] ||
+        pieces[slotId].placed
+    ) {
+        return;
+    }
+
+    /*
+        Разрешена любая последовательность.
+
+        Нет проверки:
+        - предыдущей детали;
+        - соседних деталей;
+        - порядка элементов в ленте.
+    */
+
+    if (pieceId !== slotId) {
+
+        const slot = $(`slot-${slotId}`);
+
+        if (slot) {
+
+            slot.classList.add("wrong");
+
+            setTimeout(() => {
+
+                slot.classList.remove("wrong");
+
+            }, 350);
+        }
+
+        playSound("wrong");
+
+        showToast("Попробуй другое место 😊");
+
+        return;
+    }
+
+    placePiece(piece);
+}
+
+/* =========================================================
+   ПРАВИЛЬНАЯ УСТАНОВКА
+========================================================= */
+
+function placePiece(piece) {
+
+    if (piece.placed || completed) {
+        return;
+    }
+
+    piece.placed = true;
+
+    placedCount++;
+
+    /*
+        Вставляем изображение детали
+        в точные координаты игрового поля.
+    */
+
+    $("placedLayer").insertAdjacentHTML(
+        "beforeend",
+        `
+            <g
+                class="placed-piece"
+                id="placed-${piece.id}"
+            >
+
+                <g
+                    clip-path="url(#clip-${piece.id})"
+                >
+
+                    <use href="#art-${pictureIndex}"/>
+
+                </g>
+
+                <path
+                    class="piece-edge"
+                    d="${piece.path}"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-opacity=".65"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                />
+
+            </g>
+        `
+    );
+
+    /*
+        Убираем серый контур заполненного места.
+    */
+
+    const slot = $(`slot-${piece.id}`);
+
+    if (slot) {
+
+        slot.setAttribute("fill", "transparent");
+        slot.setAttribute("stroke", "none");
+
+        slot.style.stroke = "none";
+        slot.style.pointerEvents = "none";
+
+        slot.setAttribute("tabindex", "-1");
+        slot.setAttribute("aria-disabled", "true");
+    }
+
+    /*
+        Удаляем именно установленную деталь.
+        Остальные остаются на своих местах.
+    */
+
+    const trayPiece = tray.querySelector(
+        `.piece[data-id="${piece.id}"]`
+    );
+
+    if (trayPiece) {
+
+        trayPiece.remove();
+    }
+
+    clearSelection();
+
+    updateProgress();
+
+    requestAnimationFrame(updateTrayArrows);
+
+    playSound("correct");
+
+    /*
+        Новые детали не добавляются.
+        Они уже все находятся в ленте.
+    */
+
+    if (placedCount === pieces.length) {
+
+        finishGame();
+    }
+}
+
+/* =========================================================
+   ПРОГРЕСС
+========================================================= */
+
+function updateProgress() {
+
+    const total = pieces.length;
+
+    $("counter").textContent =
+        `${placedCount} / ${total}`;
+
+    $("progress").style.width =
+        `${placedCount / total * 100}%`;
+}
+
+/* =========================================================
+   ПОДСКАЗКА
+========================================================= */
+
+function setHint(enabled) {
+
+    hintEnabled = enabled;
+
+    const hintLayer = $("hintLayer");
+
+    if (hintLayer) {
+
+        hintLayer.setAttribute(
+            "opacity",
+            enabled ? ".33" : "0"
+        );
+    }
+
+    $("hint").classList.toggle(
+        "active",
+        enabled
+    );
+
+    $("hint").setAttribute(
+        "aria-pressed",
+        String(enabled)
+    );
+}
+
+$("hint").addEventListener("click", () => {
+
+    if (completed) return;
+
+    setHint(!hintEnabled);
+
+    playSound("select");
+});
+
+/* =========================================================
+   ПОБЕДА
+========================================================= */
+
+function finishGame() {
+
+    completed = true;
+
+    setHint(false);
+
+    board.classList.add("complete");
+
+    /*
+        Цельная иллюстрация поверх собранного
+        пазла убирает возможные тонкие SVG-швы.
+    */
+
+    $("placedLayer").insertAdjacentHTML(
+        "beforeend",
+        `<use href="#art-${pictureIndex}"/>`
+    );
+
+    tray.innerHTML = `
+        <div class="empty-tray">
+            🌟 Все детали собраны!
+        </div>
+    `;
+
+    updateTrayArrows();
+
+    playSound("win");
+
+    createConfetti();
+
+    clearTimeout(winTimer);
+
+    winTimer = setTimeout(() => {
+
+        $("winPicture").innerHTML =
+            getPictureSVG(pictureIndex);
+
+        $("winModal").hidden = false;
+
+        $("nextPicture").focus();
+
+    }, 950);
+}
+
+function createConfetti() {
+
+    const container = $("confetti");
+
+    container.innerHTML = "";
+
+    if (
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches
+    ) {
+        return;
+    }
+
+    const colors = [
+        "#ff729e",
+        "#ffce56",
+        "#7bcbff",
+        "#a580f8",
+        "#5bd7a7",
+        "#ff946e",
+        "#fff28a"
+    ];
+
+    for (let i = 0; i < 95; i++) {
+
+        const element =
+            document.createElement("div");
+
+        element.className = "confetti-piece";
+
+        element.style.left =
+            Math.random() * 100 + "%";
+
+        element.style.background =
+            colors[
+                Math.floor(
+                    Math.random() * colors.length
+                )
+            ];
+
+        element.style.animationDuration =
+            (2.2 + Math.random() * 2.5) + "s";
+
+        element.style.animationDelay =
+            (Math.random() * .85) + "s";
+
+        element.style.setProperty(
+            "--drift",
+            (Math.random() * 250 - 125) + "px"
+        );
+
+        container.appendChild(element);
+
+        element.addEventListener(
+            "animationend",
+            () => element.remove()
+        );
+    }
+}
+
+/* =========================================================
+   ЗВУКИ БЕЗ ВНЕШНИХ ФАЙЛОВ
+========================================================= */
+
+function getAudioContext() {
+
+    const Audio =
+        window.AudioContext ||
+        window.webkitAudioContext;
+
+    if (!Audio) return null;
+
+    try {
+
+        if (!audioContext) {
+            audioContext = new Audio();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume().catch(() => {});
+        }
+
+        return audioContext;
+
+    } catch (error) {
+
+        return null;
+    }
 }
 
 function tone(
-  frequency,
-  duration,
-  delay = 0,
-  volume = .085
+    frequency,
+    duration,
+    delay = 0,
+    volume = .065,
+    type = "sine"
 ) {
-  if (!soundEnabled || !audioContext) return;
 
-  try {
-    const ctx = audioContext;
+    if (!soundEnabled) return;
 
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const context = getAudioContext();
 
-    const start = ctx.currentTime + delay;
+    if (!context) return;
 
-    oscillator.type = "sine";
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+
+    const start = context.currentTime + delay;
+
+    oscillator.type = type;
 
     oscillator.frequency.setValueAtTime(
-      frequency,
-      start
+        frequency,
+        start
     );
 
-    gain.gain.setValueAtTime(.001, start);
+    gain.gain.setValueAtTime(.0001, start);
 
     gain.gain.exponentialRampToValueAtTime(
-      volume,
-      start + .025
+        volume,
+        start + .012
     );
 
     gain.gain.exponentialRampToValueAtTime(
-      .001,
-      start + duration
+        .0001,
+        start + duration
     );
 
     oscillator.connect(gain);
-    gain.connect(ctx.destination);
 
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      gain.disconnect();
-    };
+    gain.connect(context.destination);
 
     oscillator.start(start);
-    oscillator.stop(start + duration + .03);
 
-  } catch (error) {}
+    oscillator.stop(
+        start + duration + .025
+    );
 }
 
-function correctSound() {
-  tone(659, .22);
-  tone(880, .32, .09);
-}
+function playSound(type) {
 
-function victorySound() {
-  [523, 659, 784, 1047, 1319].forEach(
-    (note, index) => {
-      tone(note, .45, index * .13, .055);
+    if (!soundEnabled) return;
+
+    switch (type) {
+
+        case "select":
+
+            tone(520, .12, 0, .035);
+
+            break;
+
+        case "correct":
+
+            tone(620, .15);
+            tone(830, .22, .09);
+
+            break;
+
+        case "wrong":
+
+            tone(265, .12, 0, .035);
+            tone(205, .15, .09, .03);
+
+            break;
+
+        case "win":
+
+            [
+                523,
+                659,
+                784,
+                1047,
+                1318
+            ].forEach((frequency, index) => {
+
+                tone(
+                    frequency,
+                    .36,
+                    index * .14,
+                    .07
+                );
+            });
+
+            break;
     }
-  );
-}
-
-/* ========================================
-   ГОЛОСОВАЯ ПОХВАЛА
-======================================== */
-
-const praiseList = [
-  "Умничка! У тебя всё получилось!",
-  "Молодец, моя принцесса!",
-  "Какая ты умница!",
-  "Ура! Ты собрала всю картинку!",
-  "Вот это да! Как красиво!",
-  "Ты просто волшебница!",
-  "Браво! Ты справилась!",
-  "Какая красота! Молодец!",
-  "Ты большая умничка!",
-  "У тебя замечательно получается!",
-  "Ура! Ещё одна победа!",
-  "Молодец! Ты собрала все кусочки!",
-  "Ты очень старалась! И всё получилось!",
-  "Какая чудесная картинка!",
-  "Молодец, солнышко!"
-];
-
-const synth =
-  "speechSynthesis" in window
-    ? window.speechSynthesis
-    : null;
-
-let voices = [];
-
-function loadVoices() {
-  if (!synth) return;
-
-  try {
-    voices = synth.getVoices();
-  } catch (error) {}
-}
-
-loadVoices();
-
-if (synth && synth.addEventListener) {
-  synth.addEventListener(
-    "voiceschanged",
-    loadVoices
-  );
-}
-
-function stopSpeech() {
-  if (!synth) return;
-
-  try {
-    synth.cancel();
-    currentSpeech = null;
-  } catch (error) {}
-}
-
-function speak(text) {
-  if (
-    !soundEnabled ||
-    !synth ||
-    !window.SpeechSynthesisUtterance
-  ) return;
-
-  try {
-    stopSpeech();
-    loadVoices();
-
-    const utterance =
-      new SpeechSynthesisUtterance(text);
-
-    utterance.lang = "ru-RU";
-    utterance.rate = .88;
-    utterance.pitch = 1.1;
-    utterance.volume = .95;
-
-    const russianVoices = voices.filter(voice =>
-      /^ru([-_]|$)/i.test(voice.lang)
-    );
-
-    const voice =
-      russianVoices.find(
-        voice => voice.localService
-      ) || russianVoices[0];
-
-    if (voice) {
-      utterance.voice = voice;
-    }
-
-    currentSpeech = utterance;
-
-    utterance.onend = () => {
-      if (currentSpeech === utterance) {
-        currentSpeech = null;
-      }
-    };
-
-    utterance.onerror = () => {
-      if (currentSpeech === utterance) {
-        currentSpeech = null;
-      }
-    };
-
-    synth.speak(utterance);
-
-  } catch (error) {}
-}
-
-function randomPraise() {
-  const choices = praiseList.filter(
-    text => text !== lastPraise
-  );
-
-  return choices[
-    Math.floor(Math.random() * choices.length)
-  ];
-}
-
-/* ========================================
-   ВОЛШЕБНЫЕ ЭФФЕКТЫ
-======================================== */
-
-function effects(x, y) {
-  const emojis = [
-    "✨", "⭐", "🩷", "🌟", "💖"
-  ];
-
-  for (let i = 0; i < 8; i++) {
-    const element =
-      document.createElement("span");
-
-    element.className = "effect";
-
-    element.textContent =
-      emojis[
-        Math.floor(Math.random() * emojis.length)
-      ];
-
-    element.style.left = x + "px";
-    element.style.top = y + "px";
-
-    element.style.fontSize =
-      (16 + Math.random() * 15) + "px";
-
-    element.style.setProperty(
-      "--dx",
-      (Math.random() * 140 - 70) + "px"
-    );
-
-    element.style.setProperty(
-      "--dy",
-      (-35 - Math.random() * 100) + "px"
-    );
-
-    element.style.setProperty(
-      "--turn",
-      (Math.random() * 130 - 65) + "deg"
-    );
-
-    $("effectsLayer").appendChild(element);
-
-    setTimeout(() => element.remove(), 1200);
-  }
-}
-
-function confetti() {
-  const emojis = [
-    "⭐", "🌸", "💖", "✨", "🦋",
-    "🌟", "🩷", "🩵", "🌈"
-  ];
-
-  for (let i = 0; i < 46; i++) {
-    const element =
-      document.createElement("span");
-
-    element.className = "confetti";
-
-    element.textContent =
-      emojis[
-        Math.floor(Math.random() * emojis.length)
-      ];
-
-    element.style.left =
-      Math.random() * 97 + "vw";
-
-    element.style.fontSize =
-      (15 + Math.random() * 23) + "px";
-
-    element.style.animationDuration =
-      (2 + Math.random() * 2) + "s";
-
-    element.style.animationDelay =
-      Math.random() * .8 + "s";
-
-    element.style.setProperty(
-      "--dx",
-      (Math.random() * 140 - 70) + "px"
-    );
-
-    $("effectsLayer").appendChild(element);
-
-    setTimeout(() => element.remove(), 5000);
-  }
-}
-
-/* ========================================
-   СОЗДАНИЕ ИГРЫ
-======================================== */
-
-function shuffle(array) {
-  for (let i = array.length - 1; i > 0; i--) {
-    const j =
-      Math.floor(Math.random() * (i + 1));
-
-    [array[i], array[j]] =
-      [array[j], array[i]];
-  }
-
-  return array;
-}
-
-function buildPictures() {
-  pictures.innerHTML = "";
-
-  artworks.forEach((artwork, index) => {
-    const button =
-      document.createElement("button");
-
-    button.className =
-      "picture" +
-      (selected === index ? " active" : "");
-
-    button.setAttribute(
-      "aria-label",
-      artwork.name
-    );
-
-    button.title = artwork.name;
-
-    button.setAttribute(
-      "aria-pressed",
-      String(index === selected)
-    );
-
-    button.innerHTML = fullImage(index);
-
-    button.addEventListener("click", () => {
-      if (drag) return;
-
-      unlockAudio();
-
-      if (index === selected && !completed) {
-        return;
-      }
-
-      selected = index;
-
-      startGame();
-
-      tone(720, .24);
-    });
-
-    pictures.appendChild(button);
-  });
-}
-
-function updatePictures() {
-  [...pictures.children].forEach(
-    (button, index) => {
-      button.classList.toggle(
-        "active",
-        selected === index
-      );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(selected === index)
-      );
-    }
-  );
-
-  const active = pictures.children[selected];
-
-  if (active) {
-    const activeRect =
-      active.getBoundingClientRect();
-
-    const picturesRect =
-      pictures.getBoundingClientRect();
-
-    pictures.scrollLeft +=
-      activeRect.left -
-      picturesRect.left -
-      pictures.clientWidth / 2 +
-      activeRect.width / 2;
-  }
-}
-
-function updateProgress() {
-  $("counter").textContent =
-    `🧩 ${placed} / ${size * size}`;
-
-  $("fill").style.width =
-    (placed / (size * size) * 100) + "%";
-}
-
-function clearHints() {
-  clearTimeout(hintTimer);
-
-  cells.forEach(cell => {
-    cell.classList.remove("hint", "near");
-  });
-}
-
-function startGame() {
-  cancelDrag();
-  clearHints();
-  stopSpeech();
-
-  completed = false;
-  placed = 0;
-
-  board.innerHTML = "";
-  tray.innerHTML = "";
-
-  cells = [];
-
-  board.classList.remove("complete");
-
-  board.style.gridTemplateColumns =
-    `repeat(${size}, minmax(0, 1fr))`;
-
-  board.style.gridTemplateRows =
-    `repeat(${size}, minmax(0, 1fr))`;
-
-  $("winner").hidden = true;
-  $("hint").hidden = false;
-  tray.hidden = false;
-
-  document.querySelectorAll(".level").forEach(
-    button => {
-      const active =
-        Number(button.dataset.size) === size;
-
-      button.classList.toggle("active", active);
-
-      button.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-    }
-  );
-
-  updatePictures();
-
-  queue = shuffle(
-    Array.from(
-      { length: size * size },
-      (_, index) => index
-    )
-  );
-
-  const cellFragment =
-    document.createDocumentFragment();
-
-  for (let i = 0; i < size * size; i++) {
-    const cell = document.createElement("div");
-
-    cell.className = "cell";
-    cell.innerHTML = fragment(i);
-
-    cellFragment.appendChild(cell);
-
-    cells.push(cell);
-  }
-
-  board.appendChild(cellFragment);
-
-  for (let i = 0; i < 4; i++) {
-    const slot = document.createElement("div");
-
-    slot.className = "slot";
-
-    tray.appendChild(slot);
-
-    fillSlot(slot);
-  }
-
-  updateProgress();
-
-  scheduleFit();
-}
-
-function fillSlot(slot) {
-  slot.innerHTML = "";
-
-  if (queue.length === 0) {
-    slot.classList.add("empty");
-    return;
-  }
-
-  slot.classList.remove("empty");
-
-  const id = queue.shift();
-
-  const piece =
-    document.createElement("button");
-
-  piece.className = "piece";
-
-  piece.dataset.id = id;
-
-  piece.setAttribute(
-    "aria-label",
-    "Перетащи кусочек " + (id + 1)
-  );
-
-  piece.innerHTML = fragment(id);
-
-  piece.addEventListener(
-    "pointerdown",
-    beginDrag
-  );
-
-  piece.addEventListener(
-    "pointermove",
-    moveDrag
-  );
-
-  piece.addEventListener(
-    "pointerup",
-    finishDrag
-  );
-
-  piece.addEventListener(
-    "pointercancel",
-    cancelPointer
-  );
-
-  piece.addEventListener(
-    "lostpointercapture",
-    cancelPointer
-  );
-
-  piece.addEventListener(
-    "contextmenu",
-    event => {
-      event.preventDefault();
-    }
-  );
-
-  slot.appendChild(piece);
-}
-
-/* ========================================
-   ПЕРЕТАСКИВАНИЕ
-======================================== */
-
-function beginDrag(event) {
-  if (completed || drag) return;
-
-  if (
-    event.pointerType === "mouse" &&
-    event.button !== 0
-  ) {
-    return;
-  }
-
-  event.preventDefault();
-
-  unlockAudio();
-  clearHints();
-
-  const piece = event.currentTarget;
-  const id = Number(piece.dataset.id);
-
-  const target = cells[id];
-
-  const rect =
-    target.getBoundingClientRect();
-
-  const ghost =
-    document.createElement("div");
-
-  ghost.className = "ghost";
-
-  ghost.innerHTML = fragment(id);
-
-  ghost.style.width = rect.width + "px";
-  ghost.style.height = rect.height + "px";
-
-  document.body.appendChild(ghost);
-
-  drag = {
-    pointerId: event.pointerId,
-    piece,
-    id,
-    target,
-    ghost,
-    slot: piece.parentElement,
-    startX: event.clientX,
-    startY: event.clientY,
-    lifted: false,
-
-    offset: event.pointerType === "touch"
-      ? Math.min(36, rect.height * .35)
-      : 0
-  };
-
-  try {
-    piece.setPointerCapture(event.pointerId);
-  } catch (error) {
-    cancelDrag();
-    return;
-  }
-
-  piece.classList.add("dragging");
-
-  target.classList.add("hint");
-
-  updateGhost(
-    event.clientX,
-    event.clientY
-  );
-}
-
-function updateGhost(x, y) {
-  if (!drag) return;
-
-  drag.ghost.style.left = x + "px";
-
-  drag.ghost.style.top =
-    (y - drag.offset) + "px";
-
-  drag.target.classList.toggle(
-    "near",
-    isCorrectPosition(x, y)
-  );
-}
-
-function moveDrag(event) {
-  if (
-    !drag ||
-    drag.pointerId !== event.pointerId
-  ) return;
-
-  event.preventDefault();
-
-  if (
-    Math.hypot(
-      event.clientX - drag.startX,
-      event.clientY - drag.startY
-    ) > 8
-  ) {
-    drag.lifted = true;
-  }
-
-  updateGhost(
-    event.clientX,
-    event.clientY
-  );
-}
-
-function isCorrectPosition(x, y) {
-  if (!drag) return false;
-
-  const rect =
-    drag.target.getBoundingClientRect();
-
-  const boardRect =
-    board.getBoundingClientRect();
-
-  const centerX =
-    rect.left + rect.width / 2;
-
-  const centerY =
-    rect.top + rect.height / 2;
-
-  const tolerance =
-    size === 2 ? .66 : .70;
-
-  const insideBoard =
-    x >= boardRect.left - 8 &&
-    x <= boardRect.right + 8 &&
-    y >= boardRect.top - 8 &&
-    y - drag.offset <= boardRect.bottom + 8;
-
-  const fingerClose =
-    Math.abs(x - centerX) <=
-      rect.width * tolerance &&
-    Math.abs(y - centerY) <=
-      rect.height * tolerance;
-
-  const pieceClose =
-    Math.abs(x - centerX) <=
-      rect.width * tolerance &&
-    Math.abs(y - drag.offset - centerY) <=
-      rect.height * tolerance;
-
-  return (
-    insideBoard &&
-    (fingerClose || pieceClose)
-  );
-}
-
-function releaseDrag() {
-  if (!drag) return;
-
-  const old = drag;
-
-  drag = null;
-
-  old.ghost.remove();
-
-  old.piece.classList.remove("dragging");
-
-  clearHints();
-
-  try {
-    if (
-      old.piece.hasPointerCapture(
-        old.pointerId
-      )
-    ) {
-      old.piece.releasePointerCapture(
-        old.pointerId
-      );
-    }
-  } catch (error) {}
-}
-
-function cancelDrag() {
-  releaseDrag();
-}
-
-function cancelPointer(event) {
-  if (
-    drag &&
-    drag.pointerId === event.pointerId
-  ) {
-    cancelDrag();
-  }
-}
-
-function finishDrag(event) {
-  if (
-    !drag ||
-    drag.pointerId !== event.pointerId
-  ) return;
-
-  event.preventDefault();
-
-  const current = drag;
-
-  const moved =
-    current.lifted ||
-    Math.hypot(
-      event.clientX - current.startX,
-      event.clientY - current.startY
-    ) > 8;
-
-  const correct =
-    moved &&
-    isCorrectPosition(
-      event.clientX,
-      event.clientY
-    );
-
-  releaseDrag();
-
-  if (!correct) {
-    return;
-  }
-
-  const rect =
-    current.target.getBoundingClientRect();
-
-  current.target.classList.add("filled");
-
-  placed++;
-
-  effects(
-    rect.left + rect.width / 2,
-    rect.top + rect.height / 2
-  );
-
-  fillSlot(current.slot);
-
-  updateProgress();
-
-  if (placed === size * size) {
-    winGame();
-  } else {
-    correctSound();
-  }
-}
-
-window.addEventListener("blur", cancelDrag);
-
-document.addEventListener(
-  "visibilitychange",
-  () => {
-    if (document.hidden) {
-      cancelDrag();
-      stopSpeech();
-    } else {
-      scheduleFit();
-      updateFullscreenButton();
-    }
-  }
-);
-
-/* ========================================
-   ПОБЕДА
-======================================== */
-
-function winGame() {
-  if (completed) return;
-
-  completed = true;
-
-  const reward = size - 1;
-
-  stars += reward;
-
-  $("stars").textContent = stars;
-
-  saveSettings();
-
-  board.classList.add("complete");
-
-  tray.hidden = true;
-
-  $("hint").hidden = true;
-  $("winner").hidden = false;
-
-  lastPraise = randomPraise();
-
-  $("praise").textContent = lastPraise;
-
-  $("winner")
-    .querySelector(".winner-stars")
-    .textContent =
-      "⭐".repeat(reward) + " 👑";
-
-  victorySound();
-
-  speak(lastPraise);
-
-  confetti();
-
-  scheduleFit();
-}
-
-/* ========================================
-   КНОПКИ
-======================================== */
-
-document.querySelectorAll(".level").forEach(
-  button => {
-    button.addEventListener("click", () => {
-      if (drag) return;
-
-      unlockAudio();
-
-      const newSize =
-        Number(button.dataset.size);
-
-      if (
-        newSize === size &&
-        !completed
-      ) return;
-
-      size = newSize;
-
-      startGame();
-
-      tone(600, .2);
-      tone(800, .24, .12);
-    });
-  }
-);
-
-$("restart").addEventListener("click", () => {
-  if (drag) return;
-
-  unlockAudio();
-
-  startGame();
-
-  tone(550, .25);
-});
-
-$("next").addEventListener("click", () => {
-  if (drag) return;
-
-  unlockAudio();
-
-  selected =
-    (selected + 1) % artworks.length;
-
-  startGame();
-
-  tone(700, .25);
-  tone(950, .25, .12);
-});
-
-$("hint").addEventListener("click", () => {
-  if (drag || completed) return;
-
-  unlockAudio();
-
-  clearHints();
-
-  const piece =
-    tray.querySelector(".piece");
-
-  if (!piece) return;
-
-  const id = Number(piece.dataset.id);
-
-  const target = cells[id];
-
-  target.classList.add("hint");
-
-  const rect =
-    target.getBoundingClientRect();
-
-  effects(
-    rect.left + rect.width / 2,
-    rect.top + rect.height / 2
-  );
-
-  if (piece.animate) {
-    piece.animate(
-      [
-        { transform: "scale(1)" },
-        { transform: "scale(1.12)" },
-        { transform: "scale(1)" }
-      ],
-      {
-        duration: 600,
-        iterations: 3
-      }
-    );
-  }
-
-  tone(800, .3);
-
-  hintTimer =
-    setTimeout(clearHints, 3000);
-});
-
-$("repeat").addEventListener("click", () => {
-  if (!lastPraise) return;
-
-  soundEnabled = true;
-
-  updateSoundButton();
-  saveSettings();
-
-  unlockAudio();
-
-  speak(lastPraise);
-});
-
-function updateSoundButton() {
-  $("sound").textContent =
-    soundEnabled ? "🔊" : "🔇";
-
-  $("sound").setAttribute(
-    "aria-pressed",
-    String(soundEnabled)
-  );
-
-  $("sound").title = soundEnabled
-    ? "Выключить звук"
-    : "Включить звук";
 }
 
 $("sound").addEventListener("click", () => {
-  soundEnabled = !soundEnabled;
 
-  if (soundEnabled) {
-    unlockAudio();
+    soundEnabled = !soundEnabled;
 
-    if (completed && lastPraise) {
-      speak(lastPraise);
-    } else {
-      speak("Давай соберём картинку!");
+    $("sound").textContent =
+        soundEnabled ? "🔊" : "🔇";
+
+    $("sound").setAttribute(
+        "aria-pressed",
+        String(soundEnabled)
+    );
+
+    if (soundEnabled) {
+
+        playSound("correct");
     }
-
-  } else {
-    stopSpeech();
-
-    if (audioContext) {
-      audioContext.suspend().catch(() => {});
-    }
-  }
-
-  updateSoundButton();
-
-  saveSettings();
 });
 
-/* ========================================
-   ЗАПУСК
-======================================== */
+/* =========================================================
+   УВЕДОМЛЕНИЯ
+========================================================= */
 
-buildPictures();
+function showToast(text) {
 
-updateSoundButton();
+    const toast = $("toast");
 
-updateFullscreenButton();
+    clearTimeout(toastTimer);
+
+    toast.textContent = text;
+
+    toast.classList.add("show");
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    }, 1100);
+}
+
+/* =========================================================
+   ВЫБОР РИСУНКА
+========================================================= */
+
+function openPictures() {
+
+    finishInteraction(null, true);
+
+    const grid = $("pictureGrid");
+
+    grid.innerHTML = "";
+
+    pictures.forEach((picture, index) => {
+
+        const button =
+            document.createElement("button");
+
+        button.className = "picture-card";
+
+        if (index === pictureIndex) {
+            button.classList.add("active");
+        }
+
+        button.innerHTML = `
+            ${getPictureSVG(index)}
+            <span>${picture.name}</span>
+        `;
+
+        button.addEventListener("click", () => {
+
+            pictureIndex = index;
+
+            $("picturesModal").hidden = true;
+            $("winModal").hidden = true;
+
+            startGame();
+
+            playSound("select");
+        });
+
+        grid.appendChild(button);
+    });
+
+    $("picturesModal").hidden = false;
+
+    $("closePictures").focus();
+}
+
+function closePictures() {
+
+    $("picturesModal").hidden = true;
+
+    if (completed) {
+
+        $("winModal").hidden = false;
+    }
+
+    $("pictures").focus();
+}
+
+$("pictures").addEventListener(
+    "click",
+    openPictures
+);
+
+$("closePictures").addEventListener(
+    "click",
+    closePictures
+);
+
+$("picturesModal").addEventListener(
+    "click",
+    event => {
+
+        if (event.target === $("picturesModal")) {
+
+            closePictures();
+        }
+    }
+);
+
+/* =========================================================
+   УРОВНИ СЛОЖНОСТИ
+========================================================= */
+
+document
+    .querySelectorAll(".level")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const newLevel = Number(
+                button.dataset.level
+            );
+
+            if (newLevel === level) return;
+
+            level = newLevel;
+
+            startGame();
+
+            playSound("select");
+        });
+    });
+
+function updateLevelButtons() {
+
+    document
+        .querySelectorAll(".level")
+        .forEach(button => {
+
+            const active =
+                Number(button.dataset.level) === level;
+
+            button.classList.toggle(
+                "active",
+                active
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+        });
+}
+
+/* =========================================================
+   ПЕРЕЗАПУСК
+========================================================= */
+
+$("restart").addEventListener("click", () => {
+
+    startGame();
+
+    playSound("select");
+});
+
+$("playAgain").addEventListener("click", () => {
+
+    $("winModal").hidden = true;
+
+    startGame();
+
+    playSound("select");
+});
+
+$("nextPicture").addEventListener("click", () => {
+
+    pictureIndex =
+        (pictureIndex + 1) % pictures.length;
+
+    $("winModal").hidden = true;
+
+    startGame();
+
+    playSound("select");
+});
+
+$("choosePicture").addEventListener("click", () => {
+
+    $("winModal").hidden = true;
+
+    openPictures();
+});
+
+/* =========================================================
+   ПОЛНОЭКРАННЫЙ РЕЖИМ
+
+   Если игра запущена внутри iframe,
+   кнопка самой игры автоматически скрывается.
+
+   Остаётся кнопка внешней оболочки сайта.
+
+   При самостоятельном запуске HTML
+   внутренняя кнопка остаётся.
+========================================================= */
+
+const fullscreenButton = $("fullscreen");
+
+function isInsideShell() {
+
+    try {
+
+        return window.self !== window.top;
+
+    } catch (error) {
+
+        return true;
+    }
+}
+
+function initializeFullscreen() {
+
+    const embedded = isInsideShell();
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    /*
+        Дополнительный способ явного скрытия
+        кнопки через параметр:
+        index.html?embed=1
+    */
+
+    const forceEmbedded =
+        params.get("embed") === "1";
+
+    if (embedded || forceEmbedded) {
+
+        fullscreenButton.hidden = true;
+
+        return;
+    }
+
+    fullscreenButton.hidden = false;
+}
+
+fullscreenButton.addEventListener(
+    "click",
+    async () => {
+
+        try {
+
+            const fullElement =
+                document.fullscreenElement ||
+                document.webkitFullscreenElement;
+
+            if (!fullElement) {
+
+                const root =
+                    document.documentElement;
+
+                const request =
+                    root.requestFullscreen ||
+                    root.webkitRequestFullscreen;
+
+                if (request) {
+
+                    await request.call(root);
+
+                } else {
+
+                    showToast(
+                        "Полный экран недоступен"
+                    );
+                }
+
+            } else {
+
+                const exit =
+                    document.exitFullscreen ||
+                    document.webkitExitFullscreen;
+
+                if (exit) {
+
+                    await exit.call(document);
+                }
+            }
+
+        } catch (error) {
+
+            showToast(
+                "Браузер не разрешил полный экран"
+            );
+        }
+    }
+);
+
+function updateFullscreenIcon() {
+
+    const active = Boolean(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement
+    );
+
+    fullscreenButton.textContent =
+        active ? "✕" : "⛶";
+
+    fullscreenButton.title =
+        active
+            ? "Выйти из полного экрана"
+            : "На весь экран";
+
+    requestAnimationFrame(resizeBoard);
+}
+
+document.addEventListener(
+    "fullscreenchange",
+    updateFullscreenIcon
+);
+
+document.addEventListener(
+    "webkitfullscreenchange",
+    updateFullscreenIcon
+);
+
+/* =========================================================
+   АДАПТАЦИЯ РАЗМЕРА ИГРОВОГО ПОЛЯ
+
+   Поле автоматически занимает максимально
+   доступное пространство между панелями.
+========================================================= */
+
+function resizeBoard() {
+
+    const area = $("gameArea");
+
+    const frame = $("boardFrame");
+
+    const bounds = area.getBoundingClientRect();
+
+    const available = Math.min(
+        bounds.width - 6,
+        bounds.height - 9,
+        690
+    );
+
+    const size = Math.max(
+        1,
+        Math.floor(available)
+    );
+
+    frame.style.width = size + "px";
+    frame.style.height = size + "px";
+
+    updateTrayArrows();
+}
+
+window.addEventListener("resize", () => {
+
+    if (interaction) {
+        finishInteraction(null, true);
+    }
+
+    requestAnimationFrame(resizeBoard);
+});
+
+window.addEventListener(
+    "orientationchange",
+    () => {
+
+        setTimeout(resizeBoard, 150);
+    }
+);
+
+if ("ResizeObserver" in window) {
+
+    const observer = new ResizeObserver(() => {
+
+        requestAnimationFrame(resizeBoard);
+    });
+
+    observer.observe($("gameArea"));
+    observer.observe(tray);
+}
+
+/* =========================================================
+   КЛАВИАТУРА
+========================================================= */
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+
+        if (!$("picturesModal").hidden) {
+
+            closePictures();
+
+            return;
+        }
+
+        if (interaction) {
+
+            finishInteraction(null, true);
+        }
+
+        clearSelection();
+    }
+});
+
+/* =========================================================
+   ЗАПУСК ИГРЫ
+========================================================= */
+
+function startGame() {
+
+    clearTimeout(winTimer);
+    clearTimeout(toastTimer);
+
+    finishInteraction(null, true);
+
+    clearSelection();
+
+    completed = false;
+    placedCount = 0;
+
+    $("toast").classList.remove("show");
+
+    $("winModal").hidden = true;
+
+    $("confetti").innerHTML = "";
+
+    updatePreview();
+
+    updateLevelButtons();
+
+    generatePieces();
+
+    renderBoard();
+
+    renderTray();
+
+    setHint(false);
+
+    updateProgress();
+
+    requestAnimationFrame(() => {
+
+        resizeBoard();
+
+        updateTrayArrows();
+    });
+}
+
+/* =========================================================
+   ИНИЦИАЛИЗАЦИЯ
+========================================================= */
+
+createArtwork();
+
+initializeFullscreen();
 
 startGame();
-
-fitBoard();
-
-window.addEventListener("load", () => {
-  fitBoard();
-  updatePictures();
-});
 
 </script>
 
