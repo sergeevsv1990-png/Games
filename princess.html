@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наряди принцессу</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(
+    180deg, #bce5ff, #e8dcff, #ffe0ef
+  );
+  color: #77529c;
+  text-align: center;
+  user-select: none;
+  overflow-x: hidden;
+}
+
+button, a {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button {
+  border: none;
+  font-family: inherit;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 12px 12px 30px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+h1 {
+  font-size: clamp(19px, 5vw, 28px);
+  margin: 8px 0;
+}
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: white;
+  font-size: 29px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #d8bce9;
+}
+
+button:active, a:active {
+  transform: scale(.91);
+}
+
+.scene {
+  position: relative;
+  margin: 14px 0;
+  border: 5px solid white;
+  border-radius: 35px;
+  background: linear-gradient(#c4eaff, #fff0fa);
+  overflow: hidden;
+  box-shadow: 0 8px 22px #9c7ac832;
+}
+
+.scene svg {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 48vh, 490px);
+}
+
+.cloud {
+  position: absolute;
+  font-size: 53px;
+  opacity: .75;
+  pointer-events: none;
+}
+
+.c1 { top: 8%; left: 4%; }
+.c2 { top: 24%; right: 3%; }
+
+.star {
+  position: absolute;
+  font-size: 26px;
+  animation: glow 2s infinite alternate;
+  pointer-events: none;
+}
+
+.s1 { top: 16%; right: 18%; }
+.s2 { top: 38%; left: 9%; }
+.s3 { top: 58%; right: 9%; }
+.s4 { top: 5%; left: 29%; }
+
+@keyframes glow {
+  from { opacity: .4; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+#princess {
+  transform-origin: 160px 390px;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% { transform: translateY(-3px); }
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.action {
+  flex: 1;
+  min-height: 70px;
+  padding: 10px 5px;
+  border-radius: 23px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #70468c;
+  box-shadow: 0 5px 0 #c9a6e5;
+}
+
+.action span {
+  display: block;
+  font-size: 34px;
+}
+
+.magic {
+  background: #fff3b8;
+}
+
+.dad {
+  background: #ffd0e4;
+}
+
+.panel {
+  background: #ffffffbd;
+  padding: 12px;
+  margin: 15px 0;
+  border-radius: 26px;
+  box-shadow: 0 5px 15px #a47abe25;
+}
+
+.label {
+  margin: 0 0 12px;
+  font-size: 19px;
+  font-weight: bold;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.choice {
+  width: 100%;
+  min-height: 62px;
+  border-radius: 20px;
+  background: white;
+  font-size: 34px;
+  border: 4px solid white;
+  box-shadow: 0 4px 0 #e1cee9;
+  position: relative;
+}
+
+.choice.selected {
+  border-color: #a76be1;
+}
+
+.choice.selected::after {
+  content: "✓";
+  position: absolute;
+  right: -4px;
+  top: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #9654d6;
+  color: white;
+  font-size: 17px;
+  line-height: 24px;
+}
+
+#message {
+  background: white;
+  color: #a64a87;
+  border-radius: 22px;
+  padding: 12px;
+  min-height: 52px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 19px;
+}
+
+.particle {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  font-size: 30px;
+  animation: fly 1.7s ease-out forwards;
+}
+
+@keyframes fly {
+  from {
+    transform: translate(0, 0) scale(.5);
+    opacity: 1;
+  }
+
+  to {
+    transform: translate(var(--x), -190px)
+               rotate(45deg) scale(1.3);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<header>
+  <a href="index.html" class="round"
+     aria-label="Домой">🏠</a>
+
+  <h1>Моя принцесса</h1>
+
+  <button class="round" id="sound"
+          aria-label="Звук">🔊</button>
+</header>
+
+<div class="scene" id="scene">
+
+  <div class="cloud c1">☁️</div>
+  <div class="cloud c2">☁️</div>
+
+  <div class="star s1">✨</div>
+  <div class="star s2">⭐</div>
+  <div class="star s3">✨</div>
+  <div class="star s4">💖</div>
+
+  <svg viewBox="0 0 320 440"
+       xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+      <linearGradient id="dressGradient"
+                      x1="0" y1="0"
+                      x2="0.8" y2="1">
+        <stop id="dressLight"
+              offset="0%" stop-color="#ffbada"/>
+        <stop id="dressDark"
+              offset="100%" stop-color="#ff72ae"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Сказочный дворец -->
+
+    <g opacity=".32" fill="#ffffff">
+
+      <rect x="15" y="230"
+            width="45" height="155" rx="8"/>
+
+      <rect x="260" y="230"
+            width="45" height="155" rx="8"/>
+
+      <path d="M7 232 L37 175 L68 232Z"/>
+      <path d="M252 232 L282 175 L313 232Z"/>
+
+      <rect x="45" y="285"
+            width="230" height="110" rx="15"/>
+
+      <path d="M35 180 L35 145 L65 157 L35 168Z"
+            fill="#ff95c5"/>
+
+      <path d="M280 180 L280 145 L310 157 L280 168Z"
+            fill="#ff95c5"/>
+
+    </g>
+
+    <!-- Земля -->
+
+    <ellipse cx="160" cy="415"
+             rx="190" ry="39"
+             fill="#d8f4e5"/>
+
+    <ellipse cx="160" cy="405"
+             rx="104" ry="15"
+             fill="#c5aedc"
+             opacity=".35"/>
+
+    <!-- Принцесса -->
+
+    <g id="princess">
+
+      <!-- Волосы сзади -->
+
+      <g id="hairBack" fill="#ad693d">
+
+        <path id="longHair"
+          d="M91 120
+             Q83 48 160 47
+             Q237 48 229 120
+             L244 243
+             Q207 269 160 249
+             Q110 269 76 243Z"/>
+
+        <g id="ponyHair" display="none">
+          <ellipse cx="160" cy="117"
+                   rx="71" ry="77"/>
+          <ellipse cx="91" cy="170"
+                   rx="31" ry="72"
+                   transform="rotate(16 91 170)"/>
+          <ellipse cx="229" cy="170"
+                   rx="31" ry="72"
+                   transform="rotate(-16 229 170)"/>
+        </g>
+
+        <g id="bunHair" display="none">
+          <circle cx="160" cy="65" r="46"/>
+          <ellipse cx="160" cy="122"
+                   rx="72" ry="76"/>
+        </g>
+
+        <g id="shortHair" display="none">
+          <ellipse cx="160" cy="123"
+                   rx="74" ry="78"/>
+          <circle cx="106" cy="162" r="25"/>
+          <circle cx="214" cy="162" r="25"/>
+        </g>
+
+      </g>
+
+      <!-- Ножки -->
+
+      <g fill="#ffdbbd">
+        <rect x="132" y="352"
+              width="22" height="45" rx="11"/>
+        <rect x="167" y="352"
+              width="22" height="45" rx="11"/>
+      </g>
+
+      <!-- Туфельки -->
+
+      <g id="shoes" fill="#e865a1">
+        <ellipse cx="137" cy="396"
+                 rx="22" ry="11"/>
+        <ellipse cx="183" cy="396"
+                 rx="22" ry="11"/>
+
+        <circle cx="135" cy="392"
+                r="4" fill="white"/>
+        <circle cx="185" cy="392"
+                r="4" fill="white"/>
+      </g>
+
+      <!-- Шея -->
+
+      <rect x="146" y="167"
+            width="28" height="41"
+            rx="12" fill="#ffdbbd"/>
+
+      <!-- Ручки -->
+
+      <g stroke="#ffdbbd"
+         stroke-width="22"
+         stroke-linecap="round"
+         fill="none">
+
+        <path d="M120 215 Q85 235 73 277"/>
+        <path d="M200 215 Q235 235 247 277"/>
+
+      </g>
+
+      <circle cx="71" cy="281"
+              r="13" fill="#ffdbbd"/>
+      <circle cx="249" cy="281"
+              r="13" fill="#ffdbbd"/>
+
+      <!-- Платье -->
+
+      <g fill="url(#dressGradient)">
+
+        <circle cx="116" cy="213" r="22"/>
+        <circle cx="204" cy="213" r="22"/>
+
+        <path d="M115 202
+                 Q160 184 205 202
+                 L188 265
+                 L132 265Z"/>
+
+        <path d="M132 251
+                 Q78 279 48 365
+                 Q160 414 272 365
+                 Q242 279 188 251Z"/>
+
+      </g>
+
+      <!-- Воротничок -->
+
+      <path d="M132 196
+               Q160 225 188 196"
+            fill="none"
+            stroke="white"
+            stroke-width="8"
+            stroke-linecap="round"/>
+
+      <!-- Складки платья -->
+
+      <g fill="none"
+         stroke="white"
+         opacity=".32"
+         stroke-width="5"
+         stroke-linecap="round">
+
+        <path d="M140 264 Q112 313 102 371"/>
+        <path d="M180 264 Q208 313 218 371"/>
+        <path d="M160 272 L160 380"/>
+
+      </g>
+
+      <!-- Кружево -->
+
+      <path d="M55 354 Q160 397 265 354"
+            stroke="white"
+            stroke-width="7"
+            stroke-dasharray="2 12"
+            stroke-linecap="round"
+            fill="none"/>
+
+      <!-- Пояс -->
+
+      <rect x="126" y="247"
+            width="68" height="15"
+            rx="7" fill="#fff2bd"/>
+
+      <path d="M160 254
+               Q121 230 126 260
+               Q130 277 160 254
+               Q199 230 194 260
+               Q190 277 160 254"
+            fill="#fff8df"/>
+
+      <circle cx="160" cy="254"
+              r="9" fill="#ffd15c"/>
+
+      <!-- Узоры -->
+
+      <g id="pattern"></g>
+
+      <!-- Ушки -->
+
+      <circle cx="101" cy="136"
+              r="13" fill="#ffdbbd"/>
+      <circle cx="219" cy="136"
+              r="13" fill="#ffdbbd"/>
+
+      <!-- Лицо -->
+
+      <ellipse cx="160" cy="126"
+               rx="61" ry="63"
+               fill="#ffe0c4"/>
+
+      <!-- Чёлка -->
+
+      <g id="hairFront" fill="#ad693d">
+
+        <path d="M98 126
+                 Q83 55 160 54
+                 Q235 56 222 126
+                 Q204 113 192 84
+                 Q155 116 111 107Z"/>
+
+      </g>
+
+      <!-- Глазки -->
+
+      <g fill="#553a50">
+
+        <ellipse cx="136" cy="132"
+                 rx="9" ry="13"/>
+
+        <ellipse cx="184" cy="132"
+                 rx="9" ry="13"/>
+
+      </g>
+
+      <g fill="white">
+
+        <circle cx="139" cy="127" r="4"/>
+        <circle cx="187" cy="127" r="4"/>
+
+      </g>
+
+      <!-- Щёчки -->
+
+      <g fill="#ff9fa9" opacity=".6">
+
+        <ellipse cx="119" cy="151"
+                 rx="12" ry="7"/>
+
+        <ellipse cx="201" cy="151"
+                 rx="12" ry="7"/>
+
+      </g>
+
+      <!-- Улыбка -->
+
+      <path d="M145 158 Q160 174 175 158"
+            stroke="#ce687c"
+            stroke-width="4"
+            fill="none"
+            stroke-linecap="round"/>
+
+      <!-- Серёжки -->
+
+      <circle cx="101" cy="149"
+              r="5" fill="#ffdb55"/>
+      <circle cx="219" cy="149"
+              r="5" fill="#ffdb55"/>
+
+      <!-- Корона -->
+
+      <g id="crown">
+
+        <path id="crownBody"
+              d="M119 74
+                 L109 34
+                 L139 49
+                 L160 15
+                 L181 49
+                 L211 34
+                 L201 74Z"
+              fill="#ffda57"
+              stroke="#e9ad37"
+              stroke-width="3"
+              stroke-linejoin="round"/>
+
+        <rect x="117" y="65"
+              width="86" height="14"
+              rx="7" fill="#fff0a5"/>
+
+        <circle cx="109" cy="34"
+                r="6" fill="#fff3b3"/>
+
+        <circle cx="211" cy="34"
+                r="6" fill="#fff3b3"/>
+
+        <circle cx="160" cy="15"
+                r="7" fill="#fff3b3"/>
+
+        <path id="gem"
+              d="M160 40 L172 54
+                 L160 68 L148 54Z"
+              fill="#ff69ac"/>
+
+      </g>
+
+      <text id="headAccessory"
+            x="160" y="75"
+            font-size="69"
+            text-anchor="middle"
+            display="none">🎀</text>
+
+    </g>
+
+    <!-- Цветочки -->
+
+    <text x="12" y="410" font-size="32">🌷</text>
+    <text x="263" y="415" font-size="34">🌸</text>
+    <text x="43" y="425" font-size="24">🌼</text>
+    <text x="242" y="429" font-size="23">🌷</text>
+
+  </svg>
+
+</div>
+
+<div id="message" aria-live="polite">
+  💖 Какая красавица!
+</div>
+
+<div class="actions">
+
+  <button class="action magic" id="magic">
+    <span>🪄</span>
+    Волшебство
+  </button>
+
+  <button class="action dad" id="dad">
+    <span>👨‍👧</span>
+    Папа
+  </button>
+
+</div>
+
+<section class="panel">
+  <div class="label">👗 Платья</div>
+  <div class="options" id="dresses"></div>
+</section>
+
+<section class="panel">
+  <div class="label">👑 Украшения</div>
+  <div class="options" id="crowns"></div>
+</section>
+
+<section class="panel">
+  <div class="label">💇‍♀️ Причёски</div>
+  <div class="options" id="hairstyles"></div>
+</section>
+
+<section class="panel">
+  <div class="label">🎨 Цвет волос</div>
+  <div class="options" id="hairColors"></div>
+</section>
+
+<section class="panel">
+  <div class="label">🥿 Туфельки</div>
+  <div class="options" id="shoeColors"></div>
+</section>
+
+<section class="panel">
+  <div class="label">✨ Узоры на платье</div>
+  <div class="options" id="patterns"></div>
+</section>
+
+</main>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const dresses = [
+  ["#ffbada","#fa68aa"],
+  ["#b7e6ff","#539ef7"],
+  ["#e6c5ff","#ad72ec"],
+  ["#fff0ab","#ffc54d"],
+  ["#b3ffe4","#45cda2"],
+  ["#ffb3b3","#ed617a"],
+  ["#ffffff","#c8dcef"],
+  ["#ffd8b5","#ff956b"]
+];
+
+const hairColors = [
+  "#75432e",
+  "#edbd62",
+  "#392a32",
+  "#c76c39"
+];
+
+const shoeColors = [
+  "#f46da9",
+  "#629ef3",
+  "#d89eff",
+  "#e9b637"
+];
+
+const crownIcons = ["👑","🎀","🌸","🦋"];
+const hairIcons = ["👧🏻","🎀","🌷","💇‍♀️"];
+const patternIcons = ["⭐","🌸","💖","🦋"];
+
+const phrases = [
+  "Папа очень сильно тебя любит!",
+  "Моя маленькая принцесса!",
+  "Какая ты красивая!",
+  "Умничка моя!",
+  "Какое красивое платье!",
+  "Ты моё солнышко!",
+  "Папа тебя обнимает!",
+  "Я так рад играть с тобой!",
+  "Ты моя радость!",
+  "Давай ещё поиграем!"
+];
+
+let state = {
+  dress: 0,
+  crown: 0,
+  hair: 0,
+  hairColor: 1,
+  shoes: 0,
+  pattern: 0
+};
+
+const limits = {
+  dress: 8,
+  crown: 4,
+  hair: 4,
+  hairColor: 4,
+  shoes: 4,
+  pattern: 4
+};
+
+try {
+  const saved = JSON.parse(
+    localStorage.getItem("princessOutfit")
+  );
+
+  if (saved) {
+    for (const key in state) {
+      if (
+        Number.isInteger(saved[key]) &&
+        saved[key] >= 0 &&
+        saved[key] < limits[key]
+      ) {
+        state[key] = saved[key];
+      }
+    }
+  }
+} catch (e) {}
+
+let soundEnabled = true;
+let audioContext;
+let lastPhrase = -1;
+
+function save() {
+  try {
+    localStorage.setItem(
+      "princessOutfit",
+      JSON.stringify(state)
+    );
+  } catch (e) {}
+}
+
+function music(notes = [523, 659, 784]) {
+  if (!soundEnabled) return;
+
+  try {
+    const AudioAPI =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if (!AudioAPI) return;
+
+    if (!audioContext) {
+      audioContext = new AudioAPI();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    notes.forEach((frequency, index) => {
+
+      const oscillator =
+        audioContext.createOscillator();
+
+      const gain =
+        audioContext.createGain();
+
+      const time =
+        audioContext.currentTime + index * .12;
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+
+      gain.gain.setValueAtTime(.001, time);
+
+      gain.gain.exponentialRampToValueAtTime(
+        .065, time + .025
+      );
+
+      gain.gain.exponentialRampToValueAtTime(
+        .001, time + .45
+      );
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(time);
+      oscillator.stop(time + .5);
+
+    });
+
+  } catch (e) {}
+}
+
+function speak(text) {
+  if (!soundEnabled) return;
+
+  if (!("speechSynthesis" in window)) return;
+
+  try {
+    window.speechSynthesis.cancel();
+
+    const voice =
+      new SpeechSynthesisUtterance(text);
+
+    voice.lang = "ru-RU";
+    voice.rate = .85;
+    voice.pitch = .92;
+    voice.volume = .8;
+
+    const russianVoice =
+      window.speechSynthesis.getVoices()
+      .find(v => v.lang.startsWith("ru"));
+
+    if (russianVoice) {
+      voice.voice = russianVoice;
+    }
+
+    window.speechSynthesis.speak(voice);
+
+  } catch (e) {}
+}
+
+function sparkle(
+  symbols = ["✨","⭐","💖","🌸"],
+  count = 12
+) {
+  const rect = $("scene").getBoundingClientRect();
+
+  const centerX =
+    rect.left + rect.width / 2;
+
+  const centerY = Math.max(
+    120,
+    Math.min(
+      window.innerHeight - 30,
+      rect.top + rect.height * .65
+    )
+  );
+
+  for (let i = 0; i < count; i++) {
+
+    const el = document.createElement("div");
+
+    el.className = "particle";
+
+    el.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    el.style.left =
+      centerX + Math.random() * 160 - 80 + "px";
+
+    el.style.top =
+      centerY + Math.random() * 80 + "px";
+
+    el.style.setProperty(
+      "--x",
+      Math.random() * 180 - 90 + "px"
+    );
+
+    el.style.animationDelay =
+      Math.random() * .3 + "s";
+
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 2200);
+  }
+}
+
+function render() {
+
+  const dress = dresses[state.dress];
+
+  $("dressLight").setAttribute(
+    "stop-color", dress[0]
+  );
+
+  $("dressDark").setAttribute(
+    "stop-color", dress[1]
+  );
+
+  $("hairBack").setAttribute(
+    "fill", hairColors[state.hairColor]
+  );
+
+  $("hairFront").setAttribute(
+    "fill", hairColors[state.hairColor]
+  );
+
+  $("shoes").setAttribute(
+    "fill", shoeColors[state.shoes]
+  );
+
+  const hairstyles = [
+    "longHair",
+    "ponyHair",
+    "bunHair",
+    "shortHair"
+  ];
+
+  hairstyles.forEach((id, index) => {
+    $(id).setAttribute(
+      "display",
+      index === state.hair ? "inline" : "none"
+    );
+  });
+
+  $("crown").setAttribute(
+    "display",
+    state.crown === 0 ? "inline" : "none"
+  );
+
+  $("headAccessory").setAttribute(
+    "display",
+    state.crown === 0 ? "none" : "inline"
+  );
+
+  $("headAccessory").textContent =
+    crownIcons[state.crown];
+
+  const positions = [
+    [134, 302],
+    [186, 302],
+    [105, 339],
+    [160, 343],
+    [215, 339]
+  ];
+
+  $("pattern").replaceChildren();
+
+  positions.forEach(([x,y]) => {
+
+    const element = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "text"
+    );
+
+    element.setAttribute("x", x);
+    element.setAttribute("y", y);
+    element.setAttribute("font-size", "20");
+    element.setAttribute("text-anchor", "middle");
+
+    element.textContent =
+      patternIcons[state.pattern];
+
+    $("pattern").appendChild(element);
+
+  });
+
+  document.querySelectorAll(".choice")
+    .forEach(button => {
+
+      const key = button.dataset.key;
+
+      const selected =
+        Number(button.dataset.index) === state[key];
+
+      button.classList.toggle(
+        "selected", selected
+      );
+
+      button.setAttribute(
+        "aria-pressed", String(selected)
+      );
+
+    });
+
+  save();
+}
+
+function createOptions(
+  container,
+  key,
+  values,
+  isColor = false
+) {
+
+  values.forEach((value, index) => {
+
+    const button = document.createElement("button");
+
+    button.className = "choice";
+    button.dataset.key = key;
+    button.dataset.index = index;
+
+    button.setAttribute(
+      "aria-label",
+      "Вариант " + (index + 1)
+    );
+
+    if (isColor) {
+
+      button.style.background =
+        Array.isArray(value)
+          ? `linear-gradient(135deg,
+             ${value[0]}, ${value[1]})`
+          : value;
+
+    } else {
+      button.textContent = value;
+    }
+
+    button.addEventListener("click", () => {
+
+      state[key] = index;
+
+      render();
+
+      music([659, 880]);
+
+      sparkle(["✨","⭐","💖"], 7);
+
+      const messages = [
+        "💖 Как красиво!",
+        "✨ Настоящее волшебство!",
+        "🌸 Какая прелесть!",
+        "👑 Сказочная принцесса!",
+        "🩷 Очень красиво!"
+      ];
+
+      $("message").textContent =
+        messages[
+          Math.floor(Math.random() * messages.length)
+        ];
+
+    });
+
+    $(container).appendChild(button);
+  });
+}
+
+createOptions(
+  "dresses", "dress", dresses, true
+);
+
+createOptions(
+  "crowns", "crown", crownIcons
+);
+
+createOptions(
+  "hairstyles", "hair", hairIcons
+);
+
+createOptions(
+  "hairColors", "hairColor", hairColors, true
+);
+
+createOptions(
+  "shoeColors", "shoes", shoeColors, true
+);
+
+createOptions(
+  "patterns", "pattern", patternIcons
+);
+
+$("magic").addEventListener("click", () => {
+
+  for (const key in state) {
+    state[key] =
+      Math.floor(Math.random() * limits[key]);
+  }
+
+  render();
+
+  music([523,659,784,1047,1319]);
+
+  sparkle(["✨","⭐","🌟","💫","🦋"], 24);
+
+  $("message").textContent =
+    "🪄 Чудеса случаются!";
+
+});
+
+$("dad").addEventListener("click", () => {
+
+  let index;
+
+  do {
+    index = Math.floor(Math.random() * phrases.length);
+  } while (index === lastPhrase);
+
+  lastPhrase = index;
+
+  const phrase = phrases[index];
+
+  $("message").textContent = "❤️ " + phrase;
+
+  sparkle(["❤️","💖","💕","🩷"], 22);
+
+  speak(phrase);
+
+});
+
+$("scene").addEventListener("click", () => {
+
+  sparkle(["🦋","🌸","💖","✨"], 12);
+
+  music([784,988,1175]);
+
+});
+
+$("sound").addEventListener("click", () => {
+
+  soundEnabled = !soundEnabled;
+
+  $("sound").textContent =
+    soundEnabled ? "🔊" : "🔇";
+
+  if (!soundEnabled) {
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+
+  } else {
+    music();
+  }
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>

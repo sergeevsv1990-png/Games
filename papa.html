@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Папа и дочка ❤️</title>
+<style>
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+user-select:none;
+}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+overflow:hidden;
+background:#cceeff;
+touch-action:manipulation;
+}
+button{
+border:none;
+cursor:pointer;
+font-family:inherit;
+}
+#game{
+position:relative;
+width:100vw;
+height:100vh;
+height:100dvh;
+overflow:hidden;
+background:linear-gradient(#86d5ff,#def5ff 60%,#fff1fa);
+}
+#top{
+position:absolute;
+top:12px;
+left:12px;
+right:12px;
+display:flex;
+justify-content:space-between;
+z-index:30;
+}
+.round{
+width:58px;
+height:58px;
+border-radius:50%;
+background:#ffffffed;
+font-size:30px;
+box-shadow:0 5px 12px #6487b644;
+}
+#sun{
+position:absolute;
+top:9%;
+right:10%;
+font-size:75px;
+animation:pulse 3s infinite;
+}
+.cloud{
+position:absolute;
+font-size:85px;
+opacity:.85;
+animation:cloud 30s linear infinite;
+}
+.c1{top:12%;left:-25%}
+.c2{top:24%;left:-25%;animation-delay:-16s}
+@keyframes cloud{
+from{transform:translateX(0)}
+to{transform:translateX(150vw)}
+}
+#land{
+position:absolute;
+bottom:-9%;
+left:-15%;
+width:130%;
+height:48%;
+border-radius:50% 50% 0 0;
+background:linear-gradient(#a8eb92,#66cc86);
+}
+.tree{
+position:absolute;
+font-size:clamp(75px,23vw,150px);
+bottom:32%;
+}
+.t1{left:-7%}
+.t2{right:-7%}
+.t3{left:19%;bottom:39%;font-size:75px}
+#title{
+position:absolute;
+top:12%;
+left:10%;
+width:80%;
+padding:14px;
+border-radius:28px;
+background:#ffffffed;
+color:#875ba9;
+font-weight:bold;
+font-size:clamp(20px,5.5vw,30px);
+text-align:center;
+box-shadow:0 6px 15px #7799cc33;
+z-index:5;
+}
+#family{
+position:absolute;
+bottom:20%;
+left:5%;
+z-index:7;
+display:flex;
+align-items:flex-end;
+transform-origin:bottom center;
+animation:walk 2s infinite;
+}
+#dad{
+font-size:clamp(65px,19vw,110px);
+}
+#daughter{
+font-size:clamp(45px,14vw,85px);
+margin-left:-12px;
+}
+@keyframes walk{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-7px)}
+}
+#target{
+position:absolute;
+bottom:27%;
+right:8%;
+font-size:clamp(85px,26vw,155px);
+background:transparent;
+z-index:9;
+animation:bounce 2s infinite;
+padding:8px;
+}
+@keyframes bounce{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.08)}
+}
+#action{
+position:absolute;
+bottom:5%;
+left:6%;
+width:88%;
+min-height:80px;
+border-radius:35px;
+background:linear-gradient(#ffaddb,#f77abc);
+box-shadow:0 7px 0 #d95d9e,0 12px 24px #b14d8844;
+color:white;
+font-size:clamp(23px,6vw,34px);
+font-weight:bold;
+z-index:15;
+padding:12px;
+}
+#action:active{
+transform:translateY(5px);
+box-shadow:0 2px 0 #d95d9e;
+}
+#hand{
+position:absolute;
+right:17%;
+bottom:47%;
+font-size:48px;
+z-index:10;
+pointer-events:none;
+animation:point 1s infinite;
+}
+@keyframes point{
+50%{transform:translateY(12px)}
+}
+#progress{
+position:absolute;
+top:26%;
+left:0;
+width:100%;
+text-align:center;
+font-size:23px;
+z-index:6;
+letter-spacing:5px;
+}
+.flower{
+position:absolute;
+font-size:30px;
+z-index:3;
+pointer-events:none;
+}
+.butterfly{
+position:absolute;
+font-size:32px;
+z-index:4;
+pointer-events:none;
+animation:fly 7s ease-in-out infinite;
+}
+@keyframes fly{
+0%,100%{transform:translate(0,0) rotate(-15deg)}
+50%{transform:translate(65px,-55px) rotate(15deg)}
+}
+.sparkle{
+position:absolute;
+z-index:40;
+pointer-events:none;
+font-size:35px;
+animation:spark 1.7s ease-out forwards;
+}
+@keyframes spark{
+0%{transform:translate(0,0) scale(.4);opacity:1}
+65%{opacity:1}
+100%{
+transform:translate(var(--x),var(--y)) scale(1.4);
+opacity:0;
+}
+}
+#gift{
+position:absolute;
+left:50%;
+bottom:42%;
+font-size:65px;
+z-index:14;
+pointer-events:none;
+transform:translateX(-50%);
+}
+.give{
+animation:give 1s ease-in-out forwards;
+}
+@keyframes give{
+0%{transform:translate(-90px,60px) scale(.7)}
+50%{transform:translate(-20px,-50px) scale(1.2)}
+100%{transform:translate(70px,30px) scale(.4);opacity:0}
+}
+#family.hug{
+left:50%;
+bottom:25%;
+transform:translateX(-50%);
+animation:none;
+}
+#family.hug #daughter{
+margin-left:-35px;
+}
+#heart{
+position:absolute;
+display:none;
+left:50%;
+bottom:45%;
+transform:translateX(-50%);
+font-size:95px;
+z-index:12;
+pointer-events:none;
+}
+#heart.show{
+display:block;
+animation:love 1.3s infinite;
+}
+@keyframes love{
+0%,100%{transform:translateX(-50%) scale(1)}
+50%{transform:translateX(-50%) scale(1.2)}
+}
+@media(max-height:500px){
+#title{
+top:3%;
+left:20%;
+width:60%;
+font-size:18px;
+padding:8px;
+}
+#progress{top:18%;font-size:17px}
+#action{min-height:52px;font-size:20px;bottom:3%}
+#dad{font-size:65px}
+#daughter{font-size:45px}
+#target{font-size:80px}
+#family{bottom:23%;left:20%}
+#target{right:20%}
+#hand{bottom:50%;right:25%;font-size:35px}
+#heart{font-size:60px;bottom:48%}
+.round{width:48px;height:48px;font-size:25px}
+}
+</style>
+</head>
+<body>
+
+<div id="game">
+
+<div id="top">
+<button class="round" onclick="goHome()" aria-label="Домой">🏠</button>
+<button class="round" id="sound" onclick="toggleSound()" aria-label="Звук">🔊</button>
+</div>
+
+<div id="sun">☀️</div>
+<div class="cloud c1">☁️</div>
+<div class="cloud c2">☁️</div>
+
+<div id="land"></div>
+
+<div class="tree t1">🌳</div>
+<div class="tree t2">🌳</div>
+<div class="tree t3">🌲</div>
+
+<div class="butterfly" style="top:37%;left:16%">🦋</div>
+<div class="butterfly" style="top:32%;left:65%;animation-delay:-3s">🦋</div>
+
+<div id="title">Прогулка с папой ❤️</div>
+<div id="progress"></div>
+
+<div id="family">
+<div id="dad">👨</div>
+<div id="daughter">👸</div>
+</div>
+
+<button id="target" aria-label="Играть">🐶</button>
+
+<div id="hand">👇</div>
+<div id="gift"></div>
+<div id="heart">❤️</div>
+
+<button id="action">💖 Начать прогулку</button>
+
+</div>
+
+<script>
+const game=document.getElementById("game");
+const title=document.getElementById("title");
+const target=document.getElementById("target");
+const action=document.getElementById("action");
+const progress=document.getElementById("progress");
+const hand=document.getElementById("hand");
+const family=document.getElementById("family");
+const gift=document.getElementById("gift");
+const heart=document.getElementById("heart");
+
+let sound=true;
+let stage=-1;
+let busy=false;
+let audio=null;
+
+const scenes=[
+{
+title:"Покормим собачку!",
+icon:"🐶",
+button:"🦴 Дать косточку",
+gift:"🦴",
+voice:"Смотри, собачка! Давай дадим ей косточку!",
+praise:"Гав-гав! Спасибо! Какая ты молодец!",
+effect:"💕"
+},
+{
+title:"Угостим лошадку!",
+icon:"🐴",
+button:"🍎 Дать яблочко",
+gift:"🍎",
+voice:"Какая красивая лошадка! Угости её яблочком!",
+praise:"И-го-го! Лошадка очень рада!",
+effect:"✨"
+},
+{
+title:"Привет, бабочка!",
+icon:"🦋",
+button:"🌈 Позвать бабочку",
+gift:"🌸",
+voice:"Смотри, какая бабочка! Позови её!",
+praise:"Ура! Бабочка прилетела к тебе!",
+effect:"🦋"
+},
+{
+title:"Цветочки для мамы",
+icon:"🌷",
+button:"💐 Собрать букет",
+gift:"💐",
+voice:"Давай соберём красивые цветочки для мамы!",
+praise:"Какой чудесный букет! Мама будет рада!",
+effect:"🌸"
+},
+{
+title:"Волшебный замок!",
+icon:"🏰",
+button:"🪄 Открыть замок",
+gift:"🔑",
+voice:"Мы пришли в волшебный замок! Давай откроем его!",
+praise:"Ура! Добро пожаловать, маленькая принцесса!",
+effect:"⭐"
+},
+{
+title:"Папины объятия",
+icon:"🤗",
+button:"❤️ Обнять папу",
+gift:"💖",
+voice:"Иди скорее к папе! Папа хочет тебя обнять!",
+praise:"Я тебя очень люблю, моя маленькая принцесса!",
+effect:"❤️"
+}
+];
+
+function speak(text){
+if(!sound || !("speechSynthesis" in window))return;
+try{
+speechSynthesis.cancel();
+const msg=new SpeechSynthesisUtterance(text);
+msg.lang="ru-RU";
+msg.rate=.85;
+msg.pitch=1.1;
+speechSynthesis.speak(msg);
+}catch(e){}
+}
+
+function music(){
+if(!sound)return;
+try{
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+if(!audio)audio=new AC();
+if(audio.state==="suspended")audio.resume();
+
+[523,659,784,1047].forEach((frequency,i)=>{
+const osc=audio.createOscillator();
+const gain=audio.createGain();
+osc.type="sine";
+osc.frequency.value=frequency;
+osc.connect(gain);
+gain.connect(audio.destination);
+
+const t=audio.currentTime+i*.13;
+gain.gain.setValueAtTime(.06,t);
+gain.gain.exponentialRampToValueAtTime(.001,t+.35);
+osc.start(t);
+osc.stop(t+.36);
+});
+}catch(e){}
+}
+
+function sparkle(symbol,count=16){
+for(let i=0;i<count;i++){
+const star=document.createElement("div");
+star.className="sparkle";
+star.textContent=Math.random()>.35?symbol:"✨";
+star.style.left=(25+Math.random()*50)+"%";
+star.style.top=(43+Math.random()*25)+"%";
+star.style.setProperty("--x",(Math.random()*250-125)+"px");
+star.style.setProperty("--y",(-80-Math.random()*240)+"px");
+star.style.animationDelay=(Math.random()*.4)+"s";
+game.appendChild(star);
+setTimeout(()=>star.remove(),2300);
+}
+}
+
+function showScene(){
+busy=false;
+family.classList.remove("hug");
+heart.classList.remove("show");
+target.style.display="block";
+hand.style.display="block";
+
+const scene=scenes[stage];
+
+title.textContent=scene.title;
+target.textContent=scene.icon;
+target.setAttribute("aria-label",scene.button);
+action.textContent=scene.button;
+
+progress.textContent=
+"💖".repeat(stage)+"🤍".repeat(scenes.length-stage);
+
+speak(scene.voice);
+}
+
+function play(){
+if(busy)return;
+
+if(stage===-1 || stage>=scenes.length){
+stage=0;
+music();
+showScene();
+return;
+}
+
+busy=true;
+const scene=scenes[stage];
+
+hand.style.display="none";
+gift.textContent=scene.gift;
+gift.classList.remove("give");
+void gift.offsetWidth;
+gift.classList.add("give");
+
+music();
+sparkle(scene.effect);
+
+progress.textContent=
+"💖".repeat(stage+1)+
+"🤍".repeat(scenes.length-stage-1);
+
+if(stage===scenes.length-1){
+finish();
+return;
+}
+
+title.textContent="Умничка! 💖";
+action.textContent="✨ Молодец!";
+
+setTimeout(()=>{
+speak(scene.praise);
+},350);
+
+setTimeout(()=>{
+stage++;
+action.textContent="🌈 Идём дальше";
+title.textContent="Пойдём дальше?";
+
+target.style.display="none";
+hand.style.display="none";
+
+action.onclick=()=>{
+action.onclick=play;
+showScene();
+};
+},2200);
+}
+
+function finish(){
+stage=scenes.length;
+
+target.style.display="none";
+hand.style.display="none";
+family.classList.add("hug");
+heart.classList.add("show");
+
+title.textContent="Папа тебя любит! ❤️";
+action.textContent="💖 Ещё раз";
+progress.textContent="💖💖💖💖💖💖";
+
+speak("Я тебя очень люблю, моя маленькая принцесса!");
+
+sparkle("❤️",25);
+
+setTimeout(()=>sparkle("💖",18),1000);
+setTimeout(()=>sparkle("🌟",16),2000);
+
+game.style.background=
+"linear-gradient(#a9d8ff,#f9d4f2,#fff0f8)";
+
+setTimeout(()=>{
+busy=false;
+},1500);
+}
+
+function toggleSound(){
+sound=!sound;
+document.getElementById("sound").textContent=sound?"🔊":"🔇";
+
+if(!sound){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+}else{
+speak("Звук включён!");
+}
+}
+
+function goHome(){
+if("speechSynthesis" in window)speechSynthesis.cancel();
+window.location.href="index.html";
+}
+
+const flowers=["🌷","🌼","🌸","🌻","🌺"];
+
+for(let i=0;i<15;i++){
+const flower=document.createElement("div");
+flower.className="flower";
+flower.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+flower.style.left=(Math.random()*94)+"%";
+flower.style.bottom=(12+Math.random()*22)+"%";
+flower.style.fontSize=(20+Math.random()*17)+"px";
+game.appendChild(flower);
+}
+
+action.onclick=play;
+target.onclick=play;
+</script>
+</body>
+</html>

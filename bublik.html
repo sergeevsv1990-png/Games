@@ -2,451 +2,3349 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Бублик 3.0</title>
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#bceaff">
+
+<title>Волшебный парк собачек</title>
+
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;
-user-select:none;-webkit-user-select:none}
-body{margin:0;overflow:hidden;background:#bce9fa;
-font-family:Arial,sans-serif;touch-action:none}
-canvas{display:block;position:absolute;inset:0}
-#menu{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
-width:min(100%,520px);display:grid;grid-template-columns:repeat(4,1fr);
-gap:9px;padding:12px 15px max(15px,env(safe-area-inset-bottom));
-background:#ffffff75;border-radius:30px 30px 0 0;
-backdrop-filter:blur(8px)}
-button{border:0;border-radius:23px;background:#fffdf5;
-font-size:clamp(27px,5.4vh,43px);height:clamp(48px,8.5vh,76px);
-box-shadow:0 5px 0 #0002,inset 0 -5px 0 #00000009;
-touch-action:none;cursor:pointer}
-button:active{transform:scale(.88)}
-#top{position:fixed;top:max(12px,env(safe-area-inset-top));
-left:12px;right:12px;display:flex;justify-content:space-between;
-align-items:center;pointer-events:none}
-#top button{font-size:23px;width:46px;height:46px;
-background:#ffffffad;pointer-events:auto}
-#name{font-size:24px;font-weight:bold;color:#fff;
-text-shadow:0 3px 5px #72502e55;letter-spacing:1px}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+:root{
+  --pink:#ff91c5;
+  --blue:#80cfff;
+  --purple:#7959ab;
+  --white:#ffffff;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+  background:#dff4ff;
+  color:#70558e;
+  overscroll-behavior:none;
+}
+
+button,a{
+  touch-action:manipulation;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+button{
+  border:none;
+  outline-offset:2px;
+}
+
+button:active{
+  transform:scale(.91);
+}
+
+#app{
+  height:100vh;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  max-width:950px;
+  margin:auto;
+  overflow:hidden;
+  background:#fff0fa;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+
+/* Верхняя панель */
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:5px;
+  padding:7px 9px;
+  background:linear-gradient(120deg,#d0efff,#ffe0f3);
+  flex-shrink:0;
+  z-index:20;
+}
+
+.round{
+  width:47px;
+  height:47px;
+  border-radius:50%;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  font-size:26px;
+  box-shadow:0 4px 0 #d7c9ef;
+  flex-shrink:0;
+}
+
+#petTitle{
+  flex:1;
+  min-width:0;
+  text-align:center;
+}
+
+#petName{
+  font-size:clamp(18px,5vw,27px);
+  font-weight:900;
+  color:#a65aab;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+#breed{
+  font-size:12px;
+  font-weight:bold;
+  color:#7d83ad;
+}
+
+#stars{
+  background:#fff9df;
+  border:2px solid #fff;
+  border-radius:20px;
+  padding:8px;
+  font-size:17px;
+  font-weight:bold;
+  color:#ac721d;
+  white-space:nowrap;
+}
+
+/* Показатели заботы */
+
+#status{
+  background:#fff9fd;
+  display:flex;
+  padding:7px 9px;
+  gap:8px;
+  flex-shrink:0;
+}
+
+.meter{
+  display:flex;
+  align-items:center;
+  gap:3px;
+  flex:1;
+  min-width:0;
+  font-size:19px;
+}
+
+.track{
+  background:#eee6f4;
+  height:13px;
+  border-radius:20px;
+  overflow:hidden;
+  flex:1;
+  box-shadow:inset 0 2px 3px #0000000b;
+}
+
+.fill{
+  height:100%;
+  width:65%;
+  border-radius:20px;
+  transition:width .45s ease;
+}
+
+#foodBar{
+  background:linear-gradient(90deg,#ffb365,#ffd977);
+}
+
+#waterBar{
+  background:linear-gradient(90deg,#59baff,#85e2ff);
+}
+
+#cleanBar{
+  background:linear-gradient(90deg,#57d9bc,#9de7c0);
+}
+
+#loveBar{
+  background:linear-gradient(90deg,#ff82af,#ffb4d7);
+}
+
+/* Игровое пространство */
+
+#middle{
+  display:flex;
+  flex:1;
+  min-height:0;
+  overflow:hidden;
+}
+
+#park{
+  position:relative;
+  flex:1;
+  min-width:0;
+  overflow:hidden;
+  touch-action:none;
+  background:linear-gradient(
+    180deg,
+    #8edbff 0%,
+    #c9f1ff 43%,
+    #a6e69a 44%,
+    #b9ee9e 70%,
+    #91de89 100%
+  );
+  isolation:isolate;
+}
+
+#park.night{
+  background:linear-gradient(
+    #6373b6,
+    #b3b6ee 43%,
+    #73b9a0 44%,
+    #619c84
+  );
+}
+
+#sun{
+  position:absolute;
+  top:7%;
+  left:8%;
+  font-size:clamp(38px,11vw,68px);
+  animation:sunMove 5s ease-in-out infinite;
+}
+
+@keyframes sunMove{
+  50%{transform:translateY(-6px) rotate(12deg)}
+}
+
+.cloud{
+  position:absolute;
+  background:#ffffffdf;
+  width:75px;
+  height:25px;
+  border-radius:50px;
+  filter:drop-shadow(0 5px 0 #ffffff30);
+}
+
+.cloud:before,
+.cloud:after{
+  content:"";
+  position:absolute;
+  background:inherit;
+  border-radius:50%;
+}
+
+.cloud:before{
+  width:38px;
+  height:38px;
+  left:12px;
+  top:-18px;
+}
+
+.cloud:after{
+  width:30px;
+  height:30px;
+  right:9px;
+  top:-12px;
+}
+
+.cloud1{
+  left:39%;
+  top:12%;
+  animation:cloudMove 11s ease-in-out infinite alternate;
+}
+
+.cloud2{
+  left:67%;
+  top:26%;
+  transform:scale(.7);
+  animation:cloudMove 14s ease-in-out infinite alternate;
+}
+
+@keyframes cloudMove{
+  from{margin-left:-12px}
+  to{margin-left:23px}
+}
+
+#rainbow{
+  position:absolute;
+  top:15%;
+  left:27%;
+  font-size:clamp(53px,17vw,100px);
+  opacity:.65;
+}
+
+#hill1,#hill2{
+  position:absolute;
+  width:90%;
+  height:28%;
+  border-radius:50%;
+  background:#a7df91;
+  top:32%;
+  left:-30%;
+}
+
+#hill2{
+  left:48%;
+  top:34%;
+  background:#90d487;
+}
+
+#house{
+  position:absolute;
+  top:27%;
+  right:8%;
+  font-size:clamp(44px,14vw,90px);
+}
+
+#tree{
+  position:absolute;
+  top:27%;
+  left:4%;
+  font-size:clamp(52px,15vw,100px);
+}
+
+#fence{
+  position:absolute;
+  top:43%;
+  left:-4%;
+  width:108%;
+  height:25px;
+  opacity:.7;
+  background:repeating-linear-gradient(
+    90deg,
+    #fff8e8 0px,
+    #fff8e8 8px,
+    transparent 8px,
+    transparent 24px
+  );
+  border-top:5px solid #fff8e8;
+  border-bottom:5px solid #fff8e8;
+}
+
+.flower{
+  position:absolute;
+  font-size:21px;
+  opacity:.9;
+  pointer-events:none;
+  animation:sway 3s ease-in-out infinite;
+}
+
+@keyframes sway{
+  50%{transform:rotate(12deg)}
+}
+
+.butterfly{
+  position:absolute;
+  font-size:27px;
+  z-index:2;
+  pointer-events:none;
+  animation:butterfly 8s ease-in-out infinite;
+}
+
+@keyframes butterfly{
+  0%,100%{transform:translate(0,0) rotate(-12deg)}
+  25%{transform:translate(35px,-24px) rotate(12deg)}
+  50%{transform:translate(64px,18px) rotate(-8deg)}
+  75%{transform:translate(23px,32px) rotate(15deg)}
+}
+
+#hint{
+  position:absolute;
+  z-index:15;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:8px 14px;
+  background:#ffffffdc;
+  border:2px solid #fff;
+  border-radius:25px;
+  font-weight:bold;
+  font-size:clamp(12px,3.5vw,17px);
+  color:#8a5caa;
+  text-align:center;
+  white-space:nowrap;
+  pointer-events:none;
+  box-shadow:0 3px 10px #6278b21a;
+}
+
+/* Правая панель собачек */
+
+#pets{
+  width:clamp(71px,20vw,106px);
+  background:linear-gradient(#e4f5ff,#ffe1f1);
+  padding:5px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  overflow-y:auto;
+  scrollbar-width:none;
+  flex-shrink:0;
+  border-left:3px solid #fff;
+}
+
+#pets::-webkit-scrollbar{
+  display:none;
+}
+
+.petButton{
+  flex:1 0 65px;
+  min-height:65px;
+  background:#ffffffeb;
+  border-radius:19px;
+  padding:2px;
+  border:3px solid transparent;
+  box-shadow:0 3px 0 #d2cfe8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#79559b;
+  overflow:hidden;
+}
+
+.petButton.selected{
+  border-color:#ff83bd;
+  background:#fff0f8;
+  box-shadow:0 3px 0 #ffafd4;
+}
+
+.petButton svg{
+  width:49px;
+  height:44px;
+  max-width:100%;
+  overflow:visible;
+}
+
+.petButton span{
+  font-size:11px;
+  font-weight:900;
+  max-width:100%;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Собачка */
+
+#dog{
+  position:absolute;
+  left:50%;
+  top:64%;
+  width:min(74%,245px);
+  max-height:65%;
+  aspect-ratio:1/1;
+  transform:translate(-50%,-50%);
+  z-index:7;
+  touch-action:none;
+  will-change:left,top,transform;
+}
+
+#dogArt{
+  position:absolute;
+  inset:0;
+  transform-origin:50% 90%;
+  animation:breathe 2.7s ease-in-out infinite;
+}
+
+#dogArt svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
+  filter:drop-shadow(0 5px 3px #46582925);
+}
+
+@keyframes breathe{
+  50%{transform:translateY(-3px) scale(1.015)}
+}
+
+#dog.running #dogArt{
+  animation:run .23s ease-in-out infinite;
+}
+
+@keyframes run{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-11px) rotate(3deg)}
+}
+
+#dog.happy #dogArt{
+  animation:happy .45s ease-in-out 2;
+}
+
+@keyframes happy{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-18px) rotate(5deg)}
+}
+
+#dog.sleeping #dogArt{
+  animation:sleep 3s ease-in-out infinite;
+}
+
+@keyframes sleep{
+  0%,100%{transform:scaleY(.83) rotate(-5deg)}
+  50%{transform:scaleY(.87) rotate(-5deg)}
+}
+
+.tail{
+  transform-origin:153px 153px;
+  animation:wag .45s ease-in-out infinite alternate;
+}
+
+@keyframes wag{
+  from{transform:rotate(-18deg)}
+  to{transform:rotate(22deg)}
+}
+
+#dog.sleeping .tail{
+  animation:none;
+}
+
+#dog.running .legLeft{
+  animation:leg .23s linear infinite alternate;
+}
+
+#dog.running .legRight{
+  animation:leg .23s linear infinite alternate-reverse;
+}
+
+@keyframes leg{
+  from{transform:translateY(-6px)}
+  to{transform:translateY(4px)}
+}
+
+#mouthToy{
+  position:absolute;
+  top:53%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(30px,10vw,53px);
+  z-index:8;
+  pointer-events:none;
+}
+
+#sleepText{
+  position:absolute;
+  top:3%;
+  right:2%;
+  font-size:32px;
+  display:none;
+  animation:zzz 2s ease-in-out infinite;
+}
+
+#dog.sleeping #sleepText{
+  display:block;
+}
+
+@keyframes zzz{
+  50%{
+    transform:translateY(-18px);
+    opacity:.5;
+  }
+}
+
+#foam{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+}
+
+.soap{
+  position:absolute;
+  width:25%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(
+    circle at 30% 25%,
+    white,
+    #f5ffffe6 40%,
+    #a9e9ffe0 100%
+  );
+  border:2px solid white;
+}
+
+#careObject{
+  position:absolute;
+  z-index:12;
+  left:50%;
+  top:79%;
+  transform:translate(-50%,-50%);
+  font-size:clamp(48px,15vw,83px);
+  pointer-events:none;
+}
+
+#careObject.show{
+  animation:careMove .55s ease-in-out infinite alternate;
+}
+
+@keyframes careMove{
+  from{transform:translate(-55%,-55%) rotate(-10deg)}
+  to{transform:translate(-45%,-45%) rotate(10deg)}
+}
+
+#hand{
+  position:absolute;
+  bottom:3%;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:62px;
+  z-index:10;
+  display:none;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 3px #0002);
+}
+
+#handToy{
+  position:absolute;
+  font-size:40px;
+  top:-15px;
+  left:18px;
+}
+
+#flyingToy{
+  position:absolute;
+  display:none;
+  font-size:42px;
+  z-index:11;
+  pointer-events:none;
+}
+
+#aim{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:9;
+  pointer-events:none;
+}
+
+.particle{
+  position:absolute;
+  z-index:18;
+  font-size:28px;
+  pointer-events:none;
+  animation:floatUp 1.4s ease-out forwards;
+}
+
+@keyframes floatUp{
+  0%{
+    opacity:1;
+    transform:translate(-50%,-50%) scale(.5);
+  }
+  50%{
+    opacity:1;
+    transform:translate(-50%,-90px) scale(1.25);
+  }
+  100%{
+    opacity:0;
+    transform:translate(-50%,-145px) scale(.8);
+  }
+}
+
+.bubble{
+  position:absolute;
+  border-radius:50%;
+  border:2px solid white;
+  background:radial-gradient(
+    circle at 30% 30%,
+    #fff,
+    #a7eaff77 40%,
+    #ffb3db66
+  );
+  z-index:17;
+  pointer-events:none;
+  animation:bubbleUp 1.8s ease-out forwards;
+}
+
+@keyframes bubbleUp{
+  from{
+    transform:translateY(0) scale(.5);
+    opacity:1;
+  }
+  to{
+    transform:translateY(-145px) scale(1.3);
+    opacity:0;
+  }
+}
+
+/* Нижняя панель */
+
+#controls{
+  flex-shrink:0;
+  padding:7px;
+  background:linear-gradient(120deg,#ffebf6,#e0f3ff);
+  border-top:4px solid white;
+}
+
+.row{
+  display:grid;
+  gap:6px;
+}
+
+#careRow{
+  grid-template-columns:repeat(7,minmax(0,1fr));
+}
+
+#toyRow{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  margin-top:8px;
+}
+
+.action{
+  background:white;
+  min-width:0;
+  min-height:52px;
+  padding:4px 0;
+  border:3px solid #fff;
+  border-radius:17px;
+  box-shadow:0 4px 0 #d9cce8;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:#865d9d;
+  gap:2px;
+}
+
+.action .icon{
+  font-size:clamp(23px,7vw,36px);
+  line-height:1.12;
+}
+
+.action small{
+  font-size:clamp(9px,2.35vw,13px);
+  font-weight:bold;
+  white-space:nowrap;
+}
+
+.action.active{
+  border-color:#ff86bc;
+  background:#fff0f7;
+  box-shadow:0 4px 0 #ffa9ce;
+}
+
+#toyRow .action{
+  background:#f7fcff;
+}
+
+#toyRow .action.active{
+  border-color:#5bbcff;
+  background:#d8f2ff;
+  box-shadow:0 4px 0 #7acafd;
+}
+
+@media(max-height:650px){
+  header{padding:4px 7px}
+  .round{width:41px;height:41px;font-size:23px}
+  #status{padding:4px 7px}
+  .action{min-height:45px}
+  .action .icon{font-size:24px}
+  #controls{padding:5px}
+  .petButton{flex-basis:58px;min-height:58px}
+  .petButton svg{height:38px}
+  #dog{width:min(64%,185px)}
+}
+
+@media(orientation:landscape) and (max-height:500px){
+  header{padding:3px 8px}
+  #status{padding:2px 10px}
+  #controls{display:flex;gap:8px}
+  #careRow{flex:7}
+  #toyRow{flex:5;margin-top:0}
+  #pets{width:80px}
+  #dog{width:min(45%,160px)}
+  #hand{font-size:43px}
+  #handToy{font-size:29px}
+  #hint{font-size:12px;padding:5px 9px}
+  .action small{display:none}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .cloud,.flower,.butterfly,#sun{
+    animation:none;
+  }
+}
+
 </style>
 </head>
+
 <body>
-<canvas id="c"></canvas>
-<div id="top">
-<button id="sound">🔊</button>
-<div id="name">🐾 Бублик</div>
-<button id="full">⛶</button>
+
+<div id="app">
+
+  <header>
+
+    <a href="index.html"
+       class="round"
+       aria-label="На главную">🏠</a>
+
+    <div id="petTitle">
+      <div id="petName"></div>
+      <div id="breed"></div>
+    </div>
+
+    <div id="stars">⭐ 0</div>
+
+    <button class="round"
+            id="soundButton"
+            aria-label="Включить или выключить звук">
+      🔊
+    </button>
+
+  </header>
+
+  <div id="status">
+
+    <div class="meter" aria-label="Сытость">
+      🍗
+      <div class="track">
+        <div class="fill" id="foodBar"></div>
+      </div>
+    </div>
+
+    <div class="meter" aria-label="Вода">
+      💧
+      <div class="track">
+        <div class="fill" id="waterBar"></div>
+      </div>
+    </div>
+
+    <div class="meter" aria-label="Чистота">
+      🫧
+      <div class="track">
+        <div class="fill" id="cleanBar"></div>
+      </div>
+    </div>
+
+    <div class="meter" aria-label="Любовь">
+      ❤️
+      <div class="track">
+        <div class="fill" id="loveBar"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="middle">
+
+    <div id="park">
+
+      <div id="sun">☀️</div>
+
+      <div class="cloud cloud1"></div>
+      <div class="cloud cloud2"></div>
+
+      <div id="rainbow">🌈</div>
+
+      <div id="hill1"></div>
+      <div id="hill2"></div>
+
+      <div id="fence"></div>
+
+      <div id="tree">🌳</div>
+      <div id="house">🏡</div>
+
+      <div class="butterfly"
+           style="top:28%;left:18%">🦋</div>
+
+      <div class="butterfly"
+           style="top:18%;left:55%;animation-delay:-4s">
+        🦋
+      </div>
+
+      <div id="hint">Погладь собачку! 💕</div>
+
+      <div id="dog">
+        <div id="dogArt"></div>
+        <div id="foam"></div>
+        <div id="mouthToy"></div>
+        <div id="sleepText">💤</div>
+      </div>
+
+      <div id="careObject"></div>
+
+      <svg id="aim" aria-hidden="true">
+        <path id="aimPath"
+          stroke="#ffffff"
+          stroke-width="6"
+          stroke-linecap="round"
+          stroke-dasharray="3 13"
+          fill="none"/>
+        <circle id="aimTarget"
+          r="17"
+          fill="#ff9acb88"
+          stroke="#fff"
+          stroke-width="4"
+          visibility="hidden"/>
+      </svg>
+
+      <div id="hand">
+        🫴
+        <span id="handToy">🎾</span>
+      </div>
+
+      <div id="flyingToy">🎾</div>
+
+    </div>
+
+    <aside id="pets" aria-label="Выбор собачки"></aside>
+
+  </div>
+
+  <div id="controls">
+
+    <div class="row" id="careRow">
+
+      <button class="action" data-care="food">
+        <span class="icon">🍗</span>
+        <small>Кормить</small>
+      </button>
+
+      <button class="action" data-care="water">
+        <span class="icon">💧</span>
+        <small>Поить</small>
+      </button>
+
+      <button class="action active" data-care="pet">
+        <span class="icon">🖐️</span>
+        <small>Гладить</small>
+      </button>
+
+      <button class="action" data-care="wash">
+        <span class="icon">🧼</span>
+        <small>Мыть</small>
+      </button>
+
+      <button class="action" data-care="shower">
+        <span class="icon">🚿</span>
+        <small>Душ</small>
+      </button>
+
+      <button class="action" data-care="brush">
+        <span class="icon">🪮</span>
+        <small>Чесать</small>
+      </button>
+
+      <button class="action" data-care="sleep">
+        <span class="icon" id="sleepIcon">🌙</span>
+        <small id="sleepLabel">Спать</small>
+      </button>
+
+    </div>
+
+    <div class="row" id="toyRow">
+
+      <button class="action" data-toy="🎾">
+        <span class="icon">🎾</span>
+        <small>Мячик</small>
+      </button>
+
+      <button class="action" data-toy="🪢">
+        <span class="icon">🪢</span>
+        <small>Верёвочка</small>
+      </button>
+
+      <button class="action" data-toy="🦴">
+        <span class="icon">🦴</span>
+        <small>Косточка</small>
+      </button>
+
+      <button class="action" data-toy="🥏">
+        <span class="icon">🥏</span>
+        <small>Тарелка</small>
+      </button>
+
+      <button class="action" data-toy="🧸">
+        <span class="icon">🧸</span>
+        <small>Мишка</small>
+      </button>
+
+    </div>
+
+  </div>
+
 </div>
-<div id="menu">
-<button data-a="food" style="background:#fff1c5">🦴</button>
-<button data-a="ball" style="background:#dcffc7">🎾</button>
-<button data-a="bath" style="background:#caf2ff">🛁</button>
-<button data-a="bubble" style="background:#fbe0ff">🫧</button>
-<button data-a="butter" style="background:#ffe4bd">🦋</button>
-<button data-a="rain" style="background:#d7eaff">🌧️</button>
-<button data-a="love" style="background:#ffdce5">❤️</button>
-<button data-a="sleep" id="moon" style="background:#e4ddff">🌙</button>
-</div>
+
 <script>
-const C=document.getElementById('c'),g=C.getContext('2d'),
-menu=document.getElementById('menu'),
-moon=document.getElementById('moon'),
-S=Math.sin,P=Math.PI,R=Math.random;
-let w,h,s,cx,cy,t=0,last=0,joy=0,bark=0,
-sleep=false,rain=false,muted=false,ac,
-mx=0,my=0,px=0,py=0,down=false,
-food=0,ball=0,bath=0,butter=0,jump=0,
-bubbles=[],parts=[],lastPet=-1,lastBark=-1,
-dogX=0,dogY=0,lastSnore=0;
 
-function resize(){
- w=innerWidth;h=innerHeight;
- let d=Math.min(devicePixelRatio||1,2);
- C.width=w*d;C.height=h*d;
- C.style.width=w+'px';C.style.height=h+'px';
- g.setTransform(d,0,0,d,0,0);
- let area=menu.getBoundingClientRect().top;
- s=Math.max(.2,Math.min(w/350,(area-55)/365));
- cx=w/2;cy=55+(area-55)/2+55*s;
-}
-onresize=resize;
-resize();
+"use strict";
 
-function oval(x,y,a,b,col,r=0){
- g.beginPath();g.ellipse(x,y,a,b,r,0,2*P);
- g.fillStyle=col;g.fill()
+const $ = id => document.getElementById(id);
+
+const park = $("park");
+const dog = $("dog");
+
+const pets = [
+
+  {
+    name:"Моня",
+    breed:"Йоркширский терьер",
+    type:"york",
+    fur:"#dba76d",
+    light:"#ffe7ba",
+    dark:"#956039",
+    body:"#a69a92",
+    collar:"#ff78b4",
+    eye:"#493126",
+    bow:true
+  },
+
+  {
+    name:"Бублик",
+    breed:"Корги",
+    type:"corgi",
+    fur:"#ef9b48",
+    light:"#fff3d9",
+    dark:"#b8652e",
+    body:"#e89444",
+    collar:"#62bfff",
+    eye:"#493126"
+  },
+
+  {
+    name:"Снежок",
+    breed:"Хаски",
+    type:"husky",
+    fur:"#899bb4",
+    light:"#ffffff",
+    dark:"#50627b",
+    body:"#8294ad",
+    collar:"#4eafff",
+    eye:"#309de7"
+  },
+
+  {
+    name:"Белла",
+    breed:"Пудель",
+    type:"poodle",
+    fur:"#fff7f2",
+    light:"#ffffff",
+    dark:"#d2b6b0",
+    body:"#fff5ef",
+    collar:"#d28bff",
+    eye:"#533d35",
+    bow:true
+  },
+
+  {
+    name:"Ричи",
+    breed:"Лабрадор",
+    type:"lab",
+    fur:"#f1c77f",
+    light:"#ffeac0",
+    dark:"#c18b48",
+    body:"#eabe73",
+    collar:"#65d3af",
+    eye:"#59391f"
+  },
+
+  {
+    name:"Дружок",
+    breed:"Далматин",
+    type:"dalmatian",
+    fur:"#ffffff",
+    light:"#fffdf8",
+    dark:"#373742",
+    body:"#fffdf8",
+    collar:"#ff737a",
+    eye:"#4a3529"
+  }
+
+];
+
+const storageKey = "magicPuppyPark_v1";
+
+function newState(){
+  return {
+    food:60,
+    water:60,
+    clean:65,
+    love:70,
+    stars:0,
+    foam:false,
+    sleeping:false
+  };
 }
-function soft(x,y,a,b,l,d,r=0){
- let q=g.createRadialGradient(x-a*.29,y-b*.4,
- 1,x,y,Math.max(a,b)*1.08);
- q.addColorStop(0,l);q.addColorStop(1,d);
- oval(x,y,a,b,q,r)
+
+let states = pets.map(newState);
+let soundOn = true;
+
+try{
+
+  const saved = JSON.parse(
+    localStorage.getItem(storageKey) || "null"
+  );
+
+  if(saved && Array.isArray(saved.states)){
+
+    states = pets.map((p,i)=>({
+      ...newState(),
+      ...(saved.states[i] || {})
+    }));
+
+    soundOn = saved.soundOn !== false;
+
+  }
+
+}catch(e){}
+
+let current = 0;
+let mode = "pet";
+let toy = "";
+let busy = false;
+let gesture = null;
+let animationVersion = 0;
+let careTimer = null;
+let happyTimer = null;
+let lastPetTime = 0;
+
+function state(){
+  return states[current];
 }
-function line(x,y,a,b,col,n){
- g.beginPath();g.moveTo(x,y);g.lineTo(a,b);
- g.strokeStyle=col;g.lineWidth=n;g.lineCap='round';g.stroke()
+
+function save(){
+
+  try{
+
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        states,
+        soundOn
+      })
+    );
+
+  }catch(e){}
+
 }
-function text(a,x,y,z){
- g.font=z+'px sans-serif';
- g.textAlign='center';g.textBaseline='middle';
- g.fillStyle='white';g.fillText(a,x,y)
+
+function clamp(value,min,max){
+  return Math.max(min,Math.min(max,value));
 }
-function audio(){
- if(muted)return;
- try{
- if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
- if(ac.state==='suspended')ac.resume()
- }catch(e){}
+
+function updateStatus(){
+
+  const s = state();
+
+  $("foodBar").style.width = s.food+"%";
+  $("waterBar").style.width = s.water+"%";
+  $("cleanBar").style.width = s.clean+"%";
+  $("loveBar").style.width = s.love+"%";
+
+  $("stars").textContent = "⭐ "+s.stars;
+
+  $("soundButton").textContent =
+    soundOn ? "🔊" : "🔇";
+
+  $("sleepIcon").textContent =
+    s.sleeping ? "☀️" : "🌙";
+
+  $("sleepLabel").textContent =
+    s.sleeping ? "Будить" : "Спать";
+
+  save();
+
 }
-function tone(a,b,d,v=.055,type='sine',delay=0){
- if(!ac||muted)return;
- let o=ac.createOscillator(),k=ac.createGain(),
- n=ac.currentTime+delay;
- o.type=type;o.frequency.setValueAtTime(a,n);
- o.frequency.exponentialRampToValueAtTime(b,n+d);
- k.gain.setValueAtTime(.0001,n);
- k.gain.linearRampToValueAtTime(v,n+.025);
- k.gain.exponentialRampToValueAtTime(.0001,n+d);
- o.connect(k);k.connect(ac.destination);
- o.start(n);o.stop(n+d+.02)
+
+/* ==================================
+   РИСУЕМ ШЕСТЬ ПОРОД СОБАЧЕК
+================================== */
+
+function dogPicture(p, sleeping=false, small=false){
+
+  const f = p.fur;
+  const l = p.light;
+  const d = p.dark;
+  const b = p.body;
+
+  const pointed =
+    ["york","corgi","husky"].includes(p.type);
+
+  const earColor =
+    p.type==="dalmatian" ? "#34343e" : d;
+
+  let ears = "";
+
+  if(pointed){
+
+    ears = `
+      <path d="M42 73
+               Q18 38 30 8
+               Q61 16 78 47 Z"
+            fill="${f}"
+            stroke="${d}"
+            stroke-width="4"
+            stroke-linejoin="round"/>
+
+      <path d="M158 73
+               Q182 38 170 8
+               Q139 16 122 47 Z"
+            fill="${f}"
+            stroke="${d}"
+            stroke-width="4"
+            stroke-linejoin="round"/>
+
+      <path d="M40 23
+               Q39 48 51 58
+               L65 45 Z"
+            fill="#f5aba1"/>
+
+      <path d="M160 23
+               Q161 48 149 58
+               L135 45 Z"
+            fill="#f5aba1"/>
+    `;
+
+  }else{
+
+    ears = `
+      <ellipse cx="37" cy="85"
+        rx="24" ry="43"
+        transform="rotate(16 37 85)"
+        fill="${earColor}"/>
+
+      <ellipse cx="163" cy="85"
+        rx="24" ry="43"
+        transform="rotate(-16 163 85)"
+        fill="${earColor}"/>
+    `;
+
+  }
+
+  let details = "";
+
+  if(p.type==="york"){
+
+    details = `
+      <path d="M39 72
+               Q48 32 79 38
+               L67 53
+               L93 35
+               L88 59
+               L104 45
+               L121 57
+               L116 37
+               Q153 43 161 72
+               L153 101
+               L144 82
+               L134 108
+               L117 78
+               L97 66
+               L78 77
+               L65 106
+               L55 84
+               L43 103 Z"
+            fill="#f3cb91"/>
+
+      <path d="M49 96
+               Q34 131 60 145
+               L66 130
+               L78 148
+               L85 114 Z"
+            fill="${l}"/>
+
+      <path d="M151 96
+               Q166 131 140 145
+               L134 130
+               L122 148
+               L115 114 Z"
+            fill="${l}"/>
+
+      <path d="M58 49 Q68 61 61 78
+               M79 42 Q84 54 75 67
+               M137 49 Q128 61 139 78"
+            stroke="#bf8d58"
+            stroke-width="3"
+            stroke-linecap="round"
+            fill="none"/>
+    `;
+
+  }
+
+  if(p.type==="corgi"){
+
+    details = `
+      <path d="M96 35
+               Q82 48 88 72
+               Q65 91 45 103
+               Q54 140 100 141
+               Q146 140 155 103
+               Q135 91 112 72
+               Q118 48 104 35 Z"
+            fill="${l}"/>
+    `;
+
+  }
+
+  if(p.type==="husky"){
+
+    details = `
+      <path d="M42 74
+               Q63 51 86 75
+               L100 43
+               L114 75
+               Q137 51 158 74
+               Q157 137 100 143
+               Q43 137 42 74 Z"
+            fill="#ffffff"/>
+
+      <path d="M45 59
+               Q67 47 91 77
+               Q68 66 50 77 Z"
+            fill="${d}"/>
+
+      <path d="M155 59
+               Q133 47 109 77
+               Q132 66 150 77 Z"
+            fill="${d}"/>
+    `;
+
+  }
+
+  if(p.type==="dalmatian"){
+
+    details = `
+      <ellipse cx="66" cy="77"
+        rx="23" ry="26"
+        fill="#393941"/>
+
+      <ellipse cx="130" cy="45"
+        rx="15" ry="10"
+        fill="#393941"/>
+
+      <circle cx="151" cy="104" r="9"
+        fill="#393941"/>
+
+      <circle cx="87" cy="46" r="6"
+        fill="#393941"/>
+    `;
+
+  }
+
+  if(p.type==="lab"){
+
+    details = `
+      <ellipse cx="100" cy="102"
+        rx="48" ry="33"
+        fill="#f8d99e"/>
+
+      <path d="M53 66 Q64 59 78 63
+               M122 63 Q136 59 147 66"
+        fill="none"
+        stroke="${d}"
+        stroke-width="5"
+        stroke-linecap="round"/>
+    `;
+
+  }
+
+  let curls = "";
+
+  if(p.type==="poodle"){
+
+    for(let i=0;i<13;i++){
+
+      const a = Math.PI+i*Math.PI/12;
+
+      const x = 100+Math.cos(a)*57;
+      const y = 79+Math.sin(a)*46;
+
+      curls += `
+        <circle cx="${x}" cy="${y}"
+          r="18" fill="${f}"
+          stroke="#ecd8d3"
+          stroke-width="1.2"/>
+      `;
+
+    }
+
+    curls += `
+      <circle cx="28" cy="103" r="22"
+              fill="#f8e9e4"/>
+      <circle cx="172" cy="103" r="22"
+              fill="#f8e9e4"/>
+    `;
+
+  }
+
+  let eyes = "";
+
+  if(sleeping){
+
+    eyes = `
+      <path d="M53 83 Q66 96 79 83
+               M121 83 Q134 96 147 83"
+            stroke="#46343a"
+            stroke-width="5"
+            stroke-linecap="round"
+            fill="none"/>
+    `;
+
+  }else{
+
+    eyes = [67,133].map(x=>`
+      <ellipse cx="${x}" cy="84"
+        rx="12" ry="15"
+        fill="white"/>
+
+      <ellipse cx="${x}" cy="85"
+        rx="10" ry="13"
+        fill="${p.eye}"/>
+
+      <ellipse cx="${x}" cy="86"
+        rx="6.5" ry="9"
+        fill="#28232e"/>
+
+      <circle cx="${x-3}" cy="79"
+        r="4" fill="white"/>
+
+      <circle cx="${x+4}" cy="90"
+        r="1.8" fill="white"/>
+    `).join("");
+
+  }
+
+  const bow = p.bow ? `
+    <g transform="translate(100 32)">
+
+      <path d="M0 0
+               Q-29 -27 -29 -2
+               Q-29 19 0 5
+               Q29 19 29 -2
+               Q29 -27 0 0Z"
+            fill="#ff75b4"
+            stroke="#e85491"
+            stroke-width="2"/>
+
+      <circle r="8" fill="#ffafd5"/>
+      <circle cx="-2" cy="-3" r="3" fill="white"/>
+
+    </g>
+  ` : "";
+
+  const spots = p.type==="dalmatian" ? `
+    <circle cx="66" cy="154" r="12" fill="#393941"/>
+    <circle cx="130" cy="150" r="9" fill="#393941"/>
+    <circle cx="119" cy="174" r="8" fill="#393941"/>
+  ` : "";
+
+  const tongue = sleeping ? "" : `
+    <path d="M91 119
+             Q89 141 100 142
+             Q111 141 109 119Z"
+          fill="#ff8ba4"/>
+
+    <path d="M100 124 L100 134"
+          stroke="#e65f82"
+          stroke-width="2"
+          stroke-linecap="round"/>
+  `;
+
+  return `
+  <svg xmlns="http://www.w3.org/2000/svg"
+       viewBox="${small ? '9 0 182 153' : '0 0 200 205'}"
+       aria-hidden="true">
+
+    <ellipse cx="100" cy="190"
+      rx="69" ry="12"
+      fill="#457b452b"/>
+
+    <g class="${small ? '' : 'tail'}">
+
+      <path d="M142 164
+               Q191 165 182 126"
+            stroke="${b}"
+            stroke-width="19"
+            fill="none"
+            stroke-linecap="round"/>
+
+      <path d="M181 132 Q184 123 179 115"
+            stroke="${l}"
+            stroke-width="16"
+            fill="none"
+            stroke-linecap="round"/>
+
+    </g>
+
+    <ellipse cx="100" cy="150"
+      rx="57" ry="43"
+      fill="${b}"/>
+
+    ${spots}
+
+    <ellipse cx="100" cy="154"
+      rx="32" ry="36"
+      fill="${l}"/>
+
+    <g class="legLeft">
+
+      <rect x="48" y="148"
+        width="31" height="43"
+        rx="15" fill="${f}"/>
+
+      <ellipse cx="63" cy="185"
+        rx="21" ry="12"
+        fill="${l}"/>
+
+    </g>
+
+    <g class="legRight">
+
+      <rect x="121" y="148"
+        width="31" height="43"
+        rx="15" fill="${f}"/>
+
+      <ellipse cx="137" cy="185"
+        rx="21" ry="12"
+        fill="${l}"/>
+
+    </g>
+
+    <path d="M57 129 Q100 149 143 129"
+          stroke="${p.collar}"
+          stroke-width="15"
+          stroke-linecap="round"
+          fill="none"/>
+
+    <circle cx="100" cy="143"
+      r="11" fill="#ffd86c"
+      stroke="#e4ae38"
+      stroke-width="2"/>
+
+    <circle cx="97" cy="140"
+      r="3" fill="#fff4bc"/>
+
+    ${ears}
+
+    <ellipse cx="100" cy="84"
+      rx="64" ry="57"
+      fill="${f}"
+      stroke="${d}"
+      stroke-opacity=".2"
+      stroke-width="2"/>
+
+    ${details}
+
+    ${curls}
+
+    <ellipse cx="53" cy="105"
+      rx="12" ry="7"
+      fill="#ff9dac"
+      opacity=".55"/>
+
+    <ellipse cx="147" cy="105"
+      rx="12" ry="7"
+      fill="#ff9dac"
+      opacity=".55"/>
+
+    <ellipse cx="85" cy="111"
+      rx="24" ry="19"
+      fill="${l}"/>
+
+    <ellipse cx="115" cy="111"
+      rx="24" ry="19"
+      fill="${l}"/>
+
+    ${eyes}
+
+    ${tongue}
+
+    <path d="M100 108
+             L100 115
+             Q89 129 77 118
+             M100 115
+             Q111 129 123 118"
+          stroke="#513737"
+          stroke-width="3.5"
+          fill="none"
+          stroke-linecap="round"/>
+
+    <path d="M86 100
+             Q100 94 114 100
+             Q115 109 100 113
+             Q85 109 86 100Z"
+          fill="#352d36"/>
+
+    <ellipse cx="96" cy="101"
+      rx="5" ry="2.5"
+      fill="#ffffff88"/>
+
+    ${bow}
+
+  </svg>`;
+
 }
-function woof(){
- if(t-lastBark<.45)return;
- lastBark=t;bark=t+.48;
- tone(380,145,.19,.075,'triangle');
- tone(610,220,.16,.025,'sine');
- tone(430,170,.21,.055,'triangle',.22)
+
+/* ==================================
+   ЗВУКОВАЯ СИСТЕМА
+================================== */
+
+// Настоящая запись лая лабрадора.
+// George vuf 1996, Broadbeer, Public Domain.
+
+const barkAudio = new Audio();
+
+barkAudio.preload = "auto";
+
+barkAudio.src =
+  "https://commons.wikimedia.org/wiki/Special:Redirect/file/George_vuf_1996.ogg";
+
+barkAudio.volume = .38;
+
+let audioContext = null;
+let master = null;
+let soundVersion = 0;
+let lastVoiceTime = -5000;
+
+function unlockAudio(){
+
+  if(!soundOn) return;
+
+  try{
+
+    const Context =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if(!Context) return;
+
+    if(!audioContext){
+
+      audioContext = new Context();
+
+      master = audioContext.createGain();
+      master.gain.value = .32;
+      master.connect(audioContext.destination);
+
+    }
+
+    if(audioContext.state==="suspended"){
+      audioContext.resume().catch(()=>{});
+    }
+
+  }catch(e){}
+
 }
+
+document.addEventListener(
+  "pointerdown",
+  unlockAudio,
+  {capture:true}
+);
+
+function stopAudio(){
+
+  soundVersion++;
+
+  barkAudio.pause();
+
+  try{
+    barkAudio.currentTime=0;
+  }catch(e){}
+
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+
+  if(master && audioContext){
+
+    master.disconnect();
+
+    master = audioContext.createGain();
+    master.gain.value=.32;
+    master.connect(audioContext.destination);
+
+  }
+
+}
+
+function tone(
+  start,
+  end,
+  duration=.2,
+  volume=.3,
+  type="sine",
+  delay=0
+){
+
+  if(!soundOn || !audioContext || !master) return;
+
+  try{
+
+    const now = audioContext.currentTime+delay;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type=type;
+
+    osc.frequency.setValueAtTime(start,now);
+
+    osc.frequency.exponentialRampToValueAtTime(
+      Math.max(20,end),
+      now+duration
+    );
+
+    gain.gain.setValueAtTime(.0001,now);
+
+    gain.gain.exponentialRampToValueAtTime(
+      volume,
+      now+.015
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .0001,
+      now+duration
+    );
+
+    osc.connect(gain);
+    gain.connect(master);
+
+    osc.start(now);
+    osc.stop(now+duration+.03);
+
+  }catch(e){}
+
+}
+
+function noise(
+  duration=.3,
+  frequency=1000,
+  volume=.23,
+  delay=0
+){
+
+  if(!soundOn || !audioContext || !master) return;
+
+  const ctx = audioContext;
+  const count = Math.floor(ctx.sampleRate*duration);
+  const buffer = ctx.createBuffer(1,count,ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+
+  for(let i=0;i<count;i++){
+    data[i]=(Math.random()*2-1);
+  }
+
+  const source=ctx.createBufferSource();
+  const filter=ctx.createBiquadFilter();
+  const gain=ctx.createGain();
+
+  source.buffer=buffer;
+
+  filter.type="lowpass";
+  filter.frequency.value=frequency;
+
+  const start=ctx.currentTime+delay;
+
+  gain.gain.setValueAtTime(.001,start);
+  gain.gain.linearRampToValueAtTime(volume,start+.025);
+  gain.gain.exponentialRampToValueAtTime(
+    .001,
+    start+duration
+  );
+
+  source.connect(filter);
+  filter.connect(gain);
+  gain.connect(master);
+
+  source.start(start);
+  source.stop(start+duration);
+
+}
+
+function speak(text,force=false){
+
+  if(!soundOn || !("speechSynthesis" in window)) return;
+
+  const now = performance.now();
+
+  if(!force && now-lastVoiceTime<2200) return;
+
+  lastVoiceTime=now;
+
+  try{
+
+    speechSynthesis.cancel();
+
+    const message=new SpeechSynthesisUtterance(text);
+
+    message.lang="ru-RU";
+    message.rate=.86;
+    message.pitch=1.12;
+    message.volume=.67;
+
+    const voices=speechSynthesis.getVoices();
+
+    const russian=voices.find(
+      voice=>voice.lang.toLowerCase().startsWith("ru")
+    );
+
+    if(russian) message.voice=russian;
+
+    speechSynthesis.speak(message);
+
+  }catch(e){}
+
+}
+
+function bark(){
+
+  if(!soundOn) return;
+
+  unlockAudio();
+
+  const version=++soundVersion;
+
+  let finished=false;
+
+  function fallback(){
+
+    if(
+      finished ||
+      version!==soundVersion ||
+      !soundOn
+    ) return;
+
+    finished=true;
+
+    barkAudio.pause();
+
+    tone(360,125,.18,.36,"triangle");
+    noise(.16,850,.22);
+
+    tone(330,135,.15,.27,"triangle",.23);
+
+  }
+
+  try{
+
+    barkAudio.pause();
+    barkAudio.currentTime=0;
+
+    const promise=barkAudio.play();
+
+    if(promise){
+
+      promise.then(()=>{
+
+        if(finished || version!==soundVersion){
+          if(version===soundVersion) barkAudio.pause();
+          return;
+        }
+
+        finished=true;
+
+      }).catch(fallback);
+
+    }else{
+
+      finished=true;
+
+    }
+
+    setTimeout(fallback,800);
+
+  }catch(e){
+
+    fallback();
+
+  }
+
+}
+
+function effect(name){
+
+  if(!soundOn) return;
+
+  unlockAudio();
+
+  switch(name){
+
+    case "love":
+
+      tone(650,850,.22,.22);
+      tone(850,1080,.25,.19,"sine",.13);
+
+    break;
+
+    case "eat":
+
+      for(let i=0;i<4;i++){
+
+        noise(.13,1500,.33,i*.21);
+        tone(185,95,.12,.2,"triangle",i*.21);
+
+      }
+
+    break;
+
+    case "drink":
+
+      for(let i=0;i<5;i++){
+
+        tone(
+          290+i*22,
+          640+i*35,
+          .13,
+          .19,
+          "sine",
+          i*.15
+        );
+
+      }
+
+    break;
+
+    case "wash":
+
+      noise(.8,2400,.26);
+
+      for(let i=0;i<6;i++){
+
+        tone(
+          440+Math.random()*260,
+          970,
+          .11,
+          .16,
+          "sine",
+          i*.12
+        );
+
+      }
+
+    break;
+
+    case "shower":
+
+      noise(1.15,3200,.35);
+
+      for(let i=0;i<7;i++){
+
+        tone(
+          900,
+          350+Math.random()*250,
+          .12,
+          .11,
+          "sine",
+          i*.13
+        );
+
+      }
+
+    break;
+
+    case "brush":
+
+      noise(.32,1400,.17);
+      noise(.32,1400,.17,.35);
+      noise(.32,1400,.17,.7);
+
+    break;
+
+    case "throw":
+
+      tone(330,790,.22,.17);
+      noise(.24,1900,.15);
+
+    break;
+
+    case "step":
+
+      tone(145,75,.09,.135,"triangle");
+      noise(.07,550,.10);
+
+    break;
+
+    case "toy":
+
+      tone(950,1500,.12,.2);
+      tone(1500,650,.18,.17,"sine",.1);
+
+    break;
+
+    case "win":
+
+      [523,659,784,1047].forEach((n,i)=>{
+        tone(n,n,.33,.19,"sine",i*.13);
+      });
+
+    break;
+
+    case "sleep":
+
+      [523,440,392,329].forEach((n,i)=>{
+        tone(n,n,.65,.15,"sine",i*.4);
+      });
+
+    break;
+
+  }
+
+}
+
+$("soundButton").addEventListener("click",()=>{
+
+  soundOn=!soundOn;
+
+  stopAudio();
+
+  if(soundOn){
+
+    unlockAudio();
+    effect("love");
+
+  }
+
+  updateStatus();
+
+});
+
+/* ==================================
+   ДЕКОРАЦИИ И ЭФФЕКТЫ
+================================== */
+
+const flowers=["🌸","🌼","🌷","🌺","🌻","🌿"];
+
+for(let i=0;i<23;i++){
+
+  const flower=document.createElement("div");
+
+  flower.className="flower";
+
+  flower.textContent =
+    flowers[Math.floor(Math.random()*flowers.length)];
+
+  flower.style.left=Math.random()*94+"%";
+  flower.style.top=52+Math.random()*45+"%";
+
+  flower.style.fontSize=
+    13+Math.random()*13+"px";
+
+  flower.style.animationDelay=
+    -Math.random()*3+"s";
+
+  park.appendChild(flower);
+
+}
+
+function hint(text){
+
+  $("hint").textContent=text;
+
+}
+
+function particle(
+  symbol,
+  x=park.clientWidth/2,
+  y=park.clientHeight*.53
+){
+
+  const el=document.createElement("div");
+
+  el.className="particle";
+  el.textContent=symbol;
+
+  el.style.left=x+"px";
+  el.style.top=y+"px";
+
+  park.appendChild(el);
+
+  setTimeout(()=>el.remove(),1450);
+
+}
+
+function hearts(count=6){
+
+  for(let i=0;i<count;i++){
+
+    const icons=["💗","💕","💖","✨","⭐"];
+
+    particle(
+      icons[Math.floor(Math.random()*icons.length)],
+      park.clientWidth*(.24+Math.random()*.52),
+      park.clientHeight*(.45+Math.random()*.28)
+    );
+
+  }
+
+}
+
+function bubbles(count=18){
+
+  for(let i=0;i<count;i++){
+
+    const el=document.createElement("div");
+
+    el.className="bubble";
+
+    const size=12+Math.random()*34;
+
+    el.style.width=size+"px";
+    el.style.height=size+"px";
+
+    el.style.left=
+      12+Math.random()*74+"%";
+
+    el.style.top=
+      45+Math.random()*38+"%";
+
+    el.style.animationDelay=
+      Math.random()*.65+"s";
+
+    park.appendChild(el);
+
+    setTimeout(()=>el.remove(),2600);
+
+  }
+
+}
+
+function drawFoam(){
+
+  $("foam").innerHTML="";
+
+  if(!state().foam) return;
+
+  const positions=[
+    [20,8],[35,4],[50,6],[63,12],
+    [12,55],[25,62],[45,65],
+    [60,56],[69,47]
+  ];
+
+  positions.forEach(([x,y])=>{
+
+    const el=document.createElement("div");
+
+    el.className="soap";
+
+    el.style.left=x+"%";
+    el.style.top=y+"%";
+    el.style.width=15+Math.random()*10+"%";
+
+    $("foam").appendChild(el);
+
+  });
+
+}
+
+function showObject(icon,time=1100){
+
+  clearTimeout(careTimer);
+
+  $("careObject").textContent=icon;
+  $("careObject").classList.add("show");
+
+  careTimer=setTimeout(()=>{
+
+    $("careObject").textContent="";
+    $("careObject").classList.remove("show");
+
+  },time);
+
+}
+
 function happy(){
- tone(520,660,.13,.045);
- tone(660,880,.17,.04,'sine',.12)
+
+  if(state().sleeping || busy) return;
+
+  clearTimeout(happyTimer);
+
+  dog.classList.remove("happy");
+
+  void dog.offsetWidth;
+
+  dog.classList.add("happy");
+
+  happyTimer=setTimeout(()=>{
+    dog.classList.remove("happy");
+  },920);
+
 }
-function pop(){tone(700,1400,.09,.035)}
-function hearts(x=0,y=-105,n=6){
- for(let i=0;i<n;i++)parts.push({
- x:x+(R()-.5)*95,y:y+R()*35,
- vx:(R()-.5)*48,vy:28+R()*48,
- life:1.5+R(),size:15+R()*16,
- a:['❤️','💗','💕','✨'][Math.floor(R()*4)]})
+
+function reward(amount=1){
+
+  state().stars+=amount;
+
+  state().love=clamp(
+    state().love+6,
+    0,
+    100
+  );
+
+  updateStatus();
+
 }
-function wake(){
- last=t;sleep=false;moon.textContent='🌙'
+
+function praise(){
+
+  const phrases=[
+
+    "Молодец!",
+    "Умничка!",
+    "Как здорово!",
+    "Какая ты заботливая!",
+    "Собачка очень рада!",
+    "Вот это да!",
+    "У тебя получилось!"
+
+  ];
+
+  speak(
+    phrases[Math.floor(Math.random()*phrases.length)]
+  );
+
 }
-function nap(){
- sleep=true;moon.textContent='☀️';
- ball=food=bath=jump=0;joy=0;down=false;
- lastSnore=t
+
+/* ==================================
+   ВЫБОР ПИТОМЦЕВ
+================================== */
+
+function buildPets(){
+
+  $("pets").innerHTML="";
+
+  pets.forEach((p,index)=>{
+
+    const button=document.createElement("button");
+
+    button.className="petButton";
+
+    button.setAttribute(
+      "aria-label",
+      p.name+", "+p.breed
+    );
+
+    button.innerHTML=dogPicture(p,false,true);
+
+    const label=document.createElement("span");
+
+    label.textContent=p.name;
+
+    button.appendChild(label);
+
+    button.addEventListener("click",()=>{
+      choosePet(index);
+    });
+
+    $("pets").appendChild(button);
+
+  });
+
 }
-function makeBubbles(n){
- for(let i=0;i<n;i++)bubbles.push({
- x:(R()-.5)*300,y:70+R()*110,
- r:12+R()*20,v:22+R()*35,p:R()*6})
- if(bubbles.length>48)bubbles.splice(0,bubbles.length-48)
+
+function renderDog(){
+
+  const p=pets[current];
+  const s=state();
+
+  $("petName").textContent=p.name;
+  $("breed").textContent=p.breed;
+
+  $("dogArt").innerHTML=
+    dogPicture(p,s.sleeping);
+
+  dog.classList.toggle("sleeping",s.sleeping);
+
+  park.classList.toggle("night",s.sleeping);
+
+  $("sun").textContent=
+    s.sleeping ? "🌙" : "☀️";
+
+  drawFoam();
+
+  document.querySelectorAll(".petButton")
+    .forEach((button,index)=>{
+
+      button.classList.toggle(
+        "selected",
+        index===current
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        index===current ? "true" : "false"
+      );
+
+    });
+
+  updateStatus();
+
 }
-function action(a){
- audio();last=t;
- if(a==='sleep'){
- if(sleep){wake();happy();hearts()}
- else nap();
- return
- }
- wake();joy=t+2;
- if(a==='food'){food=t+3;happy()}
- if(a==='ball'){ball=t+4;woof()}
- if(a==='bath'){bath=t+9;makeBubbles(18);pop()}
- if(a==='bubble'){makeBubbles(24);pop()}
- if(a==='butter'){butter=t+18;happy()}
- if(a==='rain'){rain=!rain;tone(480,260,.35)}
- if(a==='love'){
- hearts(0,-85,16);jump=t+1.5;woof()
- }
+
+function clearAim(){
+
+  $("aimPath").setAttribute("d","");
+
+  $("aimTarget").setAttribute(
+    "visibility",
+    "hidden"
+  );
+
 }
-document.querySelectorAll('[data-a]').forEach(b=>{
- b.onpointerdown=e=>{
- e.preventDefault();action(b.dataset.a)
- }
-});
-function hold(el,f){
- let timer;
- el.onpointerdown=e=>{
- e.preventDefault();audio();
- el.setPointerCapture(e.pointerId);
- clearTimeout(timer);timer=setTimeout(f,1200)
- };
- el.onpointerup=el.onpointercancel=()=>clearTimeout(timer)
+
+function resetPlay(){
+
+  animationVersion++;
+
+  busy=false;
+  gesture=null;
+
+  clearTimeout(careTimer);
+  clearTimeout(happyTimer);
+
+  dog.classList.remove("running","happy");
+
+  dog.style.left="50%";
+  dog.style.top="64%";
+
+  dog.style.transform="translate(-50%,-50%)";
+
+  $("mouthToy").textContent="";
+
+  $("careObject").textContent="";
+  $("careObject").classList.remove("show");
+
+  $("flyingToy").style.display="none";
+  $("hand").style.display="none";
+
+  clearAim();
+
 }
-let sound=document.getElementById('sound');
-hold(sound,()=>{
- muted=!muted;sound.textContent=muted?'🔇':'🔊';
- if(!muted){audio();happy()}
-});
-hold(document.getElementById('full'),()=>{
- try{
- let p=document.fullscreenElement?
- document.exitFullscreen():document.documentElement.requestFullscreen();
- if(p)p.catch(()=>{})
- }catch(e){}
-});
-function touch(e,first){
- let x=(e.clientX-cx)/s,y=(e.clientY-cy)/s;
- mx=Math.max(-1,Math.min(1,(x-dogX)/100));
- my=Math.max(-1,Math.min(1,(y-dogY+90)/120));
- last=t;
- for(let i=bubbles.length-1;i>=0;i--){
- let b=bubbles[i];
- if(Math.hypot(x-b.x,y-b.y)<b.r+10){
- bubbles.splice(i,1);pop();return
- }
- }
- let X=x-dogX,Y=y-dogY;
- if(Math.abs(X)<125&&Y>-215&&Y<102){
- wake();joy=t+1.2;
- if(t-lastPet>.14){
- hearts(x,y,2);lastPet=t
- }
- if(first&&Math.hypot(X,Y+67)<30)woof();
- else if(first&&Y>-10){
- jump=t+.85;happy()
- }else if(first)tone(340,510,.18,.03)
- }
+
+function markControl(){
+
+  document.querySelectorAll("[data-care]")
+    .forEach(button=>{
+
+      const active =
+        !toy && button.dataset.care===mode;
+
+      button.classList.toggle("active",active);
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+  document.querySelectorAll("[data-toy]")
+    .forEach(button=>{
+
+      const active=button.dataset.toy===toy;
+
+      button.classList.toggle("active",active);
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
 }
-C.onpointerdown=e=>{
- e.preventDefault();audio();down=true;
- C.setPointerCapture(e.pointerId);touch(e,true)
+
+function choosePet(index){
+
+  resetPlay();
+  stopAudio();
+
+  current=index;
+  toy="";
+  mode=state().sleeping ? "sleep" : "pet";
+
+  renderDog();
+  markControl();
+
+  if(state().sleeping){
+
+    hint("Тихо, собачка спит 💤");
+
+  }else{
+
+    hint("Привет! Я "+pets[current].name+" 💕");
+
+    happy();
+    hearts(4);
+
+  }
+
+  speak(pets[current].name,true);
+
+}
+
+/* ==================================
+   УХОД ЗА СОБАЧКОЙ
+================================== */
+
+function wakeUp(){
+
+  state().sleeping=false;
+
+  renderDog();
+
+  hint("Доброе утро! ☀️");
+
+  happy();
+  hearts(4);
+  effect("love");
+
+}
+
+function petDog(x,y){
+
+  if(state().sleeping){
+
+    wakeUp();
+
+    mode="pet";
+    markControl();
+
+    return;
+
+  }
+
+  const now=performance.now();
+
+  if(now-lastPetTime<280) return;
+
+  lastPetTime=now;
+
+  state().love=clamp(
+    state().love+5,
+    0,
+    100
+  );
+
+  particle("💗",x,y);
+
+  happy();
+  updateStatus();
+
+}
+
+function care(action){
+
+  resetPlay();
+  stopAudio();
+
+  toy="";
+  mode=action;
+
+  if(action!=="sleep" && state().sleeping){
+
+    state().sleeping=false;
+    renderDog();
+
+  }
+
+  markControl();
+
+  const s=state();
+
+  switch(action){
+
+    case "food":
+
+      s.food=clamp(s.food+25,0,100);
+
+      showObject("🍗");
+
+      hint("Вкусно! 😋");
+
+      effect("eat");
+      happy();
+      hearts(4);
+      reward();
+
+    break;
+
+    case "water":
+
+      s.water=clamp(s.water+25,0,100);
+
+      showObject("🥣");
+
+      hint("Водичка! 💧");
+
+      effect("drink");
+
+      for(let i=0;i<6;i++){
+
+        particle(
+          "💧",
+          park.clientWidth*(.3+Math.random()*.4),
+          park.clientHeight*.76
+        );
+
+      }
+
+      reward();
+
+    break;
+
+    case "pet":
+
+      hint("Погладь пальчиком 💕");
+
+      happy();
+      hearts(5);
+      bark();
+
+    break;
+
+    case "wash":
+
+      s.foam=true;
+
+      s.clean=clamp(s.clean+12,0,100);
+
+      drawFoam();
+
+      showObject("🧼");
+
+      bubbles(24);
+
+      effect("wash");
+
+      hint("Теперь смой пену! 🚿");
+
+      reward();
+
+    break;
+
+    case "shower":
+
+      s.foam=false;
+      s.clean=100;
+
+      drawFoam();
+
+      showObject("🚿",1350);
+
+      effect("shower");
+
+      for(let i=0;i<15;i++){
+
+        particle(
+          "💧",
+          park.clientWidth*(.18+Math.random()*.64),
+          park.clientHeight*(.5+Math.random()*.3)
+        );
+
+      }
+
+      hint("Какая чистая собачка! ✨");
+
+      hearts(4);
+      reward();
+
+    break;
+
+    case "brush":
+
+      s.clean=clamp(s.clean+15,0,100);
+
+      showObject("🪮",1250);
+
+      effect("brush");
+
+      hint("Шёрстка мягкая! 💖");
+
+      happy();
+
+      for(let i=0;i<9;i++){
+
+        particle(
+          "✨",
+          park.clientWidth*(.18+Math.random()*.64),
+          park.clientHeight*(.39+Math.random()*.4)
+        );
+
+      }
+
+      reward();
+
+    break;
+
+    case "sleep":
+
+      if(s.sleeping){
+
+        wakeUp();
+
+        mode="pet";
+
+        speak("Доброе утро!",true);
+
+      }else{
+
+        s.sleeping=true;
+
+        renderDog();
+
+        effect("sleep");
+
+        hint("Сладких снов! 🌙");
+
+        showObject("🧸",1800);
+
+        reward();
+
+      }
+
+      markControl();
+
+    break;
+
+  }
+
+  updateStatus();
+
+}
+
+document.querySelectorAll("[data-care]")
+  .forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+      care(button.dataset.care);
+
+    });
+
+  });
+
+/* ==================================
+   ВЫБОР ИГРУШКИ
+================================== */
+
+const toyNames={
+
+  "🎾":"Мячик",
+  "🪢":"Верёвочка",
+  "🦴":"Косточка",
+  "🥏":"Летающая тарелка",
+  "🧸":"Мишка"
+
 };
-C.onpointermove=e=>{if(down)touch(e,false)};
-C.onpointerup=C.onpointercancel=()=>{
- down=false;mx=my=0
-};
-document.oncontextmenu=e=>e.preventDefault();
 
-function background(){
- let n=sleep;
- let sky=g.createLinearGradient(0,0,0,h);
- sky.addColorStop(0,n?'#26355f':rain?'#93b9d7':'#83dafa');
- sky.addColorStop(1,n?'#968bc5':'#e7fff7');
- g.fillStyle=sky;g.fillRect(0,0,w,h);
- if(n){
- for(let i=0;i<35;i++){
- g.globalAlpha=.55+.4*S(t*2+i);
- oval((i*97)%w,(i*53)%(h*.58),2,2,'#fff7bf')
- }
- g.globalAlpha=1;
- soft(w*.81,h*.15,34,34,'#ffffe4','#ffe69a');
- oval(w*.81+13,h*.15-9,29,29,'#35436c')
- }else{
- soft(w*.8,h*.15,40,40,'#fffbd2','#ffce61');
- for(let i=0;i<4;i++){
- let x=((i*173+t*7)%(w+180))-90,y=82+i*43;
- for(let j=-1;j<2;j++)
- oval(x+j*31,y+Math.abs(j)*8,39,23,
- rain?'#dbe5f0':'#ffffffaa')
- }
- }
- let ground=cy+38*s;
- oval(w*.2,ground+85,w*.85,132,n?'#526d76':'#9bdc91');
- oval(w*.84,ground+76,w*.74,145,n?'#486672':'#ace99a');
- g.fillStyle=n?'#416773':'#85d57f';
- g.fillRect(0,ground,w,h);
- for(let i=0;i<22;i++){
- let x=(i*83+17)%w,y=ground+12+(i*31)%130;
- if(n)oval(x,y,2,2,'#c8f7a5');
- else{
- line(x,y,x+2,y-11,'#55b866',2);
- oval(x+2,y-11,5,4,i%2?'#fff3ba':'#ffb9ce');
- oval(x+2,y-11,2,2,'#ffaf35')
- }
- }
- if(rain){
- for(let i=0;i<65;i++){
- let x=(i*137+23)%w,y=(t*235+i*71)%h;
- line(x,y,x-3,y+12,'#d4f4ffb0',2)
- }
- oval(cx,cy+93*s,147*s,24*s,'#a1dff2');
- oval(cx-50*s,cy+90*s,43*s,4*s,'#dbf6ff')
- }
+function selectToy(icon){
+
+  resetPlay();
+  stopAudio();
+
+  if(state().sleeping){
+
+    state().sleeping=false;
+    renderDog();
+
+  }
+
+  toy=icon;
+  mode="throw";
+
+  $("handToy").textContent=toy;
+  $("hand").style.display="block";
+
+  hint("Куда бросим? 👆");
+
+  markControl();
+
+  speak(toyNames[toy],true);
+
 }
 
-function ear(side){
- g.save();g.scale(side,1);
- g.translate(63,-145);
- g.rotate(.13+.045*S(t*3)+(joy>t?.1*S(t*13):0));
- let q=g.createLinearGradient(0,-70,0,35);
- q.addColorStop(0,'#ffbf64');q.addColorStop(1,'#b9511d');
- g.beginPath();
- g.moveTo(-38,15);
- g.bezierCurveTo(-27,-29,12,-87,26,-73);
- g.bezierCurveTo(47,-51,47,8,27,35);
- g.closePath();g.fillStyle=q;g.fill();
- g.beginPath();g.moveTo(-19,4);
- g.quadraticCurveTo(12,-56,23,-55);
- g.quadraticCurveTo(36,-16,21,13);
- g.closePath();g.fillStyle='#f39784';g.fill();
- g.restore()
-}
-function eye(side,closed){
- let x=side*43,y=-104;
- if(closed){
- g.beginPath();g.moveTo(x-15,y);
- g.quadraticCurveTo(x,y+(sleep?13:-14),x+15,y);
- g.strokeStyle='#58331f';g.lineWidth=5;
- g.lineCap='round';g.stroke();return
- }
- soft(x,y,18,21,'#fffdf4','#e5c8a0');
- x+=px*5;y+=py*4;
- soft(x,y,15,18,'#805232','#211a1b');
- oval(x,y+1,11,14,'#21191b');
- oval(x-5,y-7,5,6,'white');
- oval(x+5,y+5,2.5,2.5,'#fff8d3')
-}
-function paw(x,y){
- soft(x,y,31,23,'#fffffc','#e5c6a4');
- for(let i=-1;i<=1;i++)
- oval(x+i*10,y+9,4,3,'#e8c6ac')
-}
-function puppy(){
- let glad=joy>t,asleep=sleep;
- let breath=S(t*(asleep?2:3))*(asleep?4:2);
- g.save();g.translate(dogX,dogY);
- g.save();g.translate(62,34);
- g.rotate(-.65+S(t*(glad?17:5))*(asleep?.07:glad?.65:.3));
- soft(27,0,55,21,'#ffbc55','#c76620');
- soft(65,-1,23,19,'#fffdf1','#e6c39d');
- g.restore();
+document.querySelectorAll("[data-toy]")
+  .forEach(button=>{
 
- soft(0,16+breath,87,91,'#ffbe60','#c86422');
- soft(0,29+breath,61,69,'#fffef8','#e8caa7');
- for(let i=-1;i<=1;i+=2){
- soft(i*64,52,32,48,'#f9a347','#bd571f',i*-.2);
- paw(i*64,82)
- }
- for(let i=-1;i<=1;i+=2){
- soft(i*36,33+breath,24,49,'#ffbe65','#d77a31',i*-.13);
- paw(i*36,74+breath)
- }
- g.save();
- g.translate(0,breath+(asleep?28:0));
- g.rotate(asleep?.12:.035*S(t*1.8)+px*.08);
- ear(-1);ear(1);
- soft(0,-91,111,92,'#ffcb71','#cf641f');
- for(let i=0;i<45;i++){
- let a=i*2*P/45;
- let x=104*Math.cos(a),y=-91+85*S(a);
- oval(x,y,9,5,i%2?'#e98a37':'#ed913e',a)
- }
- soft(0,-94,105,87,'#ffc567','#e17e2d');
- soft(-73,-66,36,34,'#fff6de','#f2d3ac');
- soft(73,-66,36,34,'#fff6de','#f2d3ac');
- g.beginPath();
- g.moveTo(0,-178);
- g.bezierCurveTo(-25,-150,-9,-108,-36,-80);
- g.lineTo(36,-80);
- g.bezierCurveTo(9,-108,25,-150,0,-178);
- g.fillStyle='#fff5df';g.fill();
- for(let i=-1;i<=1;i+=2){
- oval(i*45,-135,17,6,'#ffe3a7',i*.17);
- oval(i*76,-77,17,9,'#f3977c88')
- }
- let closed=asleep||t%4.3<.13||(glad&&down);
- eye(-1,closed);eye(1,closed);
- soft(0,-55,65,42,'#fffef6','#f1d6b4');
- if(!asleep&&(glad||bark>t||food>t)){
- let a=food>t?9+8*Math.abs(S(t*13)):
- bark>t?22+7*S(t*30):21;
- oval(0,-37,26,a,'#612d28');
- soft(0,-25,17,17,'#ffadb7','#e95875');
- line(0,-30,0,-22,'#da5870',1.5)
- }
- for(let i=-1;i<=1;i+=2){
- soft(i*23,-57,32,23,'#fffefa','#eed6b9');
- g.beginPath();g.moveTo(0,-56);
- g.quadraticCurveTo(i*13,-34,i*30,-47);
- g.lineWidth=2.7;g.strokeStyle='#75402a';g.stroke()
- }
- soft(0,-69,23,16,'#59504b','#211b1b');
- oval(-6,-75,8,4,'#ffffff80',-.22);
- for(let i=-1;i<=1;i+=2)
- for(let j=0;j<3;j++)
- oval(i*(29+j*6),-61+j%2*6,1.5,1.5,'#c29571');
- if(bath>t){
- for(let i=0;i<18;i++){
- let x=S(i*13)*78,y=-168+S(i*7)*13;
- soft(x,y,14+i%4*3,14+i%4*3,'#ffffff','#beeafa')
- }
- }
- if(food>t){
- g.save();g.translate(0,-25+S(t*13)*4);
- g.rotate(S(t*8)*.14);
- text('🦴',0,0,54*Math.min(1,food-t));g.restore()
- }
- g.restore();
- if(asleep){
- for(let i=0;i<3;i++){
- let a=(t*.55+i/3)%1;
- g.globalAlpha=1-a;
- text('💤',72+a*32,-115-a*85,24+a*22)
- }
- g.globalAlpha=1;
- if(t-lastSnore>3.1){
- tone(135,90,.8,.018,'sine');lastSnore=t
- }
- }
- g.restore()
+    button.addEventListener("click",()=>{
+
+      selectToy(button.dataset.toy);
+
+    });
+
+  });
+
+/* ==================================
+   СЕНСОРНОЕ УПРАВЛЕНИЕ
+================================== */
+
+function point(event){
+
+  const rect=park.getBoundingClientRect();
+
+  return {
+
+    x:clamp(
+      event.clientX-rect.left,
+      0,
+      rect.width
+    ),
+
+    y:clamp(
+      event.clientY-rect.top,
+      0,
+      rect.height
+    )
+
+  };
+
 }
-function extras(dt){
- if(butter>t){
- for(let i=0;i<5;i++){
- let x=S(t*.9+i*4)*133,
- y=-100+S(t*1.6+i*5)*99;
- g.save();g.translate(x,y);
- g.rotate(S(t*4+i)*.28);
- g.scale(.68+.32*S(t*15+i),1);
- text('🦋',0,0,36);g.restore()
- }
- }
- if(ball>t){
- let p=(4-(ball-t))/4;
- let x=120*S(p*P),y=61-100*Math.abs(S(p*P*3))*(1-p);
- text('🎾',x,y,44)
- }
- for(let i=bubbles.length-1;i>=0;i--){
- let b=bubbles[i];b.y-=b.v*dt;
- b.x+=S(t*2+b.p)*dt*12;
- if(b.y< -cy/s-40){bubbles.splice(i,1);continue}
- let q=g.createLinearGradient(b.x-b.r,b.y-b.r,
- b.x+b.r,b.y+b.r);
- q.addColorStop(0,'#ffffff99');
- q.addColorStop(.5,'#b8edff39');
- q.addColorStop(1,'#ffc4ee99');
- oval(b.x,b.y,b.r,b.r,q);
- g.lineWidth=2;g.strokeStyle='#ffffffbc';g.stroke();
- oval(b.x-b.r*.35,b.y-b.r*.4,b.r*.2,b.r*.1,'white',-.5)
- }
- for(let i=parts.length-1;i>=0;i--){
- let a=parts[i];a.life-=dt;
- if(a.life<=0){parts.splice(i,1);continue}
- a.x+=a.vx*dt;a.y-=a.vy*dt;
- g.globalAlpha=Math.min(1,a.life*2);
- text(a.a,a.x,a.y,a.size)
- }
- g.globalAlpha=1
+
+function throwStart(){
+
+  return {
+
+    x:park.clientWidth*.5,
+    y:park.clientHeight*.86
+
+  };
+
 }
-let prev=performance.now();
-function frame(now){
- let dt=Math.min(.05,(now-prev)/1000);
- prev=now;t+=dt;
- if(t-last>35&&!sleep&&!down)nap();
- px+=(mx-px)*.09;py+=(my-py)*.09;
- background();
- g.save();g.translate(cx,cy);g.scale(s,s);
- dogX=ball>t?70*S((4-ball+t)*P/4):0;
- dogY=jump>t?-35*Math.abs(S((jump-t)*8)):
- ball>t?-12*Math.abs(S(t*12)):0;
- oval(dogX,97,105+dogY*.3,16,'#36512e30');
- puppy();extras(dt);
- g.restore();
- requestAnimationFrame(frame)
+
+function targetPoint(p){
+
+  const w=park.clientWidth;
+  const h=park.clientHeight;
+
+  return {
+
+    x:clamp(p.x,27,Math.max(27,w-27)),
+
+    y:clamp(
+      p.y,
+      h*.29,
+      h*.81
+    )
+
+  };
+
 }
-requestAnimationFrame(frame);
+
+function arcControl(start,end){
+
+  return {
+
+    x:(start.x+end.x)/2,
+
+    y:Math.max(
+      20,
+      Math.min(start.y,end.y)-park.clientHeight*.25
+    )
+
+  };
+
+}
+
+function drawAim(p){
+
+  const start=throwStart();
+  const end=targetPoint(p);
+  const control=arcControl(start,end);
+
+  $("aimPath").setAttribute(
+    "d",
+    `M ${start.x} ${start.y}
+     Q ${control.x} ${control.y}
+       ${end.x} ${end.y}`
+  );
+
+  $("aimTarget").setAttribute("cx",end.x);
+  $("aimTarget").setAttribute("cy",end.y);
+
+  $("aimTarget").setAttribute(
+    "visibility",
+    "visible"
+  );
+
+}
+
+park.addEventListener("pointerdown",event=>{
+
+  if(busy || gesture || !event.isPrimary) return;
+
+  event.preventDefault();
+
+  unlockAudio();
+
+  const p=point(event);
+
+  const onDog=dog.contains(event.target);
+
+  gesture={
+
+    id:event.pointerId,
+    start:p,
+    last:p,
+    onDog,
+    moved:false,
+    lastEffect:0
+
+  };
+
+  try{
+    park.setPointerCapture(event.pointerId);
+  }catch(e){}
+
+  if(toy){
+
+    drawAim(p);
+
+    return;
+
+  }
+
+  if(state().sleeping){
+
+    gesture=null;
+
+    care("sleep");
+
+    return;
+
+  }
+
+  if(onDog){
+
+    if(mode==="wash"){
+
+      bubbles(8);
+
+    }else{
+
+      petDog(p.x,p.y);
+
+    }
+
+  }else{
+
+    particle("🌸",p.x,p.y);
+
+  }
+
+});
+
+park.addEventListener("pointermove",event=>{
+
+  if(
+    !gesture ||
+    gesture.id!==event.pointerId ||
+    busy
+  ) return;
+
+  event.preventDefault();
+
+  const p=point(event);
+
+  gesture.last=p;
+
+  if(
+    Math.hypot(
+      p.x-gesture.start.x,
+      p.y-gesture.start.y
+    )>8
+  ){
+
+    gesture.moved=true;
+
+  }
+
+  if(toy){
+
+    drawAim(p);
+
+    return;
+
+  }
+
+  if(!gesture.onDog) return;
+
+  const now=performance.now();
+
+  if(now-gesture.lastEffect<120) return;
+
+  gesture.lastEffect=now;
+
+  if(mode==="wash"){
+
+    bubbles(2);
+
+    state().clean=clamp(
+      state().clean+2,
+      0,
+      100
+    );
+
+    updateStatus();
+
+  }else if(mode==="brush"){
+
+    particle("✨",p.x,p.y);
+
+  }else if(mode==="shower"){
+
+    particle("💧",p.x,p.y);
+
+  }else{
+
+    petDog(p.x,p.y);
+
+  }
+
+});
+
+park.addEventListener("pointerup",event=>{
+
+  if(
+    !gesture ||
+    gesture.id!==event.pointerId
+  ) return;
+
+  const p=point(event);
+  const previous=gesture;
+
+  gesture=null;
+
+  clearAim();
+
+  if(toy){
+
+    throwToy(targetPoint(p));
+
+    return;
+
+  }
+
+  if(previous.onDog && !state().sleeping){
+
+    if(mode==="wash"){
+
+      effect("wash");
+      bubbles(6);
+
+    }else if(mode==="brush"){
+
+      effect("brush");
+      hearts(3);
+
+    }else if(mode==="shower"){
+
+      effect("shower");
+
+    }else{
+
+      stopAudio();
+
+      if(previous.moved){
+
+        effect("love");
+        hint("Как приятно! 💕");
+
+      }else{
+
+        bark();
+        hint("Гав-гав! 🐶");
+
+      }
+
+      hearts(4);
+      happy();
+
+    }
+
+    reward();
+
+  }
+
+});
+
+park.addEventListener("pointercancel",()=>{
+
+  gesture=null;
+  clearAim();
+
+});
+
+park.addEventListener("contextmenu",event=>{
+  event.preventDefault();
+});
+
+/* ==================================
+   БРОСОК ИГРУШКИ И БЕГ
+================================== */
+
+function animate(duration,version,draw){
+
+  return new Promise(resolve=>{
+
+    const start=performance.now();
+
+    function frame(now){
+
+      if(version!==animationVersion){
+
+        resolve(false);
+        return;
+
+      }
+
+      const t=clamp(
+        (now-start)/duration,
+        0,
+        1
+      );
+
+      draw(t);
+
+      if(t<1){
+
+        requestAnimationFrame(frame);
+
+      }else{
+
+        resolve(true);
+
+      }
+
+    }
+
+    requestAnimationFrame(frame);
+
+  });
+
+}
+
+function wait(ms,version){
+
+  return new Promise(resolve=>{
+
+    setTimeout(()=>{
+
+      resolve(version===animationVersion);
+
+    },ms);
+
+  });
+
+}
+
+function placeDog(x,y,scale=1,direction=1){
+
+  dog.style.left=x+"px";
+  dog.style.top=y+"px";
+
+  dog.style.transform=
+    `translate(-50%,-50%)
+     scale(${scale})
+     scaleX(${direction})`;
+
+}
+
+async function runDog(
+  from,
+  to,
+  fromScale,
+  toScale,
+  version
+){
+
+  dog.classList.remove("happy");
+  dog.classList.add("running");
+
+  const distance=Math.hypot(
+    to.x-from.x,
+    to.y-from.y
+  );
+
+  const duration=clamp(
+    650+distance*1.7,
+    750,
+    1550
+  );
+
+  let nextStep=0;
+
+  const direction=to.x<from.x ? -1 : 1;
+
+  const completed=await animate(
+    duration,
+    version,
+    t=>{
+
+      const ease=t*t*(3-2*t);
+
+      const x=from.x+(to.x-from.x)*ease;
+
+      const y=from.y+(to.y-from.y)*ease;
+
+      const scale=
+        fromScale+(toScale-fromScale)*ease;
+
+      placeDog(x,y,scale,direction);
+
+      if(t>=nextStep){
+
+        effect("step");
+
+        nextStep+=.18;
+
+        particle(
+          "🐾",
+          x+(Math.random()-.5)*30,
+          y+dog.offsetHeight*scale*.39
+        );
+
+      }
+
+    }
+  );
+
+  if(completed){
+
+    dog.classList.remove("running");
+
+  }
+
+  return completed;
+
+}
+
+async function throwToy(end){
+
+  if(busy || !toy) return;
+
+  busy=true;
+
+  const version=++animationVersion;
+
+  const selectedToy=toy;
+  const flying=$("flyingToy");
+
+  stopAudio();
+
+  clearAim();
+
+  dog.classList.remove("happy");
+
+  $("hand").style.display="none";
+
+  flying.textContent=selectedToy;
+  flying.style.display="block";
+
+  hint("Лови! 🐾");
+
+  effect("throw");
+
+  const start=throwStart();
+  const control=arcControl(start,end);
+
+  const flight=await animate(
+    680,
+    version,
+    t=>{
+
+      const q=1-t;
+
+      const x=
+        q*q*start.x+
+        2*q*t*control.x+
+        t*t*end.x;
+
+      const y=
+        q*q*start.y+
+        2*q*t*control.y+
+        t*t*end.y;
+
+      const rotation=
+        selectedToy==="🥏" ? 720*t : 360*t;
+
+      const scale=1-.32*t;
+
+      flying.style.left=x+"px";
+      flying.style.top=y+"px";
+
+      flying.style.transform=
+        `translate(-50%,-50%)
+         rotate(${rotation}deg)
+         scale(${scale})`;
+
+    }
+  );
+
+  if(!flight) return;
+
+  effect("toy");
+
+  const bounce=await animate(
+    270,
+    version,
+    t=>{
+
+      const jump=
+        Math.sin(t*Math.PI)*
+        (selectedToy==="🎾" ? 22 : 9);
+
+      flying.style.top=end.y-jump+"px";
+
+    }
+  );
+
+  if(!bounce) return;
+
+  const w=park.clientWidth;
+  const h=park.clientHeight;
+
+  const home={x:w*.5,y:h*.64};
+
+  const smallScale=clamp(
+    .44+(end.y/h)*.32,
+    .48,
+    .72
+  );
+
+  const halfDog=dog.offsetWidth*smallScale*.42;
+
+  const destination={
+
+    x:clamp(
+      end.x,
+      halfDog,
+      Math.max(halfDog,w-halfDog)
+    ),
+
+    y:clamp(
+      end.y-dog.offsetHeight*smallScale*.08,
+      h*.28,
+      h*.78
+    )
+
+  };
+
+  const reached=await runDog(
+    home,
+    destination,
+    1,
+    smallScale,
+    version
+  );
+
+  if(!reached) return;
+
+  flying.style.display="none";
+
+  $("mouthToy").textContent=selectedToy;
+
+  effect("toy");
+
+  particle(
+    "💕",
+    destination.x,
+    destination.y-25
+  );
+
+  hint("Нашла игрушку! 💖");
+
+  if(!await wait(420,version)) return;
+
+  const returned=await runDog(
+    destination,
+    home,
+    smallScale,
+    1,
+    version
+  );
+
+  if(!returned) return;
+
+  placeDog(home.x,home.y,1,1);
+
+  hint("Вот твоя игрушка! ⭐");
+
+  hearts(9);
+  effect("win");
+
+  reward(2);
+
+  if(!await wait(700,version)) return;
+
+  $("mouthToy").textContent="";
+
+  $("handToy").textContent=selectedToy;
+  $("hand").style.display="block";
+
+  busy=false;
+
+  happy();
+
+  praise();
+
+  hint("Бросим ещё? 🎾");
+
+}
+
+/* ==================================
+   ЗАПУСК ИГРЫ
+================================== */
+
+window.addEventListener("resize",()=>{
+
+  if(busy || gesture){
+
+    resetPlay();
+
+    if(toy){
+
+      $("hand").style.display="block";
+
+      hint("Куда бросим? 👆");
+
+    }
+
+  }
+
+});
+
+document.addEventListener("visibilitychange",()=>{
+
+  if(document.hidden){
+
+    stopAudio();
+
+    resetPlay();
+
+    if(toy){
+      $("hand").style.display="block";
+    }
+
+    save();
+
+  }
+
+});
+
+buildPets();
+
+renderDog();
+
+if(state().sleeping){
+
+  mode="sleep";
+
+  hint("Тихо, собачка спит 💤");
+
+}else{
+
+  hint("Погладь собачку! 💕");
+
+}
+
+markControl();
+
 </script>
+
 </body>
 </html>
