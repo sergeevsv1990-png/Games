@@ -2,574 +2,4577 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Папа и дочка ❤️</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Папа и дочка — Тайна звёздочки</title>
+
 <style>
 *{
-box-sizing:border-box;
--webkit-tap-highlight-color:transparent;
-user-select:none;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
 }
-body{
-margin:0;
-font-family:Arial,sans-serif;
-overflow:hidden;
-background:#cceeff;
-touch-action:manipulation;
+
+:root{
+  --pink:#f477b6;
+  --purple:#72539e;
+  --white:#fff;
 }
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  font-family:"Trebuchet MS",Arial,sans-serif;
+  background:#b9e8ff;
+  touch-action:manipulation;
+}
+
 button{
-border:none;
-cursor:pointer;
-font-family:inherit;
+  border:0;
+  padding:0;
+  background:none;
+  font:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  color:inherit;
 }
+
+button:focus-visible{
+  outline:4px solid #ffd957;
+  outline-offset:3px;
+}
+
+button:active{
+  filter:brightness(1.08);
+}
+
+[hidden]{
+  display:none!important;
+}
+
 #game{
-position:relative;
-width:100vw;
-height:100vh;
-height:100dvh;
-overflow:hidden;
-background:linear-gradient(#86d5ff,#def5ff 60%,#fff1fa);
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:#9addff;
 }
-#top{
-position:absolute;
-top:12px;
-left:12px;
-right:12px;
-display:flex;
-justify-content:space-between;
-z-index:30;
+
+#sky{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    #75cdfb 0%,
+    #c8efff 54%,
+    #fff4d4 100%
+  );
+  transition:background 1.5s;
 }
-.round{
-width:58px;
-height:58px;
-border-radius:50%;
-background:#ffffffed;
-font-size:30px;
-box-shadow:0 5px 12px #6487b644;
+
+#game[data-time="morning"] #sky{
+  background:linear-gradient(
+    #85d7ff,
+    #d7f5ff 55%,
+    #fff1d4
+  );
 }
+
+#game[data-time="sunset"] #sky{
+  background:linear-gradient(
+    #8976d5,
+    #eea4ce 48%,
+    #ffce91 78%,
+    #fff4cf
+  );
+}
+
+#game[data-time="night"] #sky{
+  background:linear-gradient(
+    #171c4b,
+    #383977 48%,
+    #8073b8
+  );
+}
+
+#game[data-time="magic"] #sky{
+  background:linear-gradient(
+    #59458f,
+    #b887df 45%,
+    #ffb9d7
+  );
+}
+
+#stars{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.5s;
+}
+
+#game[data-time="night"] #stars,
+#game[data-time="magic"] #stars{
+  opacity:1;
+}
+
+.skyStar{
+  position:absolute;
+  color:#fffad0;
+  animation:twinkle 2.6s ease-in-out infinite;
+  text-shadow:0 0 12px #fff9b4;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.35;transform:scale(.75)}
+  50%{opacity:1;transform:scale(1.2)}
+}
+
 #sun{
-position:absolute;
-top:9%;
-right:10%;
-font-size:75px;
-animation:pulse 3s infinite;
+  position:absolute;
+  right:5%;
+  top:25%;
+  z-index:3;
+  width:clamp(65px,18vw,110px);
+  aspect-ratio:1;
+  font-size:clamp(54px,15vw,90px);
+  line-height:1;
+  animation:sunFloat 4s ease-in-out infinite;
+  filter:drop-shadow(0 0 18px #fff2a9);
 }
+
+@keyframes sunFloat{
+  0%,100%{transform:translateY(0) rotate(-5deg)}
+  50%{transform:translateY(-9px) rotate(7deg)}
+}
+
 .cloud{
-position:absolute;
-font-size:85px;
-opacity:.85;
-animation:cloud 30s linear infinite;
+  position:absolute;
+  z-index:2;
+  font-size:clamp(55px,14vw,100px);
+  opacity:.84;
+  animation:cloudMove 35s linear infinite;
+  line-height:1;
 }
-.c1{top:12%;left:-25%}
-.c2{top:24%;left:-25%;animation-delay:-16s}
-@keyframes cloud{
-from{transform:translateX(0)}
-to{transform:translateX(150vw)}
+
+.cloud1{
+  top:27%;
+  left:-28%;
 }
-#land{
-position:absolute;
-bottom:-9%;
-left:-15%;
-width:130%;
-height:48%;
-border-radius:50% 50% 0 0;
-background:linear-gradient(#a8eb92,#66cc86);
+
+.cloud2{
+  top:37%;
+  left:-28%;
+  animation-delay:-18s;
+  font-size:63px;
 }
-.tree{
-position:absolute;
-font-size:clamp(75px,23vw,150px);
-bottom:32%;
+
+@keyframes cloudMove{
+  from{transform:translateX(0)}
+  to{transform:translateX(155vw)}
 }
-.t1{left:-7%}
-.t2{right:-7%}
-.t3{left:19%;bottom:39%;font-size:75px}
+
+#landscape{
+  position:absolute;
+  width:100%;
+  height:55%;
+  bottom:0;
+  left:0;
+  pointer-events:none;
+  transition:filter 1.4s;
+}
+
+#game[data-time="night"] #landscape{
+  filter:brightness(.56) saturate(.85) hue-rotate(32deg);
+}
+
+#game[data-time="sunset"] #landscape{
+  filter:brightness(.92) saturate(.9);
+}
+
+#game[data-time="magic"] #landscape{
+  filter:brightness(.83) hue-rotate(42deg);
+}
+
+#decorations{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+}
+
+.decoration{
+  position:absolute;
+  transform-origin:center bottom;
+  animation:sway 4s ease-in-out infinite;
+}
+
+@keyframes sway{
+  0%,100%{transform:rotate(-4deg)}
+  50%{transform:rotate(4deg)}
+}
+
+#top{
+  position:absolute;
+  z-index:40;
+  top:max(9px,env(safe-area-inset-top));
+  left:10px;
+  right:10px;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.round{
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:49px;
+  height:49px;
+  font-size:25px;
+  border-radius:19px;
+  background:#ffffffed;
+  border:2px solid #fff;
+  box-shadow:0 4px 0 #638fc337,0 7px 15px #41599018;
+}
+
+.round:active{
+  transform:translateY(3px) scale(.96);
+}
+
+#counter{
+  margin-right:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#ffffffed;
+  padding:8px 12px;
+  border-radius:22px;
+  color:#8053a4;
+  font-size:19px;
+  font-weight:bold;
+  min-height:44px;
+  box-shadow:0 4px 0 #6289ad20;
+}
+
+#storyCard{
+  position:absolute;
+  z-index:12;
+  top:calc(max(9px,env(safe-area-inset-top)) + 61px);
+  left:50%;
+  transform:translateX(-50%);
+  width:min(92%,660px);
+  padding:12px 17px 11px;
+  border-radius:26px;
+  background:rgba(255,255,255,.95);
+  box-shadow:0 7px 0 #6b7da331,0 12px 22px #637ba527;
+  text-align:center;
+  border:3px solid #fff;
+}
+
+#chapter{
+  color:#c16b9d;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1.5px;
+}
+
 #title{
-position:absolute;
-top:12%;
-left:10%;
-width:80%;
-padding:14px;
-border-radius:28px;
-background:#ffffffed;
-color:#875ba9;
-font-weight:bold;
-font-size:clamp(20px,5.5vw,30px);
-text-align:center;
-box-shadow:0 6px 15px #7799cc33;
-z-index:5;
+  color:#7751a4;
+  font-size:clamp(19px,5vw,29px);
+  font-weight:900;
+  line-height:1.12;
+  margin:5px 0;
 }
-#family{
-position:absolute;
-bottom:20%;
-left:5%;
-z-index:7;
-display:flex;
-align-items:flex-end;
-transform-origin:bottom center;
-animation:walk 2s infinite;
+
+#story{
+  color:#5b5376;
+  line-height:1.31;
+  font-size:clamp(15px,3.9vw,20px);
+  font-weight:600;
 }
-#dad{
-font-size:clamp(65px,19vw,110px);
-}
-#daughter{
-font-size:clamp(45px,14vw,85px);
-margin-left:-12px;
-}
-@keyframes walk{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-7px)}
-}
-#target{
-position:absolute;
-bottom:27%;
-right:8%;
-font-size:clamp(85px,26vw,155px);
-background:transparent;
-z-index:9;
-animation:bounce 2s infinite;
-padding:8px;
-}
-@keyframes bounce{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-12px)}
-}
-@keyframes pulse{
-0%,100%{transform:scale(1)}
-50%{transform:scale(1.08)}
-}
-#action{
-position:absolute;
-bottom:5%;
-left:6%;
-width:88%;
-min-height:80px;
-border-radius:35px;
-background:linear-gradient(#ffaddb,#f77abc);
-box-shadow:0 7px 0 #d95d9e,0 12px 24px #b14d8844;
-color:white;
-font-size:clamp(23px,6vw,34px);
-font-weight:bold;
-z-index:15;
-padding:12px;
-}
-#action:active{
-transform:translateY(5px);
-box-shadow:0 2px 0 #d95d9e;
-}
-#hand{
-position:absolute;
-right:17%;
-bottom:47%;
-font-size:48px;
-z-index:10;
-pointer-events:none;
-animation:point 1s infinite;
-}
-@keyframes point{
-50%{transform:translateY(12px)}
-}
+
 #progress{
-position:absolute;
-top:26%;
-left:0;
-width:100%;
-text-align:center;
-font-size:23px;
-z-index:6;
-letter-spacing:5px;
+  display:flex;
+  justify-content:center;
+  gap:5px;
+  margin-top:9px;
 }
-.flower{
-position:absolute;
-font-size:30px;
-z-index:3;
-pointer-events:none;
+
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#e5dcf5;
+  border:2px solid #e5dcf5;
 }
-.butterfly{
-position:absolute;
-font-size:32px;
-z-index:4;
-pointer-events:none;
-animation:fly 7s ease-in-out infinite;
+
+.dot.done{
+  background:#ffc548;
+  border-color:#ffdc75;
 }
-@keyframes fly{
-0%,100%{transform:translate(0,0) rotate(-15deg)}
-50%{transform:translate(65px,-55px) rotate(15deg)}
+
+.dot.current{
+  background:#fa83bd;
+  border-color:#ffd1e7;
+  transform:scale(1.26);
 }
-.sparkle{
-position:absolute;
-z-index:40;
-pointer-events:none;
-font-size:35px;
-animation:spark 1.7s ease-out forwards;
+
+#world{
+  position:absolute;
+  left:0;
+  right:0;
+  top:34%;
+  bottom:18%;
+  z-index:7;
+  pointer-events:none;
 }
-@keyframes spark{
-0%{transform:translate(0,0) scale(.4);opacity:1}
-65%{opacity:1}
-100%{
-transform:translate(var(--x),var(--y)) scale(1.4);
-opacity:0;
+
+#family{
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:min(55vw,370px);
+  height:90%;
+  z-index:8;
+  transform-origin:50% 100%;
+  transition:left 1s,width 1s,transform 1s;
+  pointer-events:none;
 }
+
+#familySvg{
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
 }
-#gift{
-position:absolute;
-left:50%;
-bottom:42%;
-font-size:65px;
-z-index:14;
-pointer-events:none;
-transform:translateX(-50%);
+
+#dad,#daughter{
+  pointer-events:auto;
+  cursor:pointer;
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  transition:transform .85s ease;
 }
-.give{
-animation:give 1s ease-in-out forwards;
+
+#dadBody{
+  transform-origin:center bottom;
+  transform-box:fill-box;
+  animation:breathe 3.2s ease-in-out infinite;
 }
-@keyframes give{
-0%{transform:translate(-90px,60px) scale(.7)}
-50%{transform:translate(-20px,-50px) scale(1.2)}
-100%{transform:translate(70px,30px) scale(.4);opacity:0}
+
+#girlBody{
+  transform-origin:center bottom;
+  transform-box:fill-box;
+  animation:breathe 2.8s ease-in-out infinite;
 }
+
+@keyframes breathe{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-3px)}
+}
+
+.eye{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:blink 5s infinite;
+}
+
+.girlEye{
+  animation-delay:-2s;
+}
+
+@keyframes blink{
+  0%,44%,49%,100%{transform:scaleY(1)}
+  46%,47%{transform:scaleY(.08)}
+}
+
+#girlHair{
+  transform-origin:50% 20%;
+  transform-box:fill-box;
+  animation:hair 4s ease-in-out infinite;
+}
+
+@keyframes hair{
+  0%,100%{transform:rotate(-1.5deg)}
+  50%{transform:rotate(1.5deg)}
+}
+
+#family.walk{
+  animation:familyWalk .45s ease-in-out infinite;
+}
+
+@keyframes familyWalk{
+  0%,100%{translate:0 0}
+  50%{translate:0 -10px}
+}
+
+#family.jump{
+  animation:jump .85s ease-in-out;
+}
+
+@keyframes jump{
+  0%,100%{translate:0 0}
+  45%{translate:0 -65px}
+}
+
 #family.hug{
-left:50%;
-bottom:25%;
-transform:translateX(-50%);
-animation:none;
+  left:50%;
+  width:min(75vw,430px);
+  transform:translateX(-50%);
 }
+
 #family.hug #daughter{
-margin-left:-35px;
+  transform:translate(-49px,-22px) rotate(-9deg);
 }
-#heart{
-position:absolute;
-display:none;
-left:50%;
-bottom:45%;
-transform:translateX(-50%);
-font-size:95px;
-z-index:12;
-pointer-events:none;
+
+#family.hug #dad{
+  transform:rotate(4deg);
 }
-#heart.show{
-display:block;
-animation:love 1.3s infinite;
+
+#hugArm{
+  opacity:0;
+  transition:opacity .6s;
 }
-@keyframes love{
-0%,100%{transform:translateX(-50%) scale(1)}
-50%{transform:translateX(-50%) scale(1.2)}
+
+#family.hug #hugArm{
+  opacity:1;
 }
-@media(max-height:500px){
-#title{
-top:3%;
-left:20%;
-width:60%;
-font-size:18px;
-padding:8px;
+
+#family.hug #holdingHands{
+  opacity:0;
 }
-#progress{top:18%;font-size:17px}
-#action{min-height:52px;font-size:20px;bottom:3%}
-#dad{font-size:65px}
-#daughter{font-size:45px}
-#target{font-size:80px}
-#family{bottom:23%;left:20%}
-#target{right:20%}
-#hand{bottom:50%;right:25%;font-size:35px}
-#heart{font-size:60px;bottom:48%}
-.round{width:48px;height:48px;font-size:25px}
+
+#objects{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:10;
+}
+
+.object{
+  position:absolute;
+  display:grid;
+  place-items:center;
+  line-height:1.05;
+  pointer-events:auto;
+  transform:translate(-50%,-50%);
+  width:max-content;
+  min-width:48px;
+  min-height:48px;
+  isolation:isolate;
+}
+
+.object .icon{
+  display:block;
+  animation:objectFloat 2.8s ease-in-out infinite;
+  filter:drop-shadow(0 7px 5px #42426a22);
+  transform-origin:50% 85%;
+}
+
+@keyframes objectFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-9px) rotate(3deg)}
+}
+
+.object:active .icon{
+  scale:.88;
+}
+
+.object.glow .icon{
+  filter:drop-shadow(0 0 13px #fff88c);
+}
+
+.object.used{
+  opacity:.45;
+  pointer-events:none;
+}
+
+.object.flying .icon{
+  animation:fly 3.8s ease-in-out infinite;
+}
+
+@keyframes fly{
+  0%,100%{transform:translate(-7px,4px) rotate(-12deg)}
+  50%{transform:translate(12px,-20px) rotate(12deg)}
+}
+
+.object.pop{
+  animation:objectPop .45s ease-out forwards;
+}
+
+@keyframes objectPop{
+  0%{transform:translate(-50%,-50%) scale(1)}
+  45%{transform:translate(-50%,-50%) scale(1.4)}
+  100%{transform:translate(-50%,-50%) scale(.05);opacity:0}
+}
+
+#littleStar{
+  position:absolute;
+  z-index:6;
+  left:32%;
+  top:32%;
+  width:clamp(47px,13vw,76px);
+  font-size:clamp(38px,10vw,65px);
+  line-height:1;
+  pointer-events:auto;
+  animation:starFloat 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 13px #ffeb88);
+  transition:left 1.3s,top 1.3s;
+}
+
+@keyframes starFloat{
+  0%,100%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-13px) rotate(9deg)}
+}
+
+#littleStar svg{
+  display:block;
+  width:100%;
+}
+
+#hint{
+  position:absolute;
+  z-index:18;
+  left:50%;
+  bottom:calc(13% + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:92%;
+  padding:8px 17px;
+  border-radius:30px;
+  text-align:center;
+  font-size:clamp(14px,3.9vw,19px);
+  font-weight:bold;
+  color:#79529c;
+  background:#fffffff2;
+  box-shadow:0 4px 0 #596b9220;
+  pointer-events:none;
+}
+
+#action{
+  position:absolute;
+  z-index:25;
+  bottom:max(16px,calc(env(safe-area-inset-bottom) + 12px));
+  left:50%;
+  transform:translateX(-50%);
+  width:min(91%,560px);
+  height:clamp(62px,9vh,84px);
+  padding:5px 12px;
+  background:linear-gradient(#ffacd6,#f479b5);
+  border:3px solid #ffd8eb;
+  border-radius:30px;
+  color:white;
+  font-weight:900;
+  font-size:clamp(20px,5.5vw,31px);
+  letter-spacing:.1px;
+  text-shadow:0 2px 1px #c24a863d;
+  box-shadow:0 7px 0 #d75d9a,0 13px 22px #9b477845;
+}
+
+#action:active{
+  transform:translate(-50%,5px);
+  box-shadow:0 2px 0 #d75d9a;
+}
+
+#action.next{
+  background:linear-gradient(#9bda9d,#4fc293);
+  border-color:#c5f5d7;
+  box-shadow:0 7px 0 #36a879,0 13px 22px #4a937b44;
+}
+
+#action:disabled{
+  opacity:.9;
+  cursor:default;
+}
+
+#speechBubble{
+  position:absolute;
+  left:6%;
+  bottom:54%;
+  z-index:28;
+  max-width:75%;
+  border-radius:23px 23px 23px 5px;
+  padding:12px 18px;
+  background:#fff;
+  color:#8453a8;
+  font-size:clamp(16px,4vw,22px);
+  font-weight:bold;
+  box-shadow:0 5px 15px #4d447a33;
+  pointer-events:none;
+  animation:bubbleIn .3s ease-out;
+}
+
+@keyframes bubbleIn{
+  from{scale:.4;opacity:0}
+  to{scale:1;opacity:1}
+}
+
+.particle{
+  position:absolute;
+  z-index:45;
+  pointer-events:none;
+  line-height:1;
+  animation:particle 1.55s ease-out forwards;
+}
+
+@keyframes particle{
+  0%{
+    transform:translate(-50%,-50%) scale(.35);
+    opacity:1;
+  }
+  65%{opacity:1}
+  100%{
+    transform:
+      translate(calc(-50% + var(--dx)),
+                calc(-50% + var(--dy)))
+      rotate(var(--rot))
+      scale(1.15);
+    opacity:0;
+  }
+}
+
+#bigHeart{
+  position:absolute;
+  z-index:15;
+  left:50%;
+  top:34%;
+  font-size:clamp(72px,20vw,120px);
+  pointer-events:none;
+  animation:heartBeat 1.4s infinite;
+  filter:drop-shadow(0 0 20px #ffb9d0);
+}
+
+@keyframes heartBeat{
+  0%,100%{transform:translateX(-50%) scale(1)}
+  30%{transform:translateX(-50%) scale(1.19)}
+  55%{transform:translateX(-50%) scale(1.05)}
+  75%{transform:translateX(-50%) scale(1.15)}
+}
+
+#settings{
+  position:absolute;
+  inset:0;
+  z-index:80;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  background:#27234d70;
+  backdrop-filter:blur(5px);
+}
+
+.panel{
+  width:min(95%,410px);
+  max-height:94%;
+  overflow:auto;
+  padding:22px;
+  background:#fff9fd;
+  border:4px solid white;
+  border-radius:32px;
+  box-shadow:0 10px 40px #25213e44;
+  color:#73558f;
+}
+
+.panel h2{
+  margin:0 0 19px;
+  text-align:center;
+}
+
+.settingRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:12px 0;
+  font-size:18px;
+  font-weight:bold;
+}
+
+.settingRow button{
+  min-width:82px;
+  background:#ece3f7;
+  border-radius:16px;
+  padding:12px;
+  color:#7851a2;
+  font-weight:bold;
+}
+
+.settingRow button.on{
+  background:#d6f5df;
+  color:#30865c;
+}
+
+#volume{
+  width:100%;
+  accent-color:#ee7eb9;
+  height:35px;
+}
+
+.panelButton{
+  display:block;
+  width:100%;
+  border-radius:18px;
+  padding:14px;
+  margin-top:12px;
+  background:#eadffc;
+  font-size:18px;
+  font-weight:bold;
+  color:#755298;
+}
+
+.panelButton.primary{
+  background:#f48abf;
+  color:white;
+}
+
+#continueBtn{
+  position:absolute;
+  z-index:24;
+  left:50%;
+  transform:translateX(-50%);
+  bottom:calc(14% + env(safe-area-inset-bottom));
+  width:max-content;
+  max-width:90%;
+  background:#fff;
+  color:#7b59a1;
+  border-radius:22px;
+  font-size:17px;
+  font-weight:bold;
+  padding:12px 22px;
+  box-shadow:0 4px 0 #6c638733;
+}
+
+@media(max-height:700px){
+  #storyCard{
+    padding:8px 13px;
+  }
+
+  #story{
+    font-size:15px;
+  }
+
+  #title{
+    font-size:21px;
+  }
+
+  .round{
+    width:44px;
+    height:44px;
+  }
+
+  #world{
+    top:37%;
+    bottom:20%;
+  }
+
+  #hint{
+    bottom:15%;
+  }
+
+  #progress{
+    margin-top:6px;
+  }
+}
+
+@media(max-height:520px){
+  #top{
+    top:6px;
+    left:7px;
+    right:7px;
+  }
+
+  .round{
+    width:42px;
+    height:42px;
+    font-size:22px;
+    border-radius:15px;
+  }
+
+  #counter{
+    font-size:16px;
+    padding:7px 10px;
+    min-height:39px;
+  }
+
+  #storyCard{
+    top:6px;
+    width:52%;
+    padding:7px 12px;
+    border-radius:19px;
+  }
+
+  #chapter{
+    font-size:10px;
+  }
+
+  #title{
+    font-size:18px;
+    margin:2px 0;
+  }
+
+  #story{
+    font-size:13px;
+    line-height:1.2;
+  }
+
+  #progress{
+    margin-top:5px;
+  }
+
+  .dot{
+    width:8px;
+    height:8px;
+  }
+
+  #world{
+    top:29%;
+    bottom:21%;
+  }
+
+  #family{
+    width:42%;
+    left:8%;
+    height:100%;
+  }
+
+  #action{
+    bottom:8px;
+    height:49px;
+    width:53%;
+    font-size:20px;
+  }
+
+  #hint{
+    bottom:18%;
+    font-size:13px;
+    padding:5px 10px;
+  }
+
+  #continueBtn{
+    bottom:19%;
+    font-size:14px;
+    padding:7px 15px;
+  }
+
+  #sun{
+    top:22%;
+    font-size:50px;
+  }
+
+  #littleStar{
+    top:31%;
+    left:30%;
+    width:45px;
+  }
+
+  #bigHeart{
+    top:28%;
+    font-size:65px;
+  }
+}
+
+@media(max-width:350px){
+  .round{
+    width:42px;
+    height:42px;
+    font-size:21px;
+  }
+
+  #counter{
+    font-size:16px;
+    padding:7px 9px;
+  }
+
+  #top{
+    gap:5px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .cloud,.decoration,.eye,
+  #dadBody,#girlBody,#littleStar,
+  .object .icon,#sun{
+    animation:none;
+  }
+
+  .particle{
+    animation-duration:.65s;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<div id="game">
+<div id="game" data-time="morning">
 
-<div id="top">
-<button class="round" onclick="goHome()" aria-label="Домой">🏠</button>
-<button class="round" id="sound" onclick="toggleSound()" aria-label="Звук">🔊</button>
-</div>
+  <div id="sky"></div>
+  <div id="stars"></div>
 
-<div id="sun">☀️</div>
-<div class="cloud c1">☁️</div>
-<div class="cloud c2">☁️</div>
+  <button id="sun" aria-label="Солнышко">☀️</button>
 
-<div id="land"></div>
+  <button class="cloud cloud1"
+          aria-label="Лопнуть облачко">☁️</button>
 
-<div class="tree t1">🌳</div>
-<div class="tree t2">🌳</div>
-<div class="tree t3">🌲</div>
+  <button class="cloud cloud2"
+          aria-label="Лопнуть облачко">☁️</button>
 
-<div class="butterfly" style="top:37%;left:16%">🦋</div>
-<div class="butterfly" style="top:32%;left:65%;animation-delay:-3s">🦋</div>
+  <!-- НАРИСОВАННЫЙ ПЕЙЗАЖ -->
 
-<div id="title">Прогулка с папой ❤️</div>
-<div id="progress"></div>
+  <svg id="landscape"
+       viewBox="0 0 500 430"
+       preserveAspectRatio="none"
+       aria-hidden="true">
 
-<div id="family">
-<div id="dad">👨</div>
-<div id="daughter">👸</div>
-</div>
+    <defs>
+      <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#b4ec8f"/>
+        <stop offset="100%" stop-color="#62c68c"/>
+      </linearGradient>
 
-<button id="target" aria-label="Играть">🐶</button>
+      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffe5ad"/>
+        <stop offset="100%" stop-color="#f3bf91"/>
+      </linearGradient>
+    </defs>
 
-<div id="hand">👇</div>
-<div id="gift"></div>
-<div id="heart">❤️</div>
+    <!-- Дальние горы -->
 
-<button id="action">💖 Начать прогулку</button>
+    <path d="
+      M0 160
+      Q55 35 108 100
+      Q170 -12 230 110
+      Q300 15 350 95
+      Q440 -2 500 95
+      L500 430 L0 430 Z"
+      fill="#89c9ae"/>
+
+    <path d="
+      M0 160
+      Q80 72 175 138
+      Q280 70 360 136
+      Q440 83 500 110
+      L500 430 L0 430 Z"
+      fill="#96da94"/>
+
+    <!-- Поляна -->
+
+    <path d="
+      M0 155
+      Q100 112 230 150
+      Q355 178 500 132
+      L500 430 L0 430 Z"
+      fill="url(#grass)"/>
+
+    <!-- Извилистая дорожка -->
+
+    <path d="
+      M265 143
+      C340 168 235 194 264 215
+      C309 249 414 267 430 430
+      L90 430
+      C80 324 262 279 226 236
+      C175 181 299 176 249 141 Z"
+      fill="url(#road)"/>
+
+    <!-- Камешки -->
+
+    <g fill="#e2ab83" opacity=".55">
+      <ellipse cx="249" cy="180" rx="8" ry="3"/>
+      <ellipse cx="233" cy="216" rx="10" ry="4"/>
+      <ellipse cx="277" cy="259" rx="15" ry="5"/>
+      <ellipse cx="203" cy="320" rx="19" ry="6"/>
+      <ellipse cx="300" cy="354" rx="13" ry="5"/>
+    </g>
+
+    <!-- Дерево слева -->
+
+    <g>
+      <path d="M30 190 Q43 125 35 63"
+            stroke="#96633f"
+            stroke-width="19"
+            stroke-linecap="round"
+            fill="none"/>
+
+      <circle cx="35" cy="52" r="44" fill="#4cab76"/>
+      <circle cx="5" cy="74" r="37" fill="#65bd74"/>
+      <circle cx="63" cy="72" r="36" fill="#70c878"/>
+      <circle cx="35" cy="31" r="29" fill="#90d579"/>
+
+      <circle cx="25" cy="55" r="5" fill="#fc747b"/>
+      <circle cx="53" cy="36" r="5" fill="#fc747b"/>
+      <circle cx="66" cy="83" r="5" fill="#fc747b"/>
+    </g>
+
+    <!-- Дерево справа -->
+
+    <g>
+      <path d="M470 172 L470 62"
+            stroke="#916043"
+            stroke-width="19"
+            stroke-linecap="round"/>
+
+      <circle cx="463" cy="55" r="44" fill="#4eae77"/>
+      <circle cx="435" cy="77" r="36" fill="#67bd7a"/>
+      <circle cx="497" cy="76" r="37" fill="#67c870"/>
+      <circle cx="469" cy="29" r="29" fill="#90d87b"/>
+    </g>
+  </svg>
+
+  <div id="decorations"></div>
+
+  <!-- ВЕРХНИЕ КНОПКИ -->
+
+  <div id="top">
+
+    <button class="round" id="home"
+            aria-label="Главный экран">🏠</button>
+
+    <div id="counter">⭐ 0/10</div>
+
+    <button class="round" id="repeat"
+            aria-label="Повторить сказку">🗣️</button>
+
+    <button class="round" id="sound"
+            aria-label="Включить или выключить звук">🔊</button>
+
+    <button class="round" id="gear"
+            aria-label="Настройки">⚙️</button>
+
+  </div>
+
+  <!-- ТЕКСТ СКАЗКИ -->
+
+  <div id="storyCard" aria-live="polite">
+
+    <div id="chapter">ВОЛШЕБНАЯ СКАЗКА</div>
+
+    <div id="title">Папа и дочка ❤️</div>
+
+    <div id="story">
+      Одна маленькая звёздочка потерялась.
+      Давай вместе с папой поможем ей вернуться домой!
+    </div>
+
+    <div id="progress"></div>
+
+  </div>
+
+  <!-- МАЛЕНЬКАЯ НАРИСОВАННАЯ ЗВЕЗДА -->
+
+  <button id="littleStar" aria-label="Звёздочка">
+
+    <svg viewBox="0 0 100 100">
+
+      <defs>
+        <linearGradient id="starColor"
+                        x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fff9ac"/>
+          <stop offset="100%" stop-color="#ffc23d"/>
+        </linearGradient>
+      </defs>
+
+      <path d="
+        M50 6
+        Q54 5 59 17
+        L68 33
+        L88 36
+        Q100 38 90 49
+        L76 62
+        L80 83
+        Q82 95 70 89
+        L50 79
+        L30 89
+        Q18 95 20 83
+        L24 62
+        L10 49
+        Q0 38 12 36
+        L32 33
+        L41 17
+        Q46 5 50 6Z"
+        fill="url(#starColor)"
+        stroke="#fff6c2"
+        stroke-width="4"
+        stroke-linejoin="round"/>
+
+      <ellipse class="eye" cx="39" cy="49"
+               rx="4.5" ry="6" fill="#75513d"/>
+
+      <ellipse class="eye" cx="61" cy="49"
+               rx="4.5" ry="6" fill="#75513d"/>
+
+      <circle cx="38" cy="47" r="1.7" fill="white"/>
+      <circle cx="60" cy="47" r="1.7" fill="white"/>
+
+      <ellipse cx="30" cy="58" rx="7" ry="4"
+               fill="#fa9d84" opacity=".75"/>
+
+      <ellipse cx="70" cy="58" rx="7" ry="4"
+               fill="#fa9d84" opacity=".75"/>
+
+      <path id="starSmile"
+            d="M43 59 Q50 66 57 59"
+            fill="none"
+            stroke="#985840"
+            stroke-width="3"
+            stroke-linecap="round"/>
+    </svg>
+
+  </button>
+
+  <!-- ИГРОВОЕ ПРОСТРАНСТВО -->
+
+  <div id="world">
+
+    <!-- ПАПА И ДОЧКА НАРИСОВАНЫ В SVG -->
+
+    <div id="family">
+
+      <svg id="familySvg"
+           viewBox="0 0 285 325"
+           preserveAspectRatio="xMidYMax meet">
+
+        <defs>
+
+          <linearGradient id="dadSkin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe0c8"/>
+            <stop offset="100%" stop-color="#e9a284"/>
+          </linearGradient>
+
+          <linearGradient id="girlSkin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff0db"/>
+            <stop offset="100%" stop-color="#f5c2ad"/>
+          </linearGradient>
+
+          <linearGradient id="dadShirt" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#333943"/>
+            <stop offset="100%" stop-color="#111722"/>
+          </linearGradient>
+
+          <linearGradient id="girlShirt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffb4d2"/>
+            <stop offset="100%" stop-color="#ed75aa"/>
+          </linearGradient>
+
+          <linearGradient id="blonde" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff0bc"/>
+            <stop offset="60%" stop-color="#edcc8d"/>
+            <stop offset="100%" stop-color="#c99a60"/>
+          </linearGradient>
+
+          <linearGradient id="beard" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#986044"/>
+            <stop offset="100%" stop-color="#50342b"/>
+          </linearGradient>
+
+          <linearGradient id="jeans" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#47658a"/>
+            <stop offset="100%" stop-color="#293e61"/>
+          </linearGradient>
+
+          <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#496a82"/>
+            <stop offset="100%" stop-color="#8bc4d7"/>
+          </linearGradient>
+
+        </defs>
+
+        <!-- ТЕНИ -->
+
+        <ellipse cx="89" cy="309" rx="72" ry="10"
+                 fill="#3c6650" opacity=".18"/>
+
+        <ellipse cx="211" cy="309" rx="53" ry="8"
+                 fill="#3c6650" opacity=".18"/>
+
+        <!-- ПАПА -->
+
+        <g id="dad" role="button" tabindex="0"
+           aria-label="Папа">
+
+          <g id="dadBody">
+
+            <!-- Ноги -->
+
+            <path d="
+              M52 207 L88 207
+              L79 291
+              Q67 300 48 290 Z"
+              fill="url(#jeans)"/>
+
+            <path d="
+              M87 207 L123 207
+              L130 291
+              Q112 299 99 291 Z"
+              fill="url(#jeans)"/>
+
+            <path d="M67 229 L63 278 M107 229 L114 278"
+                  stroke="#7491ad"
+                  stroke-width="3"
+                  opacity=".55"
+                  stroke-linecap="round"/>
+
+            <!-- Кроссовки -->
+
+            <path d="
+              M47 282 Q60 288 78 282
+              L80 298 Q69 306 34 303
+              Q24 301 29 292
+              Q34 286 47 282Z"
+              fill="#f6f7ff"
+              stroke="#aebed4"
+              stroke-width="2"/>
+
+            <path d="
+              M99 283 Q115 288 129 282
+              Q150 287 151 298
+              Q150 305 109 304
+              Q98 303 97 296Z"
+              fill="#f6f7ff"
+              stroke="#aebed4"
+              stroke-width="2"/>
+
+            <path d="M30 299 L78 299 M100 300 L149 300"
+                  stroke="#8397b4"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+            <!-- Левая рука -->
+
+            <path d="
+              M42 147
+              Q23 154 20 178
+              L13 218
+              Q12 234 25 236
+              Q38 238 40 224
+              L54 173Z"
+              fill="url(#dadSkin)"/>
+
+            <ellipse cx="25" cy="228"
+                     rx="13" ry="15"
+                     fill="#f5bea0"/>
+
+            <!-- Правая рука -->
+
+            <path d="
+              M130 148
+              Q146 151 151 174
+              L163 204
+              Q172 212 167 220
+              Q157 229 147 218
+              L122 175Z"
+              fill="url(#dadSkin)"/>
+
+            <circle cx="159" cy="216" r="12"
+                    fill="#f5bea0"/>
+
+            <!-- Чёрная футболка -->
+
+            <path d="
+              M57 126
+              Q87 137 113 126
+              Q137 132 149 153
+              L155 178
+              L133 186
+              L128 174
+              L131 220
+              Q89 233 42 219
+              L44 175
+              L39 186
+              L15 178
+              L23 151
+              Q31 135 57 126Z"
+              fill="url(#dadShirt)"/>
+
+            <path d="
+              M43 199
+              Q82 213 128 203"
+              stroke="#4b5360"
+              stroke-width="3"
+              fill="none"
+              opacity=".6"/>
+
+            <!-- Шея -->
+
+            <path d="
+              M68 111 L68 132
+              Q85 159 105 132
+              L105 109Z"
+              fill="url(#dadSkin)"/>
+
+            <path d="M58 129 Q84 168 115 129"
+                  stroke="#424952"
+                  stroke-width="5"
+                  fill="none"/>
+
+            <!-- Уши -->
+
+            <ellipse cx="33" cy="76" rx="11" ry="16"
+                     fill="#efb093"/>
+
+            <ellipse cx="139" cy="76" rx="11" ry="16"
+                     fill="#efb093"/>
+
+            <!-- Лицо папы -->
+
+            <path d="
+              M34 52
+              Q33 12 85 10
+              Q136 10 139 54
+              L136 88
+              Q132 125 87 132
+              Q44 128 37 93Z"
+              fill="url(#dadSkin)"/>
+
+            <!-- Короткая стрижка -->
+
+            <path d="
+              M34 66
+              Q24 31 46 17
+              Q64 3 88 5
+              Q119 4 134 23
+              Q146 38 138 66
+              L130 54
+              Q128 30 114 29
+              Q82 39 56 30
+              Q41 39 41 54 Z"
+              fill="#543c31"/>
+
+            <path d="
+              M41 31
+              Q67 3 111 15
+              Q123 18 131 31
+              Q101 22 83 28
+              Q60 28 41 31Z"
+              fill="#72503c"/>
+
+            <path d="M57 21 Q75 14 92 17"
+                  fill="none"
+                  stroke="#966b4d"
+                  stroke-width="3"
+                  opacity=".5"
+                  stroke-linecap="round"/>
+
+            <!-- Брови -->
+
+            <path d="M51 55 Q62 48 74 54"
+                  stroke="#654231"
+                  stroke-width="4.8"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+            <path d="M98 54 Q111 48 122 55"
+                  stroke="#654231"
+                  stroke-width="4.8"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+            <!-- Глаза папы -->
+
+            <g class="eye">
+
+              <ellipse cx="63" cy="68"
+                       rx="12" ry="9"
+                       fill="#fffaf5"/>
+
+              <circle cx="65" cy="68" r="7.4"
+                      fill="url(#iris)"/>
+
+              <circle cx="65" cy="68" r="4.1"
+                      fill="#273746"/>
+
+              <circle cx="62" cy="65" r="2.8"
+                      fill="white"/>
+
+              <path d="M51 67 Q62 56 75 66"
+                    fill="none"
+                    stroke="#6e4938"
+                    stroke-width="2.5"/>
+
+            </g>
+
+            <g class="eye">
+
+              <ellipse cx="109" cy="68"
+                       rx="12" ry="9"
+                       fill="#fffaf5"/>
+
+              <circle cx="111" cy="68" r="7.4"
+                      fill="url(#iris)"/>
+
+              <circle cx="111" cy="68" r="4.1"
+                      fill="#273746"/>
+
+              <circle cx="108" cy="65" r="2.8"
+                      fill="white"/>
+
+              <path d="M97 66 Q109 56 121 67"
+                    fill="none"
+                    stroke="#6e4938"
+                    stroke-width="2.5"/>
+
+            </g>
+
+            <!-- Щёки -->
+
+            <ellipse cx="52" cy="83" rx="10" ry="5"
+                     fill="#e88f86" opacity=".5"/>
+
+            <ellipse cx="120" cy="83" rx="10" ry="5"
+                     fill="#e88f86" opacity=".5"/>
+
+            <!-- Нос -->
+
+            <path d="M85 72 Q81 83 82 86 Q87 90 92 86"
+                  stroke="#cf886e"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+            <!-- Борода -->
+
+            <path d="
+              M36 75
+              Q42 97 57 100
+              Q63 92 76 93
+              L87 98
+              L99 93
+              Q113 92 119 100
+              Q132 95 137 74
+              L135 95
+              Q132 120 113 130
+              Q87 144 60 130
+              Q39 119 36 95Z"
+              fill="url(#beard)"/>
+
+            <!-- Усы -->
+
+            <path d="
+              M61 99
+              Q69 88 86 93
+              Q104 88 114 99
+              Q101 104 86 98
+              Q73 104 61 99Z"
+              fill="#754731"/>
+
+            <!-- Улыбка -->
+
+            <path d="
+              M70 104
+              Q87 111 104 104
+              Q87 124 70 104Z"
+              fill="#fbf2e5"/>
+
+            <path d="M72 106 Q87 118 102 106"
+                  fill="none"
+                  stroke="#b96864"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <!-- Маленькое сердце на футболке -->
+
+            <path d="
+              M105 165
+              C104 157 114 156 116 163
+              C122 155 130 162 125 169
+              L116 177Z"
+              fill="#f37fa6"
+              opacity=".9"/>
+
+          </g>
+
+        </g>
+
+        <!-- ДОЧКА -->
+
+        <g id="daughter" role="button" tabindex="0"
+           aria-label="Дочка">
+
+          <g id="girlBody">
+
+            <!-- Ножки -->
+
+            <path d="
+              M181 252 L206 252
+              L204 294
+              L180 294Z"
+              fill="#f5c7d9"/>
+
+            <path d="
+              M218 252 L243 252
+              L246 294
+              L222 294Z"
+              fill="#f5c7d9"/>
+
+            <!-- Ботиночки -->
+
+            <path d="
+              M180 285
+              Q190 290 204 286
+              L205 300
+              Q202 307 173 304
+              Q161 301 169 292Z"
+              fill="#ec82b3"
+              stroke="#ce659b"
+              stroke-width="2"/>
+
+            <path d="
+              M222 286
+              Q236 290 246 285
+              Q263 292 256 302
+              Q247 308 222 303Z"
+              fill="#ec82b3"
+              stroke="#ce659b"
+              stroke-width="2"/>
+
+            <path d="M170 301 L203 301 M224 302 L255 302"
+                  stroke="#fff1f7"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <circle cx="185" cy="294" r="4" fill="#fff"/>
+            <circle cx="238" cy="294" r="4" fill="#fff"/>
+
+            <!-- Волосы сзади -->
+
+            <g id="girlHair">
+
+              <path d="
+                M162 153
+                Q147 128 165 109
+                Q177 86 211 88
+                Q248 86 265 113
+                Q278 139 265 169
+                Q281 183 261 195
+                Q249 201 237 189
+                L184 191
+                Q158 203 151 179
+                Q149 164 162 153Z"
+                fill="url(#blonde)"/>
+
+              <path d="
+                M165 127
+                Q145 161 163 180
+                M255 132
+                Q272 159 258 181"
+                fill="none"
+                stroke="#c39a60"
+                stroke-width="4"
+                opacity=".55"/>
+
+            </g>
+
+            <!-- Руки -->
+
+            <path d="
+              M178 204
+              Q172 211 160 212"
+              stroke="#f4c1aa"
+              stroke-width="16"
+              stroke-linecap="round"
+              fill="none"/>
+
+            <path d="
+              M247 203 Q259 218 265 238"
+              stroke="#f4c1aa"
+              stroke-width="17"
+              stroke-linecap="round"
+              fill="none"/>
+
+            <circle cx="266" cy="240" r="10"
+                    fill="#f8c9b2"/>
+
+            <!-- Розовая кофточка -->
+
+            <path d="
+              M187 185
+              Q213 175 236 185
+              Q252 190 260 205
+              L251 222
+              L244 217
+              L250 257
+              Q216 269 175 257
+              L180 217
+              L171 222
+              L162 204
+              Q168 190 187 185Z"
+              fill="url(#girlShirt)"/>
+
+            <!-- Юбочка -->
+
+            <path d="
+              M178 243
+              Q212 250 247 243
+              L253 269
+              Q242 278 231 271
+              Q218 278 206 271
+              Q191 278 173 269Z"
+              fill="#f292bc"/>
+
+            <path d="M183 248 Q215 255 243 248"
+                  fill="none"
+                  stroke="#ffd3e7"
+                  stroke-width="3"/>
+
+            <!-- Шея -->
+
+            <path d="
+              M198 174 L198 189
+              Q211 203 226 189
+              L226 174Z"
+              fill="url(#girlSkin)"/>
+
+            <!-- Воротник -->
+
+            <path d="M191 187 Q212 211 232 187"
+                  fill="none"
+                  stroke="#ffd0e2"
+                  stroke-width="5"
+                  stroke-linecap="round"/>
+
+            <!-- Сердечко на кофточке -->
+
+            <path d="
+              M212 221
+              C194 209 205 201 212 209
+              C220 200 231 210 212 221Z"
+              fill="#fff9e9"/>
+
+            <path d="M194 231 Q212 237 230 231"
+                  stroke="#da6596"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  fill="none"
+                  opacity=".65"/>
+
+            <!-- Ушки -->
+
+            <ellipse cx="166" cy="148"
+                     rx="9" ry="12"
+                     fill="#f1bba3"/>
+
+            <ellipse cx="256" cy="148"
+                     rx="9" ry="12"
+                     fill="#f1bba3"/>
+
+            <!-- Лицо дочки -->
+
+            <path d="
+              M165 130
+              Q167 99 210 99
+              Q254 100 257 133
+              L256 154
+              Q250 187 212 193
+              Q176 190 166 159Z"
+              fill="url(#girlSkin)"/>
+
+            <!-- Светлые волосы и чёлочка -->
+
+            <path d="
+              M161 147
+              Q147 115 174 98
+              Q191 84 215 89
+              Q256 88 265 116
+              Q270 128 257 148
+              L249 127
+              Q240 122 236 112
+              Q235 124 239 135
+              Q224 128 218 112
+              Q212 124 213 133
+              Q202 130 198 116
+              Q192 129 188 133
+              Q181 128 180 119
+              Q171 126 161 147Z"
+              fill="url(#blonde)"/>
+
+            <path d="
+              M174 111 Q184 96 204 96
+              M216 96 Q236 96 247 109
+              M183 114 Q192 101 198 102
+              M208 101 Q201 112 207 122"
+              fill="none"
+              stroke="#fff0bf"
+              stroke-width="4"
+              stroke-linecap="round"
+              opacity=".82"/>
+
+            <!-- Маленький бантик -->
+
+            <path d="
+              M248 112
+              Q236 98 230 106
+              Q225 117 245 118
+              Q259 128 264 116
+              Q266 104 248 112Z"
+              fill="#f18ab4"/>
+
+            <circle cx="247" cy="114" r="5"
+                    fill="#ffcfde"/>
+
+            <!-- Бровки -->
+
+            <path d="M179 136 Q188 132 197 135"
+                  stroke="#bb8f62"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+            <path d="M224 135 Q234 132 242 137"
+                  stroke="#bb8f62"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  fill="none"/>
+
+            <!-- Большие глаза -->
+
+            <g class="eye girlEye">
+
+              <ellipse cx="190" cy="147" rx="11" ry="10"
+                       fill="#fff"/>
+
+              <circle cx="190" cy="147" r="8"
+                      fill="url(#iris)"/>
+
+              <circle cx="190" cy="147" r="4.8"
+                      fill="#26394d"/>
+
+              <circle cx="187" cy="144" r="3"
+                      fill="#fff"/>
+
+              <circle cx="193" cy="150" r="1.3"
+                      fill="#fff"/>
+
+              <path d="M179 146 Q188 135 201 144"
+                    stroke="#815a43"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    fill="none"/>
+            </g>
+
+            <g class="eye girlEye">
+
+              <ellipse cx="233" cy="147" rx="11" ry="10"
+                       fill="#fff"/>
+
+              <circle cx="233" cy="147" r="8"
+                      fill="url(#iris)"/>
+
+              <circle cx="233" cy="147" r="4.8"
+                      fill="#26394d"/>
+
+              <circle cx="230" cy="144" r="3"
+                      fill="#fff"/>
+
+              <circle cx="236" cy="150" r="1.3"
+                      fill="#fff"/>
+
+              <path d="M222 144 Q234 135 245 146"
+                    stroke="#815a43"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    fill="none"/>
+            </g>
+
+            <!-- Розовые щёчки -->
+
+            <ellipse cx="181" cy="161" rx="10" ry="6"
+                     fill="#f29caa" opacity=".65"/>
+
+            <ellipse cx="243" cy="161" rx="10" ry="6"
+                     fill="#f29caa" opacity=".65"/>
+
+            <!-- Носик -->
+
+            <path d="M209 155 Q205 160 213 161"
+                  fill="none"
+                  stroke="#da9d86"
+                  stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <!-- Соска -->
+
+            <g id="pacifier">
+
+              <path d="
+                M211 167
+                Q192 157 190 173
+                Q191 190 211 186
+                Q231 191 233 173
+                Q230 157 211 167Z"
+                fill="#a1d8dd"
+                stroke="#6eabb6"
+                stroke-width="2.5"/>
+
+              <ellipse cx="211" cy="175"
+                       rx="13" ry="11"
+                       fill="#dcb4de"
+                       stroke="#ba8bc2"
+                       stroke-width="2"/>
+
+              <circle cx="207" cy="172" r="3.5"
+                      fill="#f6dff6"/>
+
+              <path d="M202 179 Q198 198 211 198 Q225 198 221 179"
+                    fill="none"
+                    stroke="#b997cb"
+                    stroke-width="4"
+                    stroke-linecap="round"/>
+            </g>
+
+          </g>
+
+        </g>
+
+        <!-- ПАПА ДЕРЖИТ ДОЧКУ ЗА РУКУ -->
+
+        <g id="holdingHands">
+          <ellipse cx="159" cy="213" rx="10" ry="9"
+                   fill="#f2b69d"/>
+          <ellipse cx="165" cy="211" rx="7" ry="7"
+                   fill="#f8c9b2"/>
+        </g>
+
+        <!-- ОБЪЯТИЯ -->
+
+        <g id="hugArm">
+          <path d="
+            M51 163
+            Q61 211 119 206
+            Q145 205 167 189"
+            fill="none"
+            stroke="#efb496"
+            stroke-width="21"
+            stroke-linecap="round"/>
+
+          <path d="M40 145 Q42 159 48 177"
+                stroke="#272e38"
+                stroke-width="29"
+                stroke-linecap="round"
+                fill="none"/>
+
+          <ellipse cx="167" cy="189"
+                   rx="14" ry="10"
+                   fill="#f4bda0"/>
+        </g>
+
+      </svg>
+
+    </div>
+
+    <div id="objects"></div>
+
+  </div>
+
+  <div id="speechBubble" hidden></div>
+
+  <div id="bigHeart" hidden>❤️</div>
+
+  <div id="hint">Нажми на розовую кнопочку 👇</div>
+
+  <button id="continueBtn" hidden>
+    🌈 Продолжить путешествие
+  </button>
+
+  <button id="action">💖 Начать сказку</button>
+
+  <!-- НАСТРОЙКИ -->
+
+  <div id="settings" hidden>
+
+    <div class="panel" role="dialog"
+         aria-modal="true"
+         aria-label="Настройки игры">
+
+      <h2>⚙️ Настройки</h2>
+
+      <div class="settingRow">
+        <span>🔊 Все звуки</span>
+        <button id="setSound"></button>
+      </div>
+
+      <div class="settingRow">
+        <span>🎵 Музыка</span>
+        <button id="setMusic"></button>
+      </div>
+
+      <div class="settingRow">
+        <span>🗣️ Голос сказки</span>
+        <button id="setVoice"></button>
+      </div>
+
+      <div class="settingRow">
+        <span>🔉 Громкость</span>
+        <span id="volumeText">55%</span>
+      </div>
+
+      <input type="range" id="volume"
+             min="0" max="100" step="5"
+             aria-label="Громкость">
+
+      <button class="panelButton" id="restart">
+        🌱 Начать сказку сначала
+      </button>
+
+      <button class="panelButton primary" id="closeSettings">
+        💖 Вернуться в игру
+      </button>
+
+    </div>
+
+  </div>
 
 </div>
 
 <script>
-const game=document.getElementById("game");
-const title=document.getElementById("title");
-const target=document.getElementById("target");
-const action=document.getElementById("action");
-const progress=document.getElementById("progress");
-const hand=document.getElementById("hand");
-const family=document.getElementById("family");
-const gift=document.getElementById("gift");
-const heart=document.getElementById("heart");
+"use strict";
 
-let sound=true;
-let stage=-1;
-let busy=false;
-let audio=null;
+/* =====================================
+   ОСНОВНЫЕ ЭЛЕМЕНТЫ
+===================================== */
 
-const scenes=[
-{
-title:"Покормим собачку!",
-icon:"🐶",
-button:"🦴 Дать косточку",
-gift:"🦴",
-voice:"Смотри, собачка! Давай дадим ей косточку!",
-praise:"Гав-гав! Спасибо! Какая ты молодец!",
-effect:"💕"
-},
-{
-title:"Угостим лошадку!",
-icon:"🐴",
-button:"🍎 Дать яблочко",
-gift:"🍎",
-voice:"Какая красивая лошадка! Угости её яблочком!",
-praise:"И-го-го! Лошадка очень рада!",
-effect:"✨"
-},
-{
-title:"Привет, бабочка!",
-icon:"🦋",
-button:"🌈 Позвать бабочку",
-gift:"🌸",
-voice:"Смотри, какая бабочка! Позови её!",
-praise:"Ура! Бабочка прилетела к тебе!",
-effect:"🦋"
-},
-{
-title:"Цветочки для мамы",
-icon:"🌷",
-button:"💐 Собрать букет",
-gift:"💐",
-voice:"Давай соберём красивые цветочки для мамы!",
-praise:"Какой чудесный букет! Мама будет рада!",
-effect:"🌸"
-},
-{
-title:"Волшебный замок!",
-icon:"🏰",
-button:"🪄 Открыть замок",
-gift:"🔑",
-voice:"Мы пришли в волшебный замок! Давай откроем его!",
-praise:"Ура! Добро пожаловать, маленькая принцесса!",
-effect:"⭐"
-},
-{
-title:"Папины объятия",
-icon:"🤗",
-button:"❤️ Обнять папу",
-gift:"💖",
-voice:"Иди скорее к папе! Папа хочет тебя обнять!",
-praise:"Я тебя очень люблю, моя маленькая принцесса!",
-effect:"❤️"
+const $ = id => document.getElementById(id);
+
+const game = $("game");
+const world = $("world");
+const family = $("family");
+const objects = $("objects");
+const action = $("action");
+const title = $("title");
+const story = $("story");
+const chapter = $("chapter");
+const progress = $("progress");
+const hint = $("hint");
+const littleStar = $("littleStar");
+const bubble = $("speechBubble");
+
+const SAVE_KEY = "papaDaughterStarV2";
+
+const defaults = {
+  sound:true,
+  music:true,
+  voice:true,
+  volume:55,
+  checkpoint:0,
+  started:false
+};
+
+let settings = {...defaults};
+
+try{
+  const saved = JSON.parse(
+    localStorage.getItem(SAVE_KEY) || "{}"
+  );
+
+  settings = {...defaults,...saved};
+}catch(e){}
+
+settings.volume = Math.max(
+  0,Math.min(100,Number(settings.volume)||0)
+);
+
+settings.checkpoint = Math.max(
+  0,Math.min(9,Math.floor(Number(settings.checkpoint)||0))
+);
+
+function save(){
+  try{
+    localStorage.setItem(
+      SAVE_KEY,
+      JSON.stringify(settings)
+    );
+  }catch(e){}
 }
+
+let stage = -1;
+let mode = "home";
+let count = 0;
+
+let currentSpeech = "";
+let bubbleTimer = null;
+
+let sceneTimers = [];
+let sceneVersion = 0;
+let fallbackAction = null;
+
+function later(fn,delay){
+  const version = sceneVersion;
+
+  const id = setTimeout(()=>{
+    if(version === sceneVersion) fn();
+  },delay);
+
+  sceneTimers.push(id);
+  return id;
+}
+
+function clearScene(){
+  sceneVersion++;
+
+  sceneTimers.forEach(id=>clearTimeout(id));
+  sceneTimers = [];
+
+  clearTimeout(bubbleTimer);
+  bubble.hidden = true;
+
+  objects.replaceChildren();
+
+  document.querySelectorAll(".particle").forEach(
+    el=>el.remove()
+  );
+
+  family.classList.remove("walk","jump","hug");
+
+  $("bigHeart").hidden = true;
+
+  action.classList.remove("next");
+  action.disabled = false;
+
+  fallbackAction = null;
+  count = 0;
+
+  stopSpeech();
+}
+
+/* =====================================
+   БРАУЗЕРНЫЙ СИНТЕЗ ЗВУКА
+===================================== */
+
+let audio = null;
+let master = null;
+let musicGain = null;
+let effectsGain = null;
+let musicTimer = null;
+let musicStep = 0;
+
+function unlockAudio(){
+
+  try{
+
+    const AC =
+      window.AudioContext ||
+      window.webkitAudioContext;
+
+    if(!AC) return;
+
+    if(!audio){
+
+      audio = new AC();
+
+      master = audio.createGain();
+      musicGain = audio.createGain();
+      effectsGain = audio.createGain();
+
+      musicGain.connect(master);
+      effectsGain.connect(master);
+
+      master.connect(audio.destination);
+
+      effectsGain.gain.value = .75;
+      musicGain.gain.value = .20;
+
+      updateVolume();
+    }
+
+    if(audio.state === "suspended"){
+      audio.resume().catch(()=>{});
+    }
+
+    startMusic();
+
+  }catch(e){}
+}
+
+function updateVolume(){
+
+  if(!audio || !master) return;
+
+  const v = settings.sound
+    ? settings.volume/100
+    : 0;
+
+  master.gain.cancelScheduledValues(
+    audio.currentTime
+  );
+
+  master.gain.setTargetAtTime(
+    v,
+    audio.currentTime,
+    .025
+  );
+
+  musicGain.gain.setTargetAtTime(
+    settings.music ? .20 : 0,
+    audio.currentTime,
+    .04
+  );
+}
+
+/* Универсальная музыкальная нота */
+
+function tone(
+  frequency,
+  duration=.25,
+  type="sine",
+  volume=.15,
+  delay=0,
+  endFrequency=null,
+  isMusic=false
+){
+  if(!settings.sound || !audio) return;
+
+  if(isMusic && !settings.music) return;
+
+  try{
+
+    const t = audio.currentTime + delay;
+
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = type;
+
+    osc.frequency.setValueAtTime(
+      Math.max(20,frequency),t
+    );
+
+    if(endFrequency){
+      osc.frequency.exponentialRampToValueAtTime(
+        Math.max(20,endFrequency),
+        t + duration
+      );
+    }
+
+    gain.gain.setValueAtTime(.0001,t);
+
+    gain.gain.linearRampToValueAtTime(
+      volume,
+      t + Math.min(.025,duration*.2)
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .0001,
+      t + duration
+    );
+
+    osc.connect(gain);
+
+    gain.connect(
+      isMusic ? musicGain : effectsGain
+    );
+
+    osc.start(t);
+    osc.stop(t + duration + .03);
+
+    osc.onended = ()=>{
+      osc.disconnect();
+      gain.disconnect();
+    };
+
+  }catch(e){}
+}
+
+/* Мягкий шум для воды и шорохов */
+
+function noise(
+  duration=.3,
+  volume=.08,
+  cutoff=1200,
+  delay=0
+){
+  if(!audio || !settings.sound) return;
+
+  try{
+
+    const length = Math.floor(
+      duration * audio.sampleRate
+    );
+
+    const buffer = audio.createBuffer(
+      1,length,audio.sampleRate
+    );
+
+    const data = buffer.getChannelData(0);
+
+    for(let i=0;i<length;i++){
+      data[i] = Math.random()*2-1;
+    }
+
+    const source = audio.createBufferSource();
+
+    source.buffer = buffer;
+
+    const filter = audio.createBiquadFilter();
+
+    filter.type = "lowpass";
+    filter.frequency.value = cutoff;
+
+    const gain = audio.createGain();
+
+    const t = audio.currentTime + delay;
+
+    gain.gain.setValueAtTime(.0001,t);
+
+    gain.gain.linearRampToValueAtTime(
+      volume,t+.025
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      .0001,t+duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(effectsGain);
+
+    source.start(t);
+
+    source.onended = ()=>{
+      source.disconnect();
+      filter.disconnect();
+      gain.disconnect();
+    };
+
+  }catch(e){}
+}
+
+/* Волшебные колокольчики */
+
+function bell(frequency=784,delay=0){
+
+  tone(frequency,.85,"sine",.17,delay);
+
+  tone(
+    frequency*2,
+    .45,
+    "sine",
+    .045,
+    delay
+  );
+
+  tone(
+    frequency*3,
+    .22,
+    "sine",
+    .015,
+    delay
+  );
+}
+
+function magic(){
+
+  [523,659,784,1047,1319].forEach(
+    (f,i)=>bell(f,i*.105)
+  );
+}
+
+function happy(){
+
+  [392,523,659,784].forEach(
+    (f,i)=>tone(f,.38,"triangle",.13,i*.12)
+  );
+}
+
+function popSound(){
+
+  tone(
+    450 + Math.random()*350,
+    .16,
+    "sine",
+    .17,
+    0,
+    1100
+  );
+}
+
+function jumpSound(){
+
+  tone(240,.28,"sine",.18,0,780);
+  tone(780,.26,"sine",.12,.23,410);
+
+  tone(140,.12,"triangle",.1,.68,75);
+}
+
+function bark(){
+
+  for(let i=0;i<2;i++){
+
+    const t = i*.29;
+
+    tone(380,.18,"triangle",.22,t,150);
+    tone(570,.16,"sine",.09,t,230);
+    noise(.14,.06,950,t);
+
+  }
+}
+
+/* Стилизованное ржание */
+
+function neigh(){
+
+  if(!audio || !settings.sound)return;
+
+  try{
+
+    const t = audio.currentTime;
+
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+
+    osc.type = "triangle";
+
+    const notes = [
+      [0,320],
+      [.13,630],
+      [.28,780],
+      [.38,590],
+      [.48,740],
+      [.58,510],
+      [.68,660],
+      [.80,460],
+      [.93,510],
+      [1.15,250]
+    ];
+
+    osc.frequency.setValueAtTime(320,t);
+
+    notes.forEach(([time,freq])=>{
+      osc.frequency.linearRampToValueAtTime(
+        freq,t+time
+      );
+    });
+
+    gain.gain.setValueAtTime(.001,t);
+    gain.gain.linearRampToValueAtTime(.18,t+.08);
+
+    gain.gain.exponentialRampToValueAtTime(
+      .001,t+1.18
+    );
+
+    osc.connect(gain);
+    gain.connect(effectsGain);
+
+    osc.start(t);
+    osc.stop(t+1.22);
+
+    osc.onended = ()=>{
+      osc.disconnect();
+      gain.disconnect();
+    };
+
+    noise(.45,.05,800,.75);
+
+  }catch(e){}
+}
+
+function hoof(){
+
+  [0,.13,.34,.49].forEach((d,i)=>{
+
+    tone(
+      i%2 ? 150 : 110,
+      .10,
+      "triangle",
+      .16,
+      d,
+      55
+    );
+
+    noise(.065,.07,750,d);
+
+  });
+}
+
+function crunch(){
+
+  noise(.18,.12,2800,0);
+  noise(.14,.09,2200,.16);
+
+  tone(250,.08,"triangle",.08,0,110);
+}
+
+function water(){
+
+  noise(.7,.08,3400);
+
+  for(let i=0;i<8;i++){
+
+    const f = 450 + Math.random()*650;
+
+    tone(
+      f,
+      .14,
+      "sine",
+      .08,
+      i*.075,
+      f*1.6
+    );
+  }
+}
+
+function butterflySound(){
+
+  tone(880,.18,"sine",.09,0,1319);
+  tone(1175,.2,"sine",.07,.13,1568);
+}
+
+function heartSound(){
+
+  tone(105,.17,"sine",.17,0,60);
+  tone(130,.19,"sine",.15,.22,70);
+  bell(659,.36);
+}
+
+function fireworksSound(){
+
+  tone(350,.38,"sine",.10,0,1200);
+
+  noise(.45,.11,1900,.35);
+
+  [784,988,1175,1568].forEach(
+    (f,i)=>bell(f,.37+i*.06)
+  );
+}
+
+/* =====================================
+   НЕЖНАЯ ФОНОВАЯ МУЗЫКА
+===================================== */
+
+const melody = [
+  523,659,784,659,
+  587,659,523,0,
+  440,523,659,784,
+  659,587,523,0,
+
+  523,587,659,784,
+  880,784,659,0,
+  587,659,523,440,
+  392,440,523,0
 ];
 
+const nightMelody = [
+  392,523,587,659,
+  587,523,440,0,
+  349,440,523,587,
+  523,440,392,0
+];
+
+function startMusic(){
+
+  if(musicTimer !== null)return;
+
+  musicTimer = setInterval(()=>{
+
+    if(
+      !audio ||
+      !settings.music ||
+      !settings.sound ||
+      document.hidden ||
+      audio.state !== "running" ||
+      !$("settings").hidden
+    )return;
+
+    const night =
+      game.dataset.time === "night" ||
+      game.dataset.time === "magic";
+
+    const song = night ? nightMelody : melody;
+
+    const note = song[musicStep % song.length];
+
+    if(note){
+
+      tone(
+        note,
+        1.3,
+        "sine",
+        .17,
+        0,
+        null,
+        true
+      );
+
+      tone(
+        note*2,
+        .65,
+        "sine",
+        .027,
+        .02,
+        null,
+        true
+      );
+
+    }
+
+    if(musicStep%4 === 0){
+
+      const bass = night
+        ? [196,220,175,196]
+        : [261.63,220,174.61,196];
+
+      tone(
+        bass[Math.floor(musicStep/4)%4],
+        2.1,
+        "sine",
+        .105,
+        0,
+        null,
+        true
+      );
+    }
+
+    musicStep++;
+
+  },620);
+}
+
+document.addEventListener(
+  "pointerdown",
+  unlockAudio,
+  {passive:true}
+);
+
+document.addEventListener(
+  "keydown",
+  unlockAudio
+);
+
+/* =====================================
+   РУССКАЯ ОЗВУЧКА
+===================================== */
+
+function stopSpeech(){
+
+  try{
+    if("speechSynthesis" in window){
+      window.speechSynthesis.cancel();
+    }
+  }catch(e){}
+}
+
 function speak(text){
-if(!sound || !("speechSynthesis" in window))return;
-try{
-speechSynthesis.cancel();
-const msg=new SpeechSynthesisUtterance(text);
-msg.lang="ru-RU";
-msg.rate=.85;
-msg.pitch=1.1;
-speechSynthesis.speak(msg);
-}catch(e){}
+
+  if(
+    !text ||
+    !settings.sound ||
+    !settings.voice ||
+    settings.volume === 0 ||
+    !("speechSynthesis" in window)
+  )return;
+
+  try{
+
+    stopSpeech();
+
+    const message =
+      new SpeechSynthesisUtterance(text);
+
+    message.lang = "ru-RU";
+    message.rate = .86;
+    message.pitch = 1.02;
+    message.volume = settings.volume/100;
+
+    const voices =
+      window.speechSynthesis.getVoices();
+
+    const russianVoices = voices.filter(
+      voice=>/^ru/i.test(voice.lang)
+    );
+
+    const preferred =
+      russianVoices.find(v=>v.localService) ||
+      russianVoices[0];
+
+    if(preferred){
+      message.voice = preferred;
+    }
+
+    window.speechSynthesis.speak(message);
+
+  }catch(e){}
 }
 
-function music(){
-if(!sound)return;
-try{
-const AC=window.AudioContext||window.webkitAudioContext;
-if(!AC)return;
-if(!audio)audio=new AC();
-if(audio.state==="suspended")audio.resume();
+function say(text){
 
-[523,659,784,1047].forEach((frequency,i)=>{
-const osc=audio.createOscillator();
-const gain=audio.createGain();
-osc.type="sine";
-osc.frequency.value=frequency;
-osc.connect(gain);
-gain.connect(audio.destination);
-
-const t=audio.currentTime+i*.13;
-gain.gain.setValueAtTime(.06,t);
-gain.gain.exponentialRampToValueAtTime(.001,t+.35);
-osc.start(t);
-osc.stop(t+.36);
-});
-}catch(e){}
+  currentSpeech = text;
+  speak(text);
 }
 
-function sparkle(symbol,count=16){
-for(let i=0;i<count;i++){
-const star=document.createElement("div");
-star.className="sparkle";
-star.textContent=Math.random()>.35?symbol:"✨";
-star.style.left=(25+Math.random()*50)+"%";
-star.style.top=(43+Math.random()*25)+"%";
-star.style.setProperty("--x",(Math.random()*250-125)+"px");
-star.style.setProperty("--y",(-80-Math.random()*240)+"px");
-star.style.animationDelay=(Math.random()*.4)+"s";
-game.appendChild(star);
-setTimeout(()=>star.remove(),2300);
-}
+function showBubble(text,duration=2400){
+
+  clearTimeout(bubbleTimer);
+
+  bubble.textContent = text;
+  bubble.hidden = false;
+
+  bubbleTimer = setTimeout(()=>{
+    bubble.hidden = true;
+  },duration);
 }
 
-function showScene(){
-busy=false;
-family.classList.remove("hug");
-heart.classList.remove("show");
-target.style.display="block";
-hand.style.display="block";
+/* =====================================
+   ВИЗУАЛЬНЫЕ ЭФФЕКТЫ
+===================================== */
 
-const scene=scenes[stage];
+function burst(
+  x,
+  y,
+  symbols=["✨","💖"],
+  amount=12,
+  radius=120
+){
 
-title.textContent=scene.title;
-target.textContent=scene.icon;
-target.setAttribute("aria-label",scene.button);
-action.textContent=scene.button;
+  for(let i=0;i<amount;i++){
 
-progress.textContent=
-"💖".repeat(stage)+"🤍".repeat(scenes.length-stage);
+    const el = document.createElement("span");
 
-speak(scene.voice);
+    el.className = "particle";
+
+    el.textContent =
+      symbols[Math.floor(Math.random()*symbols.length)];
+
+    el.style.left = x+"px";
+    el.style.top = y+"px";
+
+    el.style.fontSize =
+      (17+Math.random()*21)+"px";
+
+    const angle = Math.random()*Math.PI*2;
+    const distance = radius*(.35+Math.random()*.8);
+
+    el.style.setProperty(
+      "--dx",
+      Math.cos(angle)*distance+"px"
+    );
+
+    el.style.setProperty(
+      "--dy",
+      (Math.sin(angle)*distance-45)+"px"
+    );
+
+    el.style.setProperty(
+      "--rot",
+      (Math.random()*120-60)+"deg"
+    );
+
+    el.style.animationDelay =
+      Math.random()*.18+"s";
+
+    game.appendChild(el);
+
+    setTimeout(()=>el.remove(),1900);
+  }
 }
 
-function play(){
-if(busy)return;
+function burstAt(el,symbols,amount=12){
 
-if(stage===-1 || stage>=scenes.length){
-stage=0;
-music();
-showScene();
-return;
+  const r = el.getBoundingClientRect();
+  const g = game.getBoundingClientRect();
+
+  burst(
+    r.left+r.width/2-g.left,
+    r.top+r.height/2-g.top,
+    symbols,
+    amount
+  );
 }
 
-busy=true;
-const scene=scenes[stage];
+function celebration(){
 
-hand.style.display="none";
-gift.textContent=scene.gift;
-gift.classList.remove("give");
-void gift.offsetWidth;
-gift.classList.add("give");
-
-music();
-sparkle(scene.effect);
-
-progress.textContent=
-"💖".repeat(stage+1)+
-"🤍".repeat(scenes.length-stage-1);
-
-if(stage===scenes.length-1){
-finish();
-return;
+  burst(
+    game.clientWidth*.5,
+    game.clientHeight*.52,
+    ["⭐","✨","💖","🌸","🎉"],
+    24,
+    170
+  );
 }
 
-title.textContent="Умничка! 💖";
-action.textContent="✨ Молодец!";
+function firework(){
 
-setTimeout(()=>{
-speak(scene.praise);
-},350);
+  burst(
+    game.clientWidth*(.15+Math.random()*.7),
+    game.clientHeight*(.29+Math.random()*.3),
+    ["✨","⭐","💗","💛","💜","🌟"],
+    22,
+    155
+  );
 
-setTimeout(()=>{
-stage++;
-action.textContent="🌈 Идём дальше";
-title.textContent="Пойдём дальше?";
-
-target.style.display="none";
-hand.style.display="none";
-
-action.onclick=()=>{
-action.onclick=play;
-showScene();
-};
-},2200);
+  fireworksSound();
 }
+
+function animateJump(){
+
+  family.classList.remove("jump");
+
+  void family.offsetWidth;
+
+  family.classList.add("jump");
+
+  later(()=>{
+    family.classList.remove("jump");
+  },880);
+}
+
+function animateWalk(){
+
+  family.classList.add("walk");
+
+  later(()=>{
+    family.classList.remove("walk");
+  },1150);
+}
+
+function decorate(){
+
+  const flowers = [
+    "🌷","🌼","🌸","🌻","🌺","🍀","🌱"
+  ];
+
+  $("decorations").replaceChildren();
+
+  for(let i=0;i<18;i++){
+
+    const flower = document.createElement("div");
+
+    flower.className = "decoration";
+
+    flower.textContent =
+      flowers[Math.floor(Math.random()*flowers.length)];
+
+    flower.style.left =
+      Math.random()*94+"%";
+
+    flower.style.bottom =
+      (13+Math.random()*18)+"%";
+
+    flower.style.fontSize =
+      (16+Math.random()*17)+"px";
+
+    flower.style.animationDelay =
+      (-Math.random()*4)+"s";
+
+    $("decorations").appendChild(flower);
+
+  }
+
+  for(let i=0;i<52;i++){
+
+    const star = document.createElement("span");
+
+    star.className = "skyStar";
+
+    star.textContent =
+      Math.random()>.4 ? "✦" : "•";
+
+    star.style.left = Math.random()*98+"%";
+    star.style.top = Math.random()*57+"%";
+
+    star.style.fontSize =
+      (7+Math.random()*17)+"px";
+
+    star.style.animationDelay =
+      (-Math.random()*3)+"s";
+
+    $("stars").appendChild(star);
+
+  }
+}
+
+function setTime(time){
+
+  game.dataset.time = time;
+
+  $("sun").textContent =
+    time==="night" || time==="magic"
+    ? "🌙"
+    : time==="sunset"
+      ? "🌞"
+      : "☀️";
+
+  $("sun").setAttribute(
+    "aria-label",
+    time==="night" || time==="magic"
+      ? "Луна"
+      : "Солнышко"
+  );
+}
+
+/* =====================================
+   ИГРОВЫЕ ОБЪЕКТЫ
+===================================== */
+
+function object(
+  icon,
+  x,
+  y,
+  size,
+  handler,
+  label="Играть",
+  extraClass=""
+){
+
+  const button = document.createElement("button");
+
+  button.className = "object "+extraClass;
+
+  button.style.left = x+"%";
+  button.style.top = y+"%";
+
+  button.style.fontSize =
+    `clamp(42px,min(${size}vw,${size*.57}vh),${size*5}px)`;
+
+  button.setAttribute("aria-label",label);
+
+  const span = document.createElement("span");
+
+  span.className = "icon";
+
+  span.textContent = icon;
+
+  span.style.animationDelay =
+    (-Math.random()*2)+"s";
+
+  button.appendChild(span);
+
+  button.addEventListener("click",()=>{
+
+    if(mode!=="playing" || button.disabled)return;
+
+    unlockAudio();
+
+    handler(button);
+
+  });
+
+  objects.appendChild(button);
+
+  return button;
+}
+
+function changeIcon(el,icon){
+  const span = el.querySelector(".icon");
+  if(span)span.textContent = icon;
+}
+
+function collect(el,symbols){
+
+  if(!el || el.disabled)return;
+
+  el.disabled = true;
+
+  burstAt(el,symbols,9);
+
+  el.classList.add("pop");
+
+  later(()=>el.remove(),470);
+}
+
+function flyTo(from,to,icon){
+
+  const r1 = from.getBoundingClientRect();
+  const r2 = to.getBoundingClientRect();
+  const root = game.getBoundingClientRect();
+
+  const item = document.createElement("div");
+
+  item.textContent = icon;
+
+  Object.assign(item.style,{
+    position:"absolute",
+    zIndex:"33",
+    fontSize:"47px",
+    lineHeight:"1",
+    pointerEvents:"none",
+    left:r1.left+r1.width/2-root.left+"px",
+    top:r1.top+r1.height/2-root.top+"px",
+    transform:"translate(-50%,-50%)"
+  });
+
+  game.appendChild(item);
+
+  const dx = r2.left+r2.width/2-r1.left-r1.width/2;
+
+  const dy = r2.top+r2.height/2-r1.top-r1.height/2;
+
+  if(item.animate){
+
+    const animation = item.animate([
+
+      {
+        transform:"translate(-50%,-50%) scale(1)",
+        opacity:1
+      },
+
+      {
+        transform:
+          `translate(calc(-50% + ${dx*.5}px),
+                     calc(-50% + ${dy*.5-55}px))
+           scale(1.25)`,
+        opacity:1,
+        offset:.5
+      },
+
+      {
+        transform:
+          `translate(calc(-50% + ${dx}px),
+                     calc(-50% + ${dy}px))
+           scale(.35)`,
+        opacity:0
+      }
+
+    ],{
+      duration:700,
+      easing:"ease-in-out",
+      fill:"forwards"
+    });
+
+    animation.onfinish = ()=>item.remove();
+
+  }else{
+
+    item.remove();
+
+  }
+
+  setTimeout(()=>item.remove(),1000);
+}
+
+/* =====================================
+   СЦЕНАРИЙ ПУТЕШЕСТВИЯ
+===================================== */
+
+const scenes = [
+
+  {
+    title:"Упавшая звёздочка ⭐",
+    text:"Ой! Кто это спрятался в травке? Маленькая звёздочка скучает по маме Луне.",
+    voice:"Смотри, моя хорошая! В травку упала маленькая звёздочка. Давай её разбудим!",
+    hint:"👆 Погладь звёздочку три раза",
+    button:"⭐ Разбудить звёздочку",
+    time:"morning",
+    praise:"Звёздочка проснулась! Давай проводим её домой!"
+  },
+
+  {
+    title:"Щенок Дружок 🐶",
+    text:"Из-за кустика донеслось: «Гав-гав!» Щенок знает дорогу, но проголодался.",
+    voice:"Слышишь? Гав-гав! Найди маленького щенка и угости его косточкой.",
+    hint:"👆 Загляни под кустики",
+    button:"🌿 Искать щенка",
+    time:"morning",
+    praise:"Спасибо! Дружок показал нам дорогу к лошадке Искорке!"
+  },
+
+  {
+    title:"Лошадка Искорка 🐴",
+    text:"Искорка хочет помочь нам добраться до волшебной поляны. Угостим её яблочками!",
+    voice:"Вот и наша лошадка Искорка. Она очень любит яблочки. Давай её покормим!",
+    hint:"🍎 Дай Искорке три яблочка",
+    button:"🍎 Покормить Искорку",
+    time:"morning",
+    praise:"И-го-го! Искорка очень рада. Скорее в путь!"
+  },
+
+  {
+    title:"Весёлые лужицы 🌈",
+    text:"После тёплого дождя на дорожке появились лужицы. Папа крепко держит тебя за ручку!",
+    voice:"А теперь давай вместе с папой попрыгаем через лужицы. Раз, два, три!",
+    hint:"👆 Нажимай и прыгай вместе с папой",
+    button:"🌈 Прыгнуть!",
+    time:"morning",
+    praise:"Как здорово мы прыгаем! А впереди уже видны бабочки!"
+  },
+
+  {
+    title:"Поляна бабочек 🦋",
+    text:"Бабочки закружились вокруг нас. Каждая хочет подарить звёздочке немного волшебства.",
+    voice:"Какие красивые бабочки! Давай дотронемся до каждой.",
+    hint:"🦋 Поздоровайся со всеми бабочками",
+    button:"🦋 Позвать бабочку",
+    time:"morning",
+    praise:"Бабочки подарили нам волшебную пыльцу. Какая ты умничка!"
+  },
+
+  {
+    title:"Волшебный сад 🌷",
+    text:"Цветочки немного загрустили. Если их полить, они покажут дорогу в ночной лес.",
+    voice:"Цветочки хотят пить. Давай возьмём леечку и польём каждый цветочек!",
+    hint:"💧 Полей все росточки",
+    button:"💧 Полить цветочек",
+    time:"sunset",
+    praise:"Посмотри, какой прекрасный сад ты вырастила!"
+  },
+
+  {
+    title:"Лес светлячков ✨",
+    text:"Наступил вечер. В лесу зажглись маленькие огоньки. Они помогут осветить дорогу.",
+    voice:"Уже наступил вечер. Но папа рядом! Давай соберём волшебные огоньки.",
+    hint:"✨ Собери пять светлячков",
+    button:"✨ Поймать огонёк",
+    time:"night",
+    praise:"Теперь нам светло! Вон там, за лесом, сияет замок Луны!"
+  },
+
+  {
+    title:"Замок мамы Луны 🏰",
+    text:"Двери замка закрыты. Чтобы их открыть, нужно сыграть волшебную мелодию.",
+    voice:"Вот и замок Луны. Давай позвоним во все волшебные колокольчики!",
+    hint:"🔔 Нажми на каждый колокольчик",
+    button:"🔔 Позвонить",
+    time:"night",
+    praise:"Какая красивая мелодия! Двери волшебного замка открылись!"
+  },
+
+  {
+    title:"Звёздочка летит домой 🌟",
+    text:"Мама Луна увидела свою малышку. Поможем звёздочке подняться высоко-высоко!",
+    voice:"Смотри! Мама Луна ждёт свою звёздочку. Давай отправим её на небо!",
+    hint:"🌟 Подними звёздочку на небо",
+    button:"🌟 Лети, звёздочка!",
+    time:"night",
+    praise:"Ура! Звёздочка снова рядом со своей мамой! Спасибо тебе, моя маленькая помощница!"
+  },
+
+  {
+    title:"Самое главное волшебство ❤️",
+    text:"Звёздочка шепнула: «Я знаю самое сильное волшебство на свете. Это папина любовь!»",
+    voice:"Моя маленькая принцесса! Мы помогли звёздочке. А теперь иди скорее к папе. Я хочу тебя обнять!",
+    hint:"💕 Нажми на папу или на сердечко",
+    button:"❤️ Обнять папу",
+    time:"magic",
+    praise:"Я тебя очень люблю, моя маленькая принцесса!"
+  }
+
+];
+
+/* =====================================
+   ПРОГРЕСС
+===================================== */
+
+function updateProgress(completed=false){
+
+  progress.replaceChildren();
+
+  let earned = Math.max(0,stage);
+
+  if(completed && stage>=0)earned++;
+
+  if(mode==="finished"){
+    earned = scenes.length;
+  }
+
+  $("counter").textContent =
+    "⭐ "+earned+"/"+scenes.length;
+
+  scenes.forEach((scene,i)=>{
+
+    const dot = document.createElement("div");
+
+    dot.className = "dot";
+
+    if(i<earned){
+
+      dot.classList.add("done");
+
+    }else if(i===stage && !completed){
+
+      dot.classList.add("current");
+
+    }
+
+    progress.appendChild(dot);
+  });
+
+}
+
+function setTask(text,total){
+
+  hint.textContent = text+"  "+count+"/"+total;
+}
+
+function complete(){
+
+  if(mode!=="playing")return;
+
+  mode = "next";
+
+  fallbackAction = null;
+
+  const scene = scenes[stage];
+
+  updateProgress(true);
+
+  celebration();
+  happy();
+
+  title.textContent = "Умничка! 💖";
+
+  story.textContent = scene.praise;
+
+  hint.textContent = "⭐ Ещё одна звёздочка получена!";
+
+  action.textContent = "🌈 Идём дальше";
+
+  action.classList.add("next");
+
+  action.disabled = true;
+
+  settings.started = true;
+
+  settings.checkpoint = Math.min(
+    stage+1,
+    scenes.length-1
+  );
+
+  save();
+
+  later(()=>{
+    say(scene.praise);
+  },350);
+
+  later(()=>{
+    action.disabled = false;
+  },1000);
+}
+
+/* =====================================
+   ПЕРВАЯ ГЛАВА
+   ПРОБУЖДЕНИЕ ЗВЁЗДОЧКИ
+===================================== */
+
+function starScene(){
+
+  littleStar.hidden = true;
+
+  const star = object(
+    "⭐",73,57,28,
+    wakeStar,
+    "Разбудить звёздочку",
+    "glow"
+  );
+
+  object(
+    "🌿",61,81,13,
+    ()=>wakeStar(),
+    "Травка"
+  );
+
+  object(
+    "🌷",87,80,13,
+    ()=>wakeStar(),
+    "Цветочек"
+  );
+
+  function wakeStar(){
+
+    if(mode!=="playing")return;
+
+    count++;
+
+    bell([523,659,784][count-1]||784);
+
+    burstAt(star,["✨","💛","⭐"],9);
+
+    setTask("⭐ Будим звёздочку",3);
+
+    if(count===1){
+
+      changeIcon(star,"🌟");
+
+      showBubble("Кто здесь? ✨");
+
+    }else if(count===2){
+
+      showBubble("Я просыпаюсь! 💛");
+
+    }else{
+
+      magic();
+
+      collect(star,["🌟","⭐","✨"]);
+
+      littleStar.hidden = false;
+
+      littleStar.style.left = "36%";
+      littleStar.style.top = "34%";
+
+      complete();
+    }
+  }
+
+  fallbackAction = wakeStar;
+}
+
+/* =====================================
+   ВТОРАЯ ГЛАВА
+   ЩЕНОК
+===================================== */
+
+function puppyScene(){
+
+  let puppy = null;
+  let found = false;
+
+  const bushes = [];
+
+  const puppyIndex = Math.floor(Math.random()*3);
+
+  const positions = [
+    [61,45],
+    [84,48],
+    [74,78]
+  ];
+
+  positions.forEach(([x,y],i)=>{
+
+    const bush = object(
+      "🌳",x,y,18,
+      el=>checkBush(el,i),
+      "Заглянуть за кустик"
+    );
+
+    bushes.push(bush);
+  });
+
+  function checkBush(el,index){
+
+    if(found || el.disabled)return;
+
+    if(index!==puppyIndex){
+
+      popSound();
+
+      collect(el,["🍃","🌿","✨"]);
+
+      showBubble("Давай заглянем ещё! 🌿");
+
+      return;
+    }
+
+    found = true;
+
+    objects.replaceChildren();
+
+    bark();
+
+    puppy = object(
+      "🐶",76,45,25,
+      feed,
+      "Угостить щенка"
+    );
+
+    object(
+      "🦴",73,80,15,
+      feed,
+      "Косточка"
+    );
+
+    hint.textContent = "🦴 Нажми на косточку";
+
+    action.textContent = "🦴 Дать косточку";
+
+    showBubble("Гав-гав! 🐶");
+
+    say("Нашли! А теперь давай дадим щеночку косточку.");
+  }
+
+  function feed(){
+
+    if(!found || mode!=="playing")return;
+
+    const bone = [...objects.children].find(
+      el=>el.textContent.includes("🦴")
+    );
+
+    if(bone){
+
+      flyTo(bone,puppy,"🦴");
+
+      bone.remove();
+
+    }else{
+
+      flyTo(action,puppy,"🦴");
+    }
+
+    burstAt(puppy,["💕","🦴","✨"],12);
+
+    crunch();
+
+    later(bark,450);
+
+    complete();
+  }
+
+  fallbackAction = ()=>{
+
+    if(found){
+
+      feed();
+
+    }else{
+
+      const available = bushes.filter(
+        b=>!b.disabled
+      );
+
+      if(available.length){
+        available[0].click();
+      }
+    }
+  };
+}
+
+/* =====================================
+   ТРЕТЬЯ ГЛАВА
+   КОРМЛЕНИЕ ИСКОРКИ
+===================================== */
+
+function horseScene(){
+
+  const horse = object(
+    "🐴",76,37,26,
+    ()=>{
+
+      neigh();
+
+      burstAt(horse,["💖","✨"],7);
+
+      showBubble("И-го-го! 🍎");
+    },
+    "Погладить Искорку"
+  );
+
+  const apples = [];
+
+  [
+    [58,76],
+    [75,83],
+    [91,73]
+  ].forEach(([x,y])=>{
+
+    const apple = object(
+      "🍎",x,y,12,
+      feed,
+      "Дать яблочко"
+    );
+
+    apples.push(apple);
+  });
+
+  function feed(apple){
+
+    if(
+      !apple ||
+      apple.disabled ||
+      mode!=="playing"
+    )return;
+
+    flyTo(apple,horse,"🍎");
+
+    collect(apple,["🍎","✨"]);
+
+    count++;
+
+    setTask("🍎 Яблочки для Искорки",3);
+
+    later(()=>{
+
+      crunch();
+
+      burstAt(horse,["💖","💕"],7);
+
+    },470);
+
+    if(count===3){
+
+      later(neigh,700);
+
+      complete();
+
+    }else{
+
+      showBubble(
+        count===1
+          ? "Как вкусно! 🍎"
+          : "Ещё яблочко! 💕"
+      );
+    }
+  }
+
+  fallbackAction = ()=>{
+
+    const apple = apples.find(a=>!a.disabled);
+
+    if(apple)feed(apple);
+  };
+}
+
+/* =====================================
+   ЧЕТВЁРТАЯ ГЛАВА
+   ПРЫЖКИ ЧЕРЕЗ ЛУЖИ
+===================================== */
+
+function puddleScene(){
+
+  const puddle = object(
+    "💦",73,76,22,
+    jump,
+    "Перепрыгнуть лужицу"
+  );
+
+  const rainbow = object(
+    "🌈",76,25,22,
+    jump,
+    "Прыгнуть к радуге"
+  );
+
+  let jumping = false;
+
+  function jump(){
+
+    if(jumping || mode!=="playing")return;
+
+    jumping = true;
+
+    animateJump();
+
+    jumpSound();
+
+    count++;
+
+    setTask("🌈 Весёлые прыжки",3);
+
+    showBubble(
+      ["Раз!","Два!","Три!"][count-1]
+    );
+
+    puddle.style.transition =
+      "left .7s ease-in-out,opacity .6s";
+
+    puddle.style.left = "31%";
+
+    puddle.style.opacity = ".25";
+
+    later(()=>{
+
+      burstAt(family,["💧","✨","🌈"],10);
+
+      water();
+      hoof();
+
+      if(count===3){
+
+        puddle.remove();
+
+        burstAt(rainbow,["🌈","✨","⭐"],12);
+
+        complete();
+
+        return;
+      }
+
+      puddle.style.transition = "none";
+      puddle.style.left = "77%";
+      puddle.style.opacity = "1";
+
+      jumping = false;
+
+    },820);
+  }
+
+  fallbackAction = jump;
+}
+
+/* =====================================
+   ПЯТАЯ ГЛАВА
+   БАБОЧКИ
+===================================== */
+
+function butterflyScene(){
+
+  const butterflies = [];
+
+  const positions = [
+    [58,22],
+    [84,27],
+    [66,56],
+    [87,75]
+  ];
+
+  positions.forEach(([x,y],i)=>{
+
+    const b = object(
+      "🦋",x,y,14,
+      catchButterfly,
+      "Бабочка",
+      "flying"
+    );
+
+    b.querySelector(".icon").style.filter =
+      `hue-rotate(${i*80}deg)
+       drop-shadow(0 4px 6px #7356a522)`;
+
+    butterflies.push(b);
+  });
+
+  function catchButterfly(el){
+
+    if(el.disabled || mode!=="playing")return;
+
+    count++;
+
+    butterflySound();
+
+    collect(el,["🦋","🌸","✨"]);
+
+    setTask("🦋 Бабочки",4);
+
+    if(count===4){
+
+      magic();
+
+      complete();
+
+    }else{
+
+      showBubble("Привет, бабочка! 🦋",1400);
+    }
+  }
+
+  fallbackAction = ()=>{
+
+    const b = butterflies.find(el=>!el.disabled);
+
+    if(b)catchButterfly(b);
+  };
+}
+
+/* =====================================
+   ШЕСТАЯ ГЛАВА
+   ВЫРАЩИВАНИЕ ЦВЕТОВ
+===================================== */
+
+function gardenScene(){
+
+  const plants = [];
+
+  const positions = [
+    [58,61],
+    [76,76],
+    [90,56]
+  ];
+
+  const flowers = [
+    "🌷","🌻","🌸"
+  ];
+
+  object(
+    "☁️",75,20,18,
+    automaticWater,
+    "Дождевое облачко"
+  );
+
+  positions.forEach(([x,y],i)=>{
+
+    const plant = object(
+      "🌱",x,y,13,
+      el=>grow(el,i),
+      "Полить росточек"
+    );
+
+    plant.dataset.index = i;
+
+    plants.push(plant);
+  });
+
+  function grow(el,index){
+
+    if(el.disabled || mode!=="playing")return;
+
+    el.disabled = true;
+
+    count++;
+
+    water();
+
+    flyTo(action,el,"💧");
+
+    burstAt(el,["💧","💦","✨"],9);
+
+    changeIcon(el,flowers[index]);
+
+    el.style.fontSize =
+      "clamp(57px,min(17vw,11vh),90px)";
+
+    el.style.transition =
+      "font-size .65s ease-out";
+
+    setTask("🌷 Цветочков выросло",3);
+
+    bell([523,659,784][index],.3);
+
+    if(count===3){
+
+      complete();
+
+    }else{
+
+      showBubble("Цветочек вырос! 🌸",1700);
+    }
+  }
+
+  function automaticWater(){
+
+    const plant = plants.find(
+      el=>!el.disabled
+    );
+
+    if(plant){
+      grow(plant,Number(plant.dataset.index));
+    }
+  }
+
+  fallbackAction = automaticWater;
+}
+
+/* =====================================
+   СЕДЬМАЯ ГЛАВА
+   СВЕТЛЯЧКИ
+===================================== */
+
+function fireflyScene(){
+
+  const flies = [];
+
+  const positions = [
+    [54,20],
+    [78,19],
+    [90,45],
+    [62,56],
+    [78,80]
+  ];
+
+  positions.forEach(([x,y],i)=>{
+
+    const el = object(
+      i%2===0 ? "✨" : "🌟",
+      x,y,12,
+      catchFly,
+      "Поймать светлячка",
+      "glow flying"
+    );
+
+    flies.push(el);
+  });
+
+  function catchFly(el){
+
+    if(el.disabled || mode!=="playing")return;
+
+    count++;
+
+    bell(
+      [523,659,784,988,1047][count-1]
+    );
+
+    flyTo(el,littleStar,"✨");
+
+    collect(el,["✨","💛","🌟"]);
+
+    littleStar.style.filter =
+      `drop-shadow(0 0 ${12+count*5}px #fff28c)`;
+
+    setTask("✨ Светлячки",5);
+
+    if(count===5){
+
+      magic();
+
+      complete();
+
+    }else{
+
+      showBubble("Как светло! ✨",1200);
+    }
+  }
+
+  fallbackAction = ()=>{
+
+    const fly = flies.find(el=>!el.disabled);
+
+    if(fly)catchFly(fly);
+  };
+}
+
+/* =====================================
+   ВОСЬМАЯ ГЛАВА
+   МУЗЫКАЛЬНЫЙ ЗАМОК
+===================================== */
+
+function castleScene(){
+
+  const castle = object(
+    "🏰",76,30,24,
+    ringNext,
+    "Волшебный замок"
+  );
+
+  const bells = [];
+
+  const frequencies = [523,659,784];
+
+  [
+    [57,72],
+    [75,81],
+    [91,69]
+  ].forEach(([x,y],i)=>{
+
+    const b = object(
+      "🔔",x,y,13,
+      el=>ring(el,i),
+      "Волшебный колокольчик",
+      "glow"
+    );
+
+    b.dataset.index = i;
+
+    b.querySelector(".icon").style.filter =
+      `hue-rotate(${i*75}deg)
+       drop-shadow(0 0 10px #ffe991)`;
+
+    bells.push(b);
+  });
+
+  function ring(el,index){
+
+    if(el.disabled || mode!=="playing")return;
+
+    el.disabled = true;
+
+    count++;
+
+    bell(frequencies[index]);
+
+    burstAt(el,["🎵","🎶","✨"],12);
+
+    changeIcon(el,"🎵");
+
+    setTask("🔔 Колокольчики",3);
+
+    if(count===3){
+
+      magic();
+
+      burstAt(castle,["🎉","⭐","✨"],18);
+
+      changeIcon(castle,"🏯");
+
+      complete();
+
+    }else{
+
+      showBubble(
+        ["Динь! 🎵","Дон! 🎶"][count-1],
+        1200
+      );
+    }
+  }
+
+  function ringNext(){
+
+    const b = bells.find(el=>!el.disabled);
+
+    if(b)ring(b,Number(b.dataset.index));
+  }
+
+  fallbackAction = ringNext;
+}
+
+/* =====================================
+   ДЕВЯТАЯ ГЛАВА
+   ВОЗВРАЩЕНИЕ ЗВЕЗДЫ
+===================================== */
+
+function returnStarScene(){
+
+  littleStar.hidden = false;
+
+  littleStar.style.left = "55%";
+  littleStar.style.top = "61%";
+
+  const moon = object(
+    "🌙",81,24,22,
+    liftStar,
+    "Мама Луна",
+    "glow"
+  );
+
+  const cloud = object(
+    "☁️",74,73,18,
+    liftStar,
+    "Волшебное облачко"
+  );
+
+  let lifting = false;
+
+  function liftStar(){
+
+    if(lifting || mode!=="playing")return;
+
+    lifting = true;
+
+    count++;
+
+    magic();
+
+    burstAt(littleStar,["🌟","⭐","✨"],14);
+
+    if(count===1){
+
+      littleStar.style.left = "59%";
+      littleStar.style.top = "49%";
+
+      showBubble("Выше! 🌟");
+
+    }else if(count===2){
+
+      littleStar.style.left = "65%";
+      littleStar.style.top = "38%";
+
+      showBubble("Ещё выше! ✨");
+
+    }else{
+
+      littleStar.style.left = "73%";
+      littleStar.style.top = "27%";
+
+      cloud.remove();
+
+      showBubble("Мама! 💛");
+
+    }
+
+    setTask("🌟 Помогаем звёздочке",3);
+
+    later(()=>{
+
+      lifting = false;
+
+      if(count===3){
+
+        burstAt(moon,["🌙","💛","⭐","✨"],18);
+
+        complete();
+
+      }
+
+    },1150);
+  }
+
+  fallbackAction = liftStar;
+}
+
+/* =====================================
+   ДЕСЯТАЯ ГЛАВА
+   ПАПИНА ЛЮБОВЬ
+===================================== */
+
+function loveScene(){
+
+  object(
+    "💖",75,49,24,
+    finish,
+    "Обнять папу",
+    "glow"
+  );
+
+  object(
+    "🌟",64,20,12,
+    finish,
+    "Звёздочка"
+  );
+
+  fallbackAction = finish;
+}
+
+/* =====================================
+   ФИНАЛ
+===================================== */
 
 function finish(){
-stage=scenes.length;
 
-target.style.display="none";
-hand.style.display="none";
-family.classList.add("hug");
-heart.classList.add("show");
+  if(mode!=="playing")return;
 
-title.textContent="Папа тебя любит! ❤️";
-action.textContent="💖 Ещё раз";
-progress.textContent="💖💖💖💖💖💖";
+  mode = "finished";
 
-speak("Я тебя очень люблю, моя маленькая принцесса!");
+  objects.replaceChildren();
 
-sparkle("❤️",25);
+  family.classList.remove("walk","jump");
+  family.classList.add("hug");
 
-setTimeout(()=>sparkle("💖",18),1000);
-setTimeout(()=>sparkle("🌟",16),2000);
+  littleStar.style.left = "75%";
+  littleStar.style.top = "28%";
 
-game.style.background=
-"linear-gradient(#a9d8ff,#f9d4f2,#fff0f8)";
+  $("bigHeart").hidden = false;
 
-setTimeout(()=>{
-busy=false;
-},1500);
+  chapter.textContent = "САМОЕ СЧАСТЛИВОЕ ОКОНЧАНИЕ";
+
+  title.textContent = "Папа тебя любит! ❤️";
+
+  story.textContent =
+    "Моя маленькая принцесса, ты — самая яркая звёздочка в папином небе!";
+
+  hint.textContent = "💕 Нажми на папу, чтобы обнять ещё раз";
+
+  action.textContent = "💖 Поиграть ещё раз";
+
+  action.disabled = true;
+
+  updateProgress(true);
+
+  heartSound();
+
+  celebration();
+
+  later(()=>{
+
+    say(
+      "Моя маленькая принцесса! " +
+      "Ты самая яркая звёздочка в моём небе. " +
+      "Я очень, очень тебя люблю! " +
+      "Папа всегда рядом!"
+    );
+
+  },450);
+
+  for(let i=0;i<7;i++){
+
+    later(firework,650+i*770);
+
+  }
+
+  later(()=>{
+
+    action.disabled = false;
+
+  },1900);
+
+  settings.started = false;
+  settings.checkpoint = 0;
+
+  save();
+}
+
+/* =====================================
+   УПРАВЛЕНИЕ СЦЕНАМИ
+===================================== */
+
+const sceneBuilders = [
+  starScene,
+  puppyScene,
+  horseScene,
+  puddleScene,
+  butterflyScene,
+  gardenScene,
+  fireflyScene,
+  castleScene,
+  returnStarScene,
+  loveScene
+];
+
+function showScene(index){
+
+  clearScene();
+
+  stage = index;
+  mode = "playing";
+
+  const scene = scenes[stage];
+
+  settings.started = true;
+  settings.checkpoint = stage;
+
+  save();
+
+  $("continueBtn").hidden = true;
+
+  hint.hidden = false;
+
+  chapter.textContent =
+    "ГЛАВА "+(stage+1)+" ИЗ "+scenes.length;
+
+  title.textContent = scene.title;
+  story.textContent = scene.text;
+
+  hint.textContent = scene.hint;
+
+  action.textContent = scene.button;
+
+  setTime(scene.time);
+
+  updateProgress();
+
+  littleStar.hidden = stage===0;
+
+  littleStar.style.left = "34%";
+  littleStar.style.top = "33%";
+
+  littleStar.style.filter =
+    "drop-shadow(0 0 13px #ffeb88)";
+
+  $("starSmile").setAttribute(
+    "d",
+    "M43 59 Q50 66 57 59"
+  );
+
+  if(stage>0){
+    animateWalk();
+  }
+
+  sceneBuilders[stage]();
+
+  say(scene.voice);
+}
+
+function showHome(){
+
+  clearScene();
+
+  stage = -1;
+  mode = "home";
+
+  setTime("morning");
+
+  littleStar.hidden = false;
+
+  littleStar.style.left = "65%";
+  littleStar.style.top = "39%";
+
+  littleStar.style.filter =
+    "drop-shadow(0 0 15px #ffe775)";
+
+  $("starSmile").setAttribute(
+    "d",
+    "M43 63 Q50 56 57 63"
+  );
+
+  chapter.textContent = "ВОЛШЕБНАЯ СКАЗКА";
+
+  title.textContent = "Папа и дочка ❤️";
+
+  story.textContent =
+    "Одна маленькая звёздочка потерялась. Давай вместе с папой поможем ей вернуться домой!";
+
+  action.textContent = "💖 Начать сказку";
+
+  hint.textContent =
+    "Нажми на розовую кнопочку 👇";
+
+  hint.hidden = settings.started;
+
+  $("continueBtn").hidden = !settings.started;
+
+  $("continueBtn").textContent =
+    "🌈 Продолжить с главы "+(settings.checkpoint+1);
+
+  currentSpeech =
+    "Привет, моя маленькая принцесса! " +
+    "Давай вместе с папой отправимся " +
+    "в волшебное путешествие и поможем " +
+    "маленькой звёздочке вернуться домой.";
+
+  updateProgress();
+
+  const friend = object(
+    "🐶",76,64,23,
+    ()=>{},
+    "Щенок"
+  );
+
+  friend.addEventListener("click",()=>{
+
+    if(mode!=="home")return;
+
+    bark();
+
+    burstAt(friend,["💕","✨"],10);
+
+    showBubble("Гав-гав! Пойдём гулять? 🐶");
+
+  });
+}
+
+/* =====================================
+   КНОПКА ДЕЙСТВИЯ
+===================================== */
+
+action.addEventListener("click",()=>{
+
+  unlockAudio();
+
+  if(action.disabled)return;
+
+  if(mode==="home" || mode==="finished"){
+
+    magic();
+
+    showScene(0);
+
+    return;
+  }
+
+  if(mode==="next"){
+
+    showScene(stage+1);
+
+    return;
+  }
+
+  if(mode==="playing" && fallbackAction){
+
+    fallbackAction();
+
+  }
+});
+
+$("continueBtn").addEventListener("click",()=>{
+
+  unlockAudio();
+
+  happy();
+
+  showScene(settings.checkpoint);
+});
+
+/* =====================================
+   ИНТЕРАКТИВНЫЙ ПАПА
+===================================== */
+
+const daddyWords = [
+
+  "Я тебя очень люблю!",
+  "Папа всегда рядом!",
+  "Какая ты у меня умничка!",
+  "Моя маленькая принцесса!",
+  "Давай возьмёмся за ручки!",
+  "Вместе мы всё сможем!",
+  "Ты моё солнышко!",
+  "Ты моя любимая звёздочка!"
+];
+
+function touchDad(){
+
+  unlockAudio();
+
+  if(mode==="playing" && stage===9){
+
+    finish();
+
+    return;
+  }
+
+  if(mode==="finished"){
+
+    heartSound();
+
+    burstAt(family,["❤️","💖","💕"],22);
+
+    showBubble("Обнимаю крепко-крепко! ❤️");
+
+    speak(
+      "Обнимаю тебя крепко-крепко! Я тебя очень люблю!"
+    );
+
+    return;
+  }
+
+  const text =
+    daddyWords[Math.floor(Math.random()*daddyWords.length)];
+
+  showBubble(text+" ❤️");
+
+  burstAt($("dad"),["❤️","💖","✨"],10);
+
+  heartSound();
+
+  speak(text);
+}
+
+$("dad").addEventListener("click",touchDad);
+
+/* =====================================
+   ИНТЕРАКТИВНАЯ ДОЧКА
+===================================== */
+
+function touchGirl(){
+
+  unlockAudio();
+
+  if(mode==="playing" && stage===9){
+
+    finish();
+
+    return;
+  }
+
+  burstAt($("daughter"),["💖","🌸","✨"],14);
+
+  [659,784,880].forEach((f,i)=>{
+
+    tone(f,.19,"sine",.12,i*.11,f*1.15);
+
+  });
+
+  showBubble("Ура! 💕");
+
+  if(!family.classList.contains("hug")){
+
+    animateJump();
+
+  }
+}
+
+$("daughter").addEventListener("click",touchGirl);
+
+[$("dad"),$("daughter")].forEach(el=>{
+
+  el.addEventListener("keydown",event=>{
+
+    if(event.key==="Enter" || event.key===" "){
+
+      event.preventDefault();
+
+      if(el===$("dad")){
+        touchDad();
+      }else{
+        touchGirl();
+      }
+
+    }
+  });
+});
+
+/* =====================================
+   СОЛНЫШКО, ЛУНА, ОБЛАКА
+===================================== */
+
+$("sun").addEventListener("click",()=>{
+
+  unlockAudio();
+
+  const night =
+    game.dataset.time==="night" ||
+    game.dataset.time==="magic";
+
+  burstAt(
+    $("sun"),
+    night
+      ? ["🌙","⭐","✨"]
+      : ["☀️","🌈","💛"],
+    15
+  );
+
+  magic();
+
+  showBubble(
+    night
+      ? "Доброй ночи, малышка! 🌙"
+      : "Привет, солнышко! ☀️"
+  );
+
+});
+
+document.querySelectorAll(".cloud").forEach(cloud=>{
+
+  cloud.addEventListener("click",()=>{
+
+    if(cloud.disabled)return;
+
+    unlockAudio();
+
+    popSound();
+
+    burstAt(cloud,["💧","☁️","✨"],10);
+
+    cloud.disabled = true;
+
+    cloud.style.transition = "opacity .25s";
+    cloud.style.opacity = "0";
+
+    setTimeout(()=>{
+
+      cloud.disabled = false;
+      cloud.style.opacity = ".84";
+
+    },3500);
+
+  });
+});
+
+littleStar.addEventListener("click",()=>{
+
+  unlockAudio();
+
+  if(
+    mode==="playing" &&
+    stage===8 &&
+    fallbackAction
+  ){
+
+    fallbackAction();
+
+    return;
+  }
+
+  if(mode==="home"){
+
+    magic();
+
+    showBubble("Помоги мне найти маму! ⭐");
+
+    speak(
+      "Я маленькая звёздочка. Помоги мне найти маму Луну!"
+    );
+
+  }else{
+
+    bell(1047);
+
+    showBubble("Спасибо, моя подружка! 💛");
+
+  }
+
+  burstAt(littleStar,["✨","💛","⭐"],13);
+});
+
+/* =====================================
+   НАСТРОЙКИ
+===================================== */
+
+function labelToggle(el,value){
+
+  el.textContent = value ? "Вкл." : "Выкл.";
+
+  el.classList.toggle("on",value);
+
+  el.setAttribute(
+    "aria-pressed",
+    String(value)
+  );
+}
+
+function updateSettings(){
+
+  $("sound").textContent =
+    settings.sound ? "🔊" : "🔇";
+
+  $("sound").setAttribute(
+    "aria-pressed",
+    String(settings.sound)
+  );
+
+  labelToggle($("setSound"),settings.sound);
+  labelToggle($("setMusic"),settings.music);
+  labelToggle($("setVoice"),settings.voice);
+
+  $("volume").value = settings.volume;
+
+  $("volumeText").textContent =
+    settings.volume+"%";
+
+  updateVolume();
+
+  save();
 }
 
 function toggleSound(){
-sound=!sound;
-document.getElementById("sound").textContent=sound?"🔊":"🔇";
 
-if(!sound){
-if("speechSynthesis" in window)speechSynthesis.cancel();
-}else{
-speak("Звук включён!");
-}
-}
+  unlockAudio();
 
-function goHome(){
-if("speechSynthesis" in window)speechSynthesis.cancel();
-window.location.href="index.html";
-}
+  settings.sound = !settings.sound;
 
-const flowers=["🌷","🌼","🌸","🌻","🌺"];
+  if(!settings.sound){
 
-for(let i=0;i<15;i++){
-const flower=document.createElement("div");
-flower.className="flower";
-flower.textContent=flowers[Math.floor(Math.random()*flowers.length)];
-flower.style.left=(Math.random()*94)+"%";
-flower.style.bottom=(12+Math.random()*22)+"%";
-flower.style.fontSize=(20+Math.random()*17)+"px";
-game.appendChild(flower);
+    stopSpeech();
+
+  }
+
+  updateSettings();
+
+  if(settings.sound){
+
+    bell(784);
+
+  }
 }
 
-action.onclick=play;
-target.onclick=play;
+$("sound").addEventListener(
+  "click",
+  toggleSound
+);
+
+$("setSound").addEventListener(
+  "click",
+  toggleSound
+);
+
+$("setMusic").addEventListener("click",()=>{
+
+  unlockAudio();
+
+  settings.music = !settings.music;
+
+  updateSettings();
+
+  if(settings.music){
+    happy();
+  }
+});
+
+$("setVoice").addEventListener("click",()=>{
+
+  settings.voice = !settings.voice;
+
+  updateSettings();
+
+  if(settings.voice){
+
+    speak("Я буду рассказывать тебе сказку!");
+
+  }else{
+
+    stopSpeech();
+
+  }
+});
+
+$("volume").addEventListener("input",event=>{
+
+  settings.volume = Number(event.target.value);
+
+  updateSettings();
+});
+
+$("volume").addEventListener("change",()=>{
+
+  bell(659);
+
+});
+
+$("gear").addEventListener("click",()=>{
+
+  stopSpeech();
+
+  $("settings").hidden = false;
+
+  updateSettings();
+
+  $("closeSettings").focus();
+});
+
+$("closeSettings").addEventListener("click",()=>{
+
+  $("settings").hidden = true;
+
+  $("gear").focus();
+
+  if(mode==="playing"){
+    speak(currentSpeech);
+  }
+});
+
+$("restart").addEventListener("click",()=>{
+
+  $("settings").hidden = true;
+
+  settings.started = false;
+  settings.checkpoint = 0;
+
+  save();
+
+  showScene(0);
+});
+
+$("repeat").addEventListener("click",()=>{
+
+  unlockAudio();
+
+  if(!settings.sound || !settings.voice){
+
+    showBubble("Включи голос в настройках ⚙️");
+
+    return;
+  }
+
+  speak(currentSpeech);
+
+});
+
+$("home").addEventListener("click",()=>{
+
+  unlockAudio();
+
+  popSound();
+
+  showHome();
+
+});
+
+document.addEventListener("keydown",event=>{
+
+  if(event.key==="Escape" && !$("settings").hidden){
+
+    $("settings").hidden = true;
+
+    $("gear").focus();
+
+  }
+});
+
+/* =====================================
+   ПАУЗА ПРИ СВОРАЧИВАНИИ
+===================================== */
+
+document.addEventListener("visibilitychange",()=>{
+
+  if(document.hidden){
+
+    stopSpeech();
+
+    if(audio && audio.state==="running"){
+
+      audio.suspend().catch(()=>{});
+
+    }
+
+  }else{
+
+    if(audio && audio.state==="suspended"){
+
+      audio.resume().catch(()=>{});
+
+    }
+
+  }
+});
+
+/* =====================================
+   ЗАПУСК
+===================================== */
+
+decorate();
+
+updateSettings();
+
+showHome();
+
 </script>
+
 </body>
 </html>
