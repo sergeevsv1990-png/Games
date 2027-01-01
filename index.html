@@ -66,7 +66,6 @@ display:none!important;
 }
 
 button,a{
--webkit-tap-highlight-color:transparent;
 touch-action:manipulation;
 user-select:none;
 -webkit-user-select:none;
@@ -84,9 +83,7 @@ outline:4px solid #9456dc;
 outline-offset:4px;
 }
 
-/* ======================================
-   ПОЛНЫЙ ЭКРАН
-====================================== */
+/* ===== ПОЛНЫЙ ЭКРАН ===== */
 
 html:fullscreen{
 width:100%;
@@ -126,9 +123,7 @@ overflow:hidden!important;
 overscroll-behavior:none;
 }
 
-/* ======================================
-   НЕБО
-====================================== */
+/* ===== НЕБО ===== */
 
 #sky{
 position:fixed;
@@ -142,35 +137,29 @@ z-index:0;
 position:absolute;
 font-size:85px;
 opacity:.85;
+left:-120px;
 animation:cloudMove 35s linear infinite;
 }
 
 .cloud1{
 top:5%;
-left:-120px;
 }
 
 .cloud2{
 top:24%;
-left:-120px;
 animation-delay:-17s;
 font-size:65px;
 }
 
 .cloud3{
 top:55%;
-left:-120px;
 animation-delay:-8s;
 font-size:100px;
 }
 
 @keyframes cloudMove{
-from{
-transform:translateX(0);
-}
-to{
-transform:translateX(calc(100vw + 240px));
-}
+from{transform:translateX(0)}
+to{transform:translateX(calc(100vw + 240px))}
 }
 
 .star{
@@ -190,9 +179,7 @@ transform:scale(1.25) rotate(20deg);
 }
 }
 
-/* ======================================
-   ВЕРХНИЕ КНОПКИ МЕНЮ
-====================================== */
+/* ===== КНОПКИ МЕНЮ ===== */
 
 .toolbar{
 position:relative;
@@ -235,9 +222,7 @@ transition:transform .2s,background .2s;
 transform:scale(.87);
 }
 
-/* ======================================
-   ОБЩАЯ КНОПКА ПОЛНОГО ЭКРАНА
-====================================== */
+/* ===== КНОПКА ПОЛНОГО ЭКРАНА ===== */
 
 #fullscreenButton{
 position:fixed;
@@ -245,12 +230,8 @@ top:max(14px,var(--safe-top));
 right:max(14px,calc(var(--safe-right) + 8px));
 z-index:10002;
 color:#7650b4;
-border:2px solid #ffffff;
-background:linear-gradient(
-145deg,
-#ffffff,
-#f4eaff
-);
+border:2px solid white;
+background:linear-gradient(145deg,#fff,#f4eaff);
 box-shadow:
 0 4px 0 #c6a8e4,
 0 7px 15px #7456a533;
@@ -269,11 +250,7 @@ pointer-events:none;
 
 #fullscreenButton.active{
 color:#367c68;
-background:linear-gradient(
-145deg,
-#ffffff,
-#d9ffed
-);
+background:linear-gradient(145deg,#fff,#d9ffed);
 box-shadow:
 0 4px 0 #90d5bb,
 0 7px 15px #5c998833;
@@ -291,9 +268,7 @@ display:none;
 display:block;
 }
 
-/* ======================================
-   ОСНОВНОЕ МЕНЮ
-====================================== */
+/* ===== ГЛАВНОЕ МЕНЮ ===== */
 
 main{
 position:relative;
@@ -323,12 +298,8 @@ animation:sunPulse 4s ease-in-out infinite;
 }
 
 @keyframes sunPulse{
-0%,100%{
-transform:scale(1);
-}
-50%{
-transform:scale(1.12);
-}
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.12)}
 }
 
 .rainbow{
@@ -390,13 +361,8 @@ font-size:53px;
 z-index:4;
 }
 
-.tree1{
-left:3%;
-}
-
-.tree2{
-right:3%;
-}
+.tree1{left:3%}
+.tree2{right:3%}
 
 .garden{
 position:absolute;
@@ -428,23 +394,13 @@ animation-delay:-3s;
 }
 
 @keyframes butterflyFly{
-0%,100%{
-transform:translate(0,0) rotate(-15deg);
-}
-25%{
-transform:translate(24px,-22px) rotate(15deg);
-}
-50%{
-transform:translate(38px,3px) rotate(-10deg);
-}
-75%{
-transform:translate(12px,18px) rotate(15deg);
-}
+0%,100%{transform:translate(0,0) rotate(-15deg)}
+25%{transform:translate(24px,-22px) rotate(15deg)}
+50%{transform:translate(38px,3px) rotate(-10deg)}
+75%{transform:translate(12px,18px) rotate(15deg)}
 }
 
-/* ======================================
-   ПОСВЯЩЕНИЕ
-====================================== */
+/* ===== ПОСВЯЩЕНИЕ ===== */
 
 .dedication{
 position:relative;
@@ -458,29 +414,29 @@ background:linear-gradient(
 #fff0f9,
 #edf7ff
 );
-border:3px solid #ffffff;
+border:3px solid #fff;
 box-shadow:
 0 8px 0 #e9b8df88,
 0 14px 25px #9363aa25,
-inset 0 0 20px #ffffff;
+inset 0 0 20px #fff;
 }
 
-.dedication:before{
-content:"✨";
-position:absolute;
-left:12px;
-top:12px;
-font-size:22px;
-animation:twinkle 3s infinite;
-}
-
+.dedication:before,
 .dedication:after{
 content:"✨";
 position:absolute;
-right:12px;
-bottom:12px;
 font-size:22px;
 animation:twinkle 3s infinite;
+}
+
+.dedication:before{
+left:12px;
+top:12px;
+}
+
+.dedication:after{
+right:12px;
+bottom:12px;
 animation-delay:1s;
 }
 
@@ -494,18 +450,10 @@ filter:drop-shadow(0 5px 5px #f593bc66);
 }
 
 @keyframes heartbeat{
-0%,100%{
-transform:scale(1);
-}
-15%{
-transform:scale(1.14);
-}
-30%{
-transform:scale(1);
-}
-45%{
-transform:scale(1.1);
-}
+0%,100%{transform:scale(1)}
+15%{transform:scale(1.14)}
+30%{transform:scale(1)}
+45%{transform:scale(1.1)}
 }
 
 .dedication h1{
@@ -515,7 +463,7 @@ font-style:italic;
 font-size:clamp(23px,6.2vw,34px);
 line-height:1.3;
 color:#c34b91;
-text-shadow:0 2px 0 #ffffff;
+text-shadow:0 2px 0 #fff;
 }
 
 .dedication p{
@@ -533,9 +481,7 @@ font-size:20px;
 letter-spacing:7px;
 }
 
-/* ======================================
-   КАРТОЧКИ ИГР
-====================================== */
+/* ===== КАРТОЧКИ ИГР ===== */
 
 .games{
 display:grid;
@@ -596,12 +542,8 @@ animation-delay:-2s;
 }
 
 @keyframes floatIcon{
-0%,100%{
-transform:translateY(0);
-}
-50%{
-transform:translateY(-6px);
-}
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
 }
 
 .label{
@@ -681,9 +623,7 @@ padding-bottom:var(--safe-bottom);
 letter-spacing:8px;
 }
 
-/* ======================================
-   ВОЛШЕБНЫЕ ЧАСТИЦЫ
-====================================== */
+/* ===== ВОЛШЕБНЫЕ ЧАСТИЦЫ ===== */
 
 .particle{
 position:fixed;
@@ -698,9 +638,7 @@ animation:magic 1.5s ease-out forwards;
 opacity:1;
 transform:translate(-50%,-50%) scale(.4);
 }
-60%{
-opacity:1;
-}
+60%{opacity:1}
 100%{
 opacity:0;
 transform:
@@ -710,9 +648,7 @@ rotate(35deg);
 }
 }
 
-/* ======================================
-   ПУЗЫРЬКИ
-====================================== */
+/* ===== ПУЗЫРЬКИ ===== */
 
 .bubble{
 position:absolute;
@@ -729,19 +665,15 @@ circle at 30% 25%,
 #ffffffbb 100%
 );
 box-shadow:
-inset 0 0 12px #ffffff,
+inset 0 0 12px #fff,
 0 4px 12px #937fc433;
 z-index:8;
 animation:bubbleFloat 4s ease-in-out infinite;
 }
 
 @keyframes bubbleFloat{
-0%,100%{
-transform:translateY(0);
-}
-50%{
-transform:translateY(-17px);
-}
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-17px)}
 }
 
 .bubble1{
@@ -763,18 +695,15 @@ height:38px;
 animation-delay:-1s;
 }
 
-/* ======================================
-   НОЧНОЙ РЕЖИМ
-====================================== */
+/* ===== НОЧНОЙ РЕЖИМ ===== */
 
 .night .hill1,
 .night .hill2{
 filter:brightness(.7);
 }
 
-.night .cloud{
-opacity:.25;
-}
+.night .cloud{opacity:.25}
+.night .rainbow{opacity:.35}
 
 .night .card{
 box-shadow:
@@ -788,15 +717,7 @@ box-shadow:
 0 0 30px #ffffff66;
 }
 
-.night .rainbow{
-opacity:.35;
-}
-
-/* ======================================
-   НОВАЯ ОБОЛОЧКА ИГР
-
-   БЕЗ ВТОРОЙ ВЕРХНЕЙ ПАНЕЛИ
-====================================== */
+/* ===== ОБОЛОЧКА ИГР ===== */
 
 #gameShell{
 position:fixed;
@@ -813,8 +734,6 @@ background:linear-gradient(
 #e8d8ff
 );
 }
-
-/* Игра занимает всю высоту экрана */
 
 #gameContent{
 position:absolute;
@@ -835,8 +754,7 @@ padding:0;
 background:#fff0f8;
 }
 
-/* Резервное размещение кнопок
-   для игр без подходящей панели */
+/* Резервные кнопки справа */
 
 #fallbackControls{
 position:absolute;
@@ -875,10 +793,6 @@ width:24px;
 height:24px;
 }
 
-/* Эта кнопка показывается только тогда,
-   когда в самой игре нет кнопки домой
-   или браузер не дал доступ к игре */
-
 #homeButton{
 position:absolute;
 top:calc(65px + var(--safe-top));
@@ -886,11 +800,7 @@ right:calc(6px + var(--safe-right));
 width:44px;
 height:44px;
 min-width:44px;
-background:linear-gradient(
-145deg,
-#ffffff,
-#ffebf6
-);
+background:linear-gradient(145deg,#fff,#ffebf6);
 border:2px solid white;
 box-shadow:
 0 4px 0 #e7aed1,
@@ -899,9 +809,7 @@ font-size:24px;
 z-index:6;
 }
 
-/* ======================================
-   ЗАГРУЗКА ИГРЫ
-====================================== */
+/* ===== ЗАГРУЗКА ===== */
 
 #gameLoading{
 position:absolute;
@@ -985,9 +893,7 @@ background:linear-gradient(
 );
 }
 
-/* ======================================
-   ПОДСКАЗКИ
-====================================== */
+/* ===== УВЕДОМЛЕНИЯ ===== */
 
 #screenNotice{
 position:fixed;
@@ -1008,58 +914,28 @@ box-shadow:0 5px 20px #67438235;
 pointer-events:none;
 }
 
-/* ======================================
-   АДАПТАЦИЯ
-====================================== */
+/* ===== АДАПТАЦИЯ ===== */
 
 @media(min-width:550px){
-
-.games{
-gap:22px;
-}
-
-.card{
-min-height:195px;
-}
-
-.scene{
-height:240px;
-}
-
-.castle{
-font-size:155px;
-}
-
+.games{gap:22px}
+.card{min-height:195px}
+.scene{height:240px}
+.castle{font-size:155px}
 }
 
 @media(max-width:350px){
-
-:root{
---control-size:48px;
-}
-
+:root{--control-size:48px}
 main{
 padding-left:10px;
 padding-right:10px;
 }
-
-.card{
-min-height:135px;
-}
-
-.label{
-font-size:16px;
-}
-
-.icon{
-font-size:55px;
-}
-
+.card{min-height:135px}
+.label{font-size:16px}
+.icon{font-size:55px}
 .bottom{
 font-size:24px;
 letter-spacing:4px;
 }
-
 }
 
 @media(max-height:500px) and (orientation:landscape){
@@ -1090,40 +966,25 @@ width:22px;
 height:22px;
 }
 
-.scene{
-height:160px;
-}
-
-.castle{
-font-size:105px;
-}
-
-.loading-icon{
-font-size:65px;
-}
+.scene{height:160px}
+.castle{font-size:105px}
+.loading-icon{font-size:65px}
 
 }
 
 @media(prefers-reduced-motion:reduce){
-
 *{
 animation:none!important;
 transition:none!important;
 }
-
-.particle{
-display:none;
-}
-
+.particle{display:none}
 }
 </style>
 </head>
 
 <body>
 
-<!-- ====================================
-     ЕДИНАЯ КНОПКА ПОЛНОГО ЭКРАНА
-===================================== -->
+<!-- ЕДИНАЯ КНОПКА ПОЛНОГО ЭКРАНА -->
 
 <button
 class="control"
@@ -1133,44 +994,34 @@ aria-label="Включить полный экран"
 aria-pressed="false"
 title="Полный экран">
 
-<svg
-class="enter-icon"
+<svg class="enter-icon"
 viewBox="0 0 24 24"
 aria-hidden="true">
-
 <path d="M8 3H3V8"/>
 <path d="M16 3H21V8"/>
 <path d="M3 16V21H8"/>
 <path d="M16 21H21V16"/>
-
 </svg>
 
-<svg
-class="exit-icon"
+<svg class="exit-icon"
 viewBox="0 0 24 24"
 aria-hidden="true">
-
 <path d="M3 8H8V3"/>
 <path d="M16 3V8H21"/>
 <path d="M3 16H8V21"/>
 <path d="M16 21V16H21"/>
-
 </svg>
 
 </button>
 
-<!-- ====================================
-     ГЛАВНОЕ МЕНЮ
-===================================== -->
+<!-- ГЛАВНОЕ МЕНЮ -->
 
 <div id="menuScreen">
 
 <div id="sky" aria-hidden="true">
-
 <div class="cloud cloud1">☁️</div>
 <div class="cloud cloud2">☁️</div>
 <div class="cloud cloud3">☁️</div>
-
 </div>
 
 <div class="toolbar">
@@ -1199,12 +1050,9 @@ onclick="toggleNight()">
 
 <main>
 
-<!-- ВОЛШЕБНЫЙ ЗАМОК -->
-
 <div class="scene">
 
 <div class="sun" id="sun">🌞</div>
-
 <div class="rainbow">🌈</div>
 
 <div class="hill hill1"></div>
@@ -1270,18 +1118,15 @@ onclick="love(event)">
 создан для тебя.
 </p>
 
-<div class="decor">
-🩵 ✨ 🩷
-</div>
+<div class="decor">🩵 ✨ 🩷</div>
 
 </section>
 
-<!-- ИГРЫ -->
+<!-- ВСЕ ИГРЫ -->
 
 <nav class="games" aria-label="Игры">
 
-<a
-class="card dog"
+<a class="card dog"
 href="bublik.html"
 data-voice="Собачка Бублик!">
 
@@ -1291,8 +1136,7 @@ data-voice="Собачка Бублик!">
 
 </a>
 
-<a
-class="card horse"
+<a class="card horse"
 href="horse.html"
 data-voice="Лошадка!">
 
@@ -1302,8 +1146,7 @@ data-voice="Лошадка!">
 
 </a>
 
-<a
-class="card balloons"
+<a class="card balloons"
 href="balloons.html"
 data-voice="Воздушные шарики!">
 
@@ -1313,8 +1156,7 @@ data-voice="Воздушные шарики!">
 
 </a>
 
-<a
-class="card puzzle"
+<a class="card puzzle"
 href="puzzles.html"
 data-voice="Собираем пазлы!">
 
@@ -1324,8 +1166,7 @@ data-voice="Собираем пазлы!">
 
 </a>
 
-<a
-class="card princess"
+<a class="card princess"
 href="princess.html"
 data-voice="Маленькая принцесса!">
 
@@ -1335,8 +1176,7 @@ data-voice="Маленькая принцесса!">
 
 </a>
 
-<a
-class="card paint"
+<a class="card paint"
 href="coloring.html"
 data-voice="Давай рисовать!">
 
@@ -1346,8 +1186,7 @@ data-voice="Давай рисовать!">
 
 </a>
 
-<a
-class="card papa"
+<a class="card papa"
 href="papa.html"
 data-voice="Папа и дочка!">
 
@@ -1364,21 +1203,15 @@ data-voice="Папа и дочка!">
 </div>
 
 </main>
-
 </div>
 
-<!-- ====================================
-     ОКНО ИГРЫ БЕЗ ВЕРХНЕЙ ПАНЕЛИ
-===================================== -->
+<!-- ОКНО ИГРЫ БЕЗ ВТОРОЙ ВЕРХНЕЙ ПАНЕЛИ -->
 
-<section
-id="gameShell"
+<section id="gameShell"
 aria-label="Окно игры"
 hidden>
 
 <div id="gameContent"></div>
-
-<!-- Резервные кнопки -->
 
 <div id="fallbackControls">
 
@@ -1393,36 +1226,24 @@ title="Домой">
 
 </div>
 
-<!-- Экран загрузки -->
-
 <div id="gameLoading">
 
-<div class="loading-icon" id="loadingIcon">
-✨
-</div>
+<div class="loading-icon" id="loadingIcon">✨</div>
 
 <div class="loading-text">
 Немного волшебства...
 </div>
 
-<div class="loading-stars">
-⭐ ✨ ⭐
-</div>
+<div class="loading-stars">⭐ ✨ ⭐</div>
 
-<button
-type="button"
-id="loadingHome">
+<button type="button" id="loadingHome">
 🏠 Домой
 </button>
 
 </div>
-
 </section>
 
-<!-- Уведомления -->
-
-<div
-id="screenNotice"
+<div id="screenNotice"
 role="status"
 aria-live="polite"
 hidden>
@@ -1432,18 +1253,37 @@ hidden>
 "use strict";
 
 /* ======================================
-   ОСНОВНЫЕ НАСТРОЙКИ
+   ОСНОВНЫЕ ПЕРЕМЕННЫЕ
 ====================================== */
+
+const root=document.documentElement;
+
+const $=id=>document.getElementById(id);
+
+const sky=$("sky");
+const menuScreen=$("menuScreen");
+const soundButton=$("soundButton");
+const nightButton=$("nightButton");
+const fullscreenButton=$("fullscreenButton");
+const gameShell=$("gameShell");
+const gameContent=$("gameContent");
+const gameLoading=$("gameLoading");
+const loadingIcon=$("loadingIcon");
+const homeButton=$("homeButton");
+const loadingHome=$("loadingHome");
+const screenNotice=$("screenNotice");
+
+const cards=Array.from(
+document.querySelectorAll(".card")
+);
 
 let sound=true;
 let night=false;
 let audio=null;
 
 let opening=false;
-
 let gameFrame=null;
 let activeCard=null;
-
 let savedScroll=0;
 
 let openingGeneration=0;
@@ -1453,6 +1293,7 @@ let noticeTimeout=null;
 
 let fullscreenBusy=false;
 let pseudoFullscreen=false;
+let fullscreenWanted=false;
 
 let embeddedFullscreenButton=null;
 
@@ -1463,37 +1304,6 @@ let layoutTimer=null;
 let historyGoingBack=false;
 let historyUnlockTimer=null;
 
-const root=document.documentElement;
-
-const sky=document.getElementById("sky");
-
-const menuScreen=document.getElementById("menuScreen");
-
-const soundButton=document.getElementById("soundButton");
-
-const nightButton=document.getElementById("nightButton");
-
-const fullscreenButton=
-document.getElementById("fullscreenButton");
-
-const gameShell=document.getElementById("gameShell");
-
-const gameContent=document.getElementById("gameContent");
-
-const gameLoading=document.getElementById("gameLoading");
-
-const loadingIcon=document.getElementById("loadingIcon");
-
-const homeButton=document.getElementById("homeButton");
-
-const loadingHome=document.getElementById("loadingHome");
-
-const screenNotice=document.getElementById("screenNotice");
-
-const cards=Array.from(
-document.querySelectorAll(".card")
-);
-
 /* ======================================
    СОХРАНЕНИЕ НАСТРОЕК
 ====================================== */
@@ -1501,29 +1311,55 @@ document.querySelectorAll(".card")
 function saveSetting(key,value){
 
 try{
-
-localStorage.setItem(key,value);
-
-}catch(e){}
+localStorage.setItem(key,String(value));
+return true;
+}catch(e){
+return false;
+}
 
 }
 
 function loadSetting(key){
 
 try{
-
 return localStorage.getItem(key);
-
 }catch(e){
-
 return null;
+}
 
 }
+
+function rememberFullscreen(value){
+
+fullscreenWanted=Boolean(value);
+
+saveSetting(
+"fairyFullscreen",
+fullscreenWanted
+);
+
+}
+
+/* ======================================
+   УВЕДОМЛЕНИЯ
+====================================== */
+
+function showNotice(text,duration=2300){
+
+clearTimeout(noticeTimeout);
+
+screenNotice.textContent=text;
+screenNotice.hidden=false;
+
+noticeTimeout=setTimeout(()=>{
+screenNotice.hidden=true;
+},duration);
 
 }
 
 /* ======================================
    ПОЛНОЭКРАННЫЙ РЕЖИМ
+   С ЗАПОМИНАНИЕМ
 ====================================== */
 
 function nativeFullscreenElement(){
@@ -1536,8 +1372,10 @@ null;
 
 function isFullscreen(){
 
-return !!nativeFullscreenElement()||
-pseudoFullscreen;
+return Boolean(
+nativeFullscreenElement()||
+pseudoFullscreen
+);
 
 }
 
@@ -1552,30 +1390,10 @@ return pseudoFullscreen
 function setMenuScroll(value){
 
 if(pseudoFullscreen){
-
 document.body.scrollTop=value;
-
 }else{
-
 window.scrollTo(0,value);
-
 }
-
-}
-
-function showNotice(text,duration=2300){
-
-clearTimeout(noticeTimeout);
-
-screenNotice.textContent=text;
-
-screenNotice.hidden=false;
-
-noticeTimeout=setTimeout(()=>{
-
-screenNotice.hidden=true;
-
-},duration);
 
 }
 
@@ -1592,31 +1410,22 @@ button.setAttribute(
 String(active)
 );
 
-button.setAttribute(
-"aria-label",
-active
+const label=active
 ?"Выйти из полного экрана"
-:"Включить полный экран"
-);
+:"Включить полный экран";
 
-button.title=active
-?"Выйти из полного экрана"
-:"Полный экран";
+button.setAttribute("aria-label",label);
+button.title=label;
 
 const enter=button.querySelector(".enter-icon");
-
 const exit=button.querySelector(".exit-icon");
 
 if(enter){
-
 enter.style.display=active?"none":"block";
-
 }
 
 if(exit){
-
 exit.style.display=active?"block":"none";
-
 }
 
 if(button===embeddedFullscreenButton){
@@ -1630,8 +1439,8 @@ active?"#367c68":"#7650b4",
 button.style.setProperty(
 "background",
 active
-?"linear-gradient(145deg,#ffffff,#d9ffed)"
-:"linear-gradient(145deg,#ffffff,#f4eaff)",
+?"linear-gradient(145deg,#fff,#d9ffed)"
+:"linear-gradient(145deg,#fff,#f4eaff)",
 "important"
 );
 
@@ -1650,16 +1459,19 @@ active
 function updateFullscreenButton(){
 
 paintFullscreenButton(fullscreenButton);
-
 paintFullscreenButton(embeddedFullscreenButton);
 
 sendSettingsToGame();
 
 }
 
-function enablePseudoFullscreen(){
+/* Резерв для браузеров без Fullscreen API */
 
-if(pseudoFullscreen)return;
+function enablePseudoFullscreen(notify=true){
+
+if(pseudoFullscreen||nativeFullscreenElement()){
+return;
+}
 
 const scroll=getMenuScroll();
 
@@ -1672,9 +1484,7 @@ if(!gameFrame){
 requestAnimationFrame(()=>{
 
 if(!gameFrame){
-
 setMenuScroll(scroll);
-
 }
 
 });
@@ -1683,7 +1493,9 @@ setMenuScroll(scroll);
 
 updateFullscreenButton();
 
-showNotice("✨ Режим на весь экран окна");
+if(notify){
+showNotice("✨ Игра занимает всё окно браузера");
+}
 
 }
 
@@ -1702,9 +1514,7 @@ if(!gameFrame){
 requestAnimationFrame(()=>{
 
 if(!gameFrame){
-
 setMenuScroll(scroll);
-
 }
 
 });
@@ -1715,20 +1525,77 @@ updateFullscreenButton();
 
 }
 
-async function toggleFullscreen(){
+/* Включение полного экрана.
+   Запрос выполняется для всего index.html. */
+
+async function enterFullscreen(automatic=false){
 
 if(fullscreenBusy)return;
+
+if(nativeFullscreenElement())return;
+
+if(pseudoFullscreen)return;
 
 fullscreenBusy=true;
 
 try{
 
-if(pseudoFullscreen){
+const request=
+root.requestFullscreen||
+root.webkitRequestFullscreen;
 
-disablePseudoFullscreen();
+if(!request){
 
+enablePseudoFullscreen(!automatic);
 return;
 
+}
+
+try{
+
+// Важно: вызывается сразу во время нажатия.
+// До озвучки и до любых задержек.
+
+const result=request.call(root);
+
+if(result&&typeof result.then==="function"){
+await result;
+}
+
+}catch(error){
+
+if(!nativeFullscreenElement()){
+
+enablePseudoFullscreen(!automatic);
+
+}
+
+}
+
+}finally{
+
+fullscreenBusy=false;
+updateFullscreenButton();
+scheduleLayoutCheck();
+
+}
+
+}
+
+/* Выключение кнопкой пользователя */
+
+async function leaveFullscreen(){
+
+if(fullscreenBusy)return;
+
+fullscreenBusy=true;
+
+rememberFullscreen(false);
+
+try{
+
+if(pseudoFullscreen){
+disablePseudoFullscreen();
 }
 
 if(nativeFullscreenElement()){
@@ -1738,71 +1605,72 @@ document.exitFullscreen||
 document.webkitExitFullscreen;
 
 if(exit){
-
 await exit.call(document);
-
-}
-
-}else{
-
-const request=
-root.requestFullscreen||
-root.webkitRequestFullscreen;
-
-if(!request){
-
-enablePseudoFullscreen();
-
-return;
-
-}
-
-try{
-
-await request.call(root);
-
-}catch(e){
-
-if(!nativeFullscreenElement()){
-
-enablePseudoFullscreen();
-
 }
 
 }
 
-}
+}catch(error){
 
-}catch(e){
-
-if(!nativeFullscreenElement()&&!pseudoFullscreen){
-
-enablePseudoFullscreen();
-
-}
+showNotice("Для выхода попробуй кнопку браузера");
 
 }finally{
 
 fullscreenBusy=false;
-
 updateFullscreenButton();
+scheduleLayoutCheck();
 
 }
 
 }
+
+/* Единая кнопка меню и игр */
+
+function toggleFullscreen(){
+
+if(fullscreenBusy)return;
+
+if(isFullscreen()){
+
+leaveFullscreen();
+
+}else{
+
+rememberFullscreen(true);
+enterFullscreen(false);
+
+}
+
+}
+
+/* Автоматическое восстановление настройки.
+   Вызывается только при действии пользователя. */
+
+function restoreFullscreen(){
+
+if(!fullscreenWanted)return;
+if(fullscreenBusy)return;
+if(isFullscreen())return;
+if(document.hidden)return;
+
+enterFullscreen(true);
+
+}
+
+/* Браузер может самостоятельно отключить
+   полноэкранный режим.
+   Предпочтение при этом не удаляем. */
 
 function onFullscreenChange(){
 
 if(nativeFullscreenElement()&&pseudoFullscreen){
 
 pseudoFullscreen=false;
-
 root.classList.remove("pseudo-fullscreen");
 
 }
 
 updateFullscreenButton();
-
 scheduleLayoutCheck();
 
 }
@@ -1822,6 +1690,16 @@ document.addEventListener(
 onFullscreenChange
 );
 
+document.addEventListener(
+"fullscreenerror",
+updateFullscreenButton
+);
+
+document.addEventListener(
+"webkitfullscreenerror",
+updateFullscreenButton
+);
+
 /* ======================================
    РЕЧЬ
 ====================================== */
@@ -1831,9 +1709,7 @@ function stopSpeech(){
 try{
 
 if("speechSynthesis" in window){
-
 window.speechSynthesis.cancel();
-
 }
 
 }catch(e){}
@@ -1845,7 +1721,6 @@ function speak(text,done){
 if(!sound||!("speechSynthesis" in window)){
 
 if(done)done();
-
 return;
 
 }
@@ -1881,9 +1756,7 @@ voice=>voice.lang.toLowerCase().startsWith("ru")
 );
 
 if(russian){
-
 message.voice=russian;
-
 }
 
 message.onend=finish;
@@ -1916,29 +1789,22 @@ window.webkitAudioContext;
 if(!AC)return;
 
 if(!audio||audio.state==="closed"){
-
 audio=new AC();
-
 }
 
 if(audio.state==="suspended"){
-
 audio.resume().catch(()=>{});
-
 }
 
 notes.forEach((frequency,i)=>{
 
 const oscillator=audio.createOscillator();
-
 const gain=audio.createGain();
 
 oscillator.type="sine";
-
 oscillator.frequency.value=frequency;
 
 oscillator.connect(gain);
-
 gain.connect(audio.destination);
 
 const time=audio.currentTime+i*.13;
@@ -1951,13 +1817,11 @@ time+.35
 );
 
 oscillator.start(time);
-
 oscillator.stop(time+.37);
 
 oscillator.onended=()=>{
 
 oscillator.disconnect();
-
 gain.disconnect();
 
 };
@@ -1975,9 +1839,7 @@ stopSpeech();
 if(audio){
 
 try{
-
 audio.close().catch(()=>{});
-
 }catch(e){}
 
 audio=null;
@@ -1987,7 +1849,7 @@ audio=null;
 }
 
 /* ======================================
-   ЗВЁЗДОЧКИ НА НЕБЕ
+   ЗВЁЗДОЧКИ
 ====================================== */
 
 function createStars(){
@@ -1997,12 +1859,9 @@ for(let i=0;i<27;i++){
 const star=document.createElement("div");
 
 star.className="star";
-
-star.textContent=
-Math.random()>.5?"✨":"⭐";
+star.textContent=Math.random()>.5?"✨":"⭐";
 
 star.style.left=Math.random()*96+"%";
-
 star.style.top=Math.random()*98+"%";
 
 star.style.fontSize=
@@ -2045,7 +1904,6 @@ particle.textContent=
 symbols[Math.floor(Math.random()*symbols.length)];
 
 particle.style.left=x+"px";
-
 particle.style.top=y+"px";
 
 particle.style.setProperty(
@@ -2064,9 +1922,7 @@ particle.style.fontSize=
 document.body.appendChild(particle);
 
 setTimeout(()=>{
-
 particle.remove();
-
 },1600);
 
 }
@@ -2101,9 +1957,7 @@ event.clientY,
 25
 );
 
-speak(
-"Добро пожаловать в волшебный замок!"
-);
+speak("Добро пожаловать в волшебный замок!");
 
 }
 
@@ -2127,7 +1981,6 @@ element.style.visibility="hidden";
 setTimeout(()=>{
 
 element.style.visibility="visible";
-
 element.disabled=false;
 
 },2200);
@@ -2160,14 +2013,13 @@ function toggleSound(){
 
 sound=!sound;
 
-saveSetting("fairySound",String(sound));
+saveSetting("fairySound",sound);
 
 updateSound();
 
 if(sound){
 
 melody();
-
 speak("Звук включён!");
 
 }else{
@@ -2184,13 +2036,9 @@ stopMenuAudio();
 
 function updateNight(){
 
-document.body.classList.toggle(
-"night",
-night
-);
+document.body.classList.toggle("night",night);
 
-document.getElementById("sun").textContent=
-night?"🌙":"🌞";
+$("sun").textContent=night?"🌙":"🌞";
 
 nightButton.textContent=night?"☀️":"🌙";
 
@@ -2216,20 +2064,18 @@ function toggleNight(){
 
 night=!night;
 
-saveSetting("fairyNight",String(night));
+saveSetting("fairyNight",night);
 
 updateNight();
 
 if(night){
 
 melody([784,659,523]);
-
 speak("Наступила волшебная ночь!");
 
 }else{
 
 melody([523,659,784]);
-
 speak("Доброе утро, солнышко!");
 
 }
@@ -2284,6 +2130,10 @@ embedded:true,
 
 fullscreen:isFullscreen(),
 
+fullscreenWanted:fullscreenWanted,
+
+nativeFullscreen:!!nativeFullscreenElement(),
+
 sound:sound,
 
 night:night,
@@ -2307,6 +2157,12 @@ location.protocol!=="file:"&&
 event.origin!==location.origin
 )return;
 
+if(
+location.protocol==="file:"&&
+event.origin!=="null"&&
+event.origin!==location.origin
+)return;
+
 const data=event.data;
 
 if(!data||typeof data!=="object")return;
@@ -2316,19 +2172,16 @@ switch(data.type){
 case "FAIRY_HOME":
 
 goHome();
-
 break;
 
 case "FAIRY_FULLSCREEN":
 
 toggleFullscreen();
-
 break;
 
 case "FAIRY_READY":
 
 sendSettingsToGame();
-
 break;
 
 case "FAIRY_SOUND":
@@ -2337,17 +2190,12 @@ if(typeof data.sound==="boolean"){
 
 sound=data.sound;
 
-saveSetting(
-"fairySound",
-String(sound)
-);
+saveSetting("fairySound",sound);
 
 updateSound();
 
 if(!sound){
-
-stopSpeech();
-
+stopMenuAudio();
 }
 
 }
@@ -2360,10 +2208,7 @@ if(typeof data.night==="boolean"){
 
 night=data.night;
 
-saveSetting(
-"fairyNight",
-String(night)
-);
+saveSetting("fairyNight",night);
 
 updateNight();
 
@@ -2386,23 +2231,17 @@ try{
 const targetURL=new URL(url,location.href);
 
 const menuURL=new URL(location.href);
-
 const indexURL=new URL("index.html",menuURL);
-
 const directoryURL=new URL("./",menuURL);
 
 const sameSite=
-
 targetURL.protocol===menuURL.protocol&&
-
 targetURL.host===menuURL.host;
 
 return sameSite&&(
 
 targetURL.pathname===menuURL.pathname||
-
 targetURL.pathname===indexURL.pathname||
-
 targetURL.pathname===directoryURL.pathname
 
 );
@@ -2416,7 +2255,7 @@ return false;
 }
 
 /* ======================================
-   ПОИСК КНОПКИ ДОМОЙ В ИГРЕ
+   ПОИСК КНОПКИ ДОМОЙ
 ====================================== */
 
 function elementVisible(element){
@@ -2434,21 +2273,13 @@ const style=view.getComputedStyle(element);
 return (
 
 rect.width>8&&
-
 rect.height>8&&
-
 rect.bottom>0&&
-
 rect.right>0&&
-
 rect.left<view.innerWidth&&
-
 rect.top<view.innerHeight&&
-
 style.display!=="none"&&
-
 style.visibility!=="hidden"&&
-
 Number(style.opacity)!==0
 
 );
@@ -2463,9 +2294,7 @@ return false;
 
 function findGameHome(doc){
 
-const elements=Array.from(
-
-doc.querySelectorAll(
+const elements=doc.querySelectorAll(
 
 [
 "[data-fairy-home]",
@@ -2482,8 +2311,6 @@ doc.querySelectorAll(
 '[role="button"]'
 ].join(",")
 
-)
-
 );
 
 for(const element of elements){
@@ -2491,9 +2318,7 @@ for(const element of elements){
 if(!elementVisible(element))continue;
 
 if(element.matches("[data-fairy-home]")){
-
 return element;
-
 }
 
 if(
@@ -2501,9 +2326,7 @@ element.tagName==="A"&&
 element.href&&
 isMenuURL(element.href)
 ){
-
 return element;
-
 }
 
 const text=(element.textContent||"").trim();
@@ -2511,7 +2334,6 @@ const text=(element.textContent||"").trim();
 const label=(
 
 (element.getAttribute("aria-label")||"")+" "+
-
 (element.getAttribute("title")||"")
 
 ).toLowerCase();
@@ -2521,23 +2343,14 @@ const id=(element.id||"").toLowerCase();
 if(
 
 id==="homebutton"||
-
 id==="homebtn"||
-
 id==="btnhome"||
-
 id==="backhome"||
-
 label.includes("домой")||
-
 label.includes("главное меню")||
-
 text==="🏠"||
-
 text==="🏡"||
-
 text==="Домой"||
-
 text==="🏠 Домой"
 
 ){
@@ -2553,7 +2366,7 @@ return null;
 }
 
 /* ======================================
-   ПОИСК ВЕРХНЕЙ ПАНЕЛИ ИГРЫ
+   ПОИСК ПАНЕЛИ ИГРЫ
 ====================================== */
 
 function findGameToolbar(doc,home){
@@ -2564,23 +2377,17 @@ const explicitSlot=doc.querySelector(
 
 if(explicitSlot){
 
-const slotStyle=
+const style=
 doc.defaultView.getComputedStyle(explicitSlot);
 
 if(
-
-slotStyle.display!=="none"&&
-
-slotStyle.visibility!=="hidden"
-
+style.display!=="none"&&
+style.visibility!=="hidden"
 ){
 
 return {
-
 element:explicitSlot,
-
 explicit:true
-
 };
 
 }
@@ -2630,9 +2437,7 @@ const knownPanels=doc.querySelectorAll(
 knownPanels.forEach(element=>{
 
 if(!candidates.includes(element)){
-
 candidates.push(element);
-
 }
 
 });
@@ -2648,33 +2453,21 @@ const view=doc.defaultView;
 const style=view.getComputedStyle(panel);
 
 const flex=
-
 style.display==="flex"||
-
 style.display==="inline-flex";
 
 if(!flex)continue;
-
 if(style.flexDirection!=="row")continue;
-
 if(style.direction==="rtl")continue;
-
 if(rect.top>100)continue;
-
 if(rect.bottom>180)continue;
-
 if(rect.width<view.innerWidth*.65)continue;
-
 if(rect.height<34||rect.height>125)continue;
-
 if(home&&!panel.contains(home))continue;
 
 return {
-
 element:panel,
-
 explicit:false
-
 };
 
 }
@@ -2684,7 +2477,7 @@ return null;
 }
 
 /* ======================================
-   КНОПКА ПОЛНОГО ЭКРАНА ВНУТРИ ИГРЫ
+   ВСТРОЕННАЯ КНОПКА ПОЛНОГО ЭКРАНА
 ====================================== */
 
 function createEmbeddedFullscreenButton(doc){
@@ -2703,99 +2496,48 @@ button.setAttribute(
 button.innerHTML=fullscreenButton.innerHTML;
 
 button.style.cssText=`
-
 box-sizing:border-box!important;
-
 display:inline-flex!important;
-
 position:relative!important;
-
 top:auto!important;
-
 left:auto!important;
-
 right:auto!important;
-
 bottom:auto!important;
-
 align-items:center!important;
-
 justify-content:center!important;
-
 width:42px!important;
-
 height:42px!important;
-
 min-width:42px!important;
-
 max-width:42px!important;
-
 min-height:42px!important;
-
 max-height:42px!important;
-
 flex:0 0 42px!important;
-
 align-self:center!important;
-
 padding:0!important;
-
 margin:0 0 0 4px!important;
-
 border-radius:50%!important;
-
 border:2px solid white!important;
-
-background:linear-gradient(
-145deg,
-#ffffff,
-#f4eaff
-)!important;
-
-color:#7650b4!important;
-
-box-shadow:
-0 3px 0 #c6a8e4,
-0 5px 10px #7456a533!important;
-
 cursor:pointer!important;
-
 line-height:1!important;
-
 z-index:2!important;
-
 touch-action:manipulation!important;
-
 user-select:none!important;
-
 -webkit-user-select:none!important;
-
 -webkit-tap-highlight-color:transparent!important;
-
 `;
 
 button.querySelectorAll("svg").forEach(svg=>{
 
 svg.style.cssText=`
-
 width:23px!important;
-
 height:23px!important;
-
 min-width:23px!important;
-
 fill:none!important;
-
 stroke:currentColor!important;
-
 stroke-width:2.6!important;
-
 stroke-linecap:round!important;
-
 stroke-linejoin:round!important;
-
 pointer-events:none!important;
-
 `;
 
 });
@@ -2803,7 +2545,6 @@ pointer-events:none!important;
 button.addEventListener("click",event=>{
 
 event.preventDefault();
-
 event.stopPropagation();
 
 toggleFullscreen();
@@ -2821,15 +2562,11 @@ button.style.setProperty(
 });
 
 function release(){
-
 button.style.removeProperty("transform");
-
 }
 
 button.addEventListener("pointerup",release);
-
 button.addEventListener("pointercancel",release);
-
 button.addEventListener("pointerleave",release);
 
 return button;
@@ -2837,7 +2574,7 @@ return button;
 }
 
 /* ======================================
-   ПРОВЕРКА НА НАЛОЖЕНИЕ КНОПОК
+   ПРОВЕРКА НАЛОЖЕНИЯ
 ====================================== */
 
 function rectanglesOverlap(a,b){
@@ -2845,11 +2582,8 @@ function rectanglesOverlap(a,b){
 return (
 
 a.left<b.right-2&&
-
 a.right>b.left+2&&
-
 a.top<b.bottom-2&&
-
 a.bottom>b.top+2
 
 );
@@ -2859,53 +2593,37 @@ a.bottom>b.top+2
 function embeddedButtonFits(button,panel){
 
 if(!button||!button.isConnected)return false;
-
 if(!elementVisible(button))return false;
 
 const doc=button.ownerDocument;
-
 const view=doc.defaultView;
-
 const rect=button.getBoundingClientRect();
 
 const panelRect=panel.getBoundingClientRect();
 
 if(rect.left<0)return false;
-
 if(rect.right>view.innerWidth+1)return false;
-
 if(rect.top<0)return false;
-
 if(rect.bottom>view.innerHeight)return false;
-
 if(rect.top>120)return false;
-
 if(rect.left<view.innerWidth*.5)return false;
 
 if(panel.scrollWidth>panel.clientWidth+2){
-
 return false;
-
 }
 
 if(rect.bottom>panelRect.bottom+5)return false;
-
 if(rect.top<panelRect.top-5)return false;
 
 const interactive=doc.querySelectorAll(
-
 'button,a[href],input,select,[role="button"]'
-
 );
 
 for(const item of interactive){
 
 if(item===button)continue;
-
 if(item.contains(button))continue;
-
 if(button.contains(item))continue;
-
 if(!elementVisible(item))continue;
 
 const other=item.getBoundingClientRect();
@@ -2913,9 +2631,7 @@ const other=item.getBoundingClientRect();
 if(other.top>rect.bottom)continue;
 
 if(rectanglesOverlap(rect,other)){
-
 return false;
-
 }
 
 }
@@ -2925,27 +2641,18 @@ return true;
 }
 
 /* ======================================
-   РЕЗЕРВНЫЙ РЕЖИМ
-
-   Не закрывает игровое поле кнопками.
+   ОЧИСТКА НАБЛЮДАТЕЛЕЙ
 ====================================== */
 
-function useFallbackControls(hasHome=false){
+function clearGameObservers(){
 
-if(!gameFrame)return;
+clearTimeout(layoutTimer);
 
-if(embeddedFullscreenButton){
-
-embeddedFullscreenButton.remove();
-
-embeddedFullscreenButton=null;
-
-}
+layoutTimer=null;
 
 if(gameResizeObserver){
 
 gameResizeObserver.disconnect();
-
 gameResizeObserver=null;
 
 }
@@ -2953,15 +2660,35 @@ gameResizeObserver=null;
 if(gameMutationObserver){
 
 gameMutationObserver.disconnect();
-
 gameMutationObserver=null;
 
 }
 
+if(embeddedFullscreenButton){
+
+try{
+embeddedFullscreenButton.remove();
+}catch(e){}
+
+embeddedFullscreenButton=null;
+
+}
+
+}
+
+/* ======================================
+   РЕЗЕРВНЫЙ РЕЖИМ
+====================================== */
+
+function useFallbackControls(hasHome=false){
+
+if(!gameFrame)return;
+
+clearGameObservers();
+
 gameShell.classList.add("fallback");
 
 fullscreenButton.hidden=false;
-
 homeButton.hidden=hasHome;
 
 updateFullscreenButton();
@@ -2983,7 +2710,6 @@ const doc=frame.contentDocument;
 if(!doc||!doc.body){
 
 useFallbackControls(false);
-
 return;
 
 }
@@ -2992,13 +2718,9 @@ const home=findGameHome(doc);
 
 const toolbar=findGameToolbar(doc,home);
 
-/* Если у игры нет собственного выхода,
-   оставляем доступную кнопку «Домой». */
-
 if(!home||!toolbar){
 
 useFallbackControls(!!home);
-
 return;
 
 }
@@ -3021,25 +2743,19 @@ const newHeight=panel.getBoundingClientRect().height;
 
 const fits=embeddedButtonFits(button,panel);
 
-/* Если панель перенеслась на вторую строку
-   или кнопки не помещаются — отменяем вставку. */
-
 if(
 
 !fits||
-
 (!toolbar.explicit&&newHeight>oldHeight+12)
 
 ){
 
 useFallbackControls(!!home);
-
 return;
 
 }
 
 fullscreenButton.hidden=true;
-
 homeButton.hidden=true;
 
 if("ResizeObserver" in window){
@@ -3063,7 +2779,6 @@ if(!embeddedFullscreenButton)return;
 if(!embeddedFullscreenButton.isConnected){
 
 useFallbackControls(!!findGameHome(doc));
-
 return;
 
 }
@@ -3073,9 +2788,7 @@ scheduleLayoutCheck();
 });
 
 gameMutationObserver.observe(panel,{
-
 childList:true
-
 });
 
 }
@@ -3095,7 +2808,6 @@ clearTimeout(layoutTimer);
 layoutTimer=setTimeout(()=>{
 
 if(!gameFrame)return;
-
 if(!embeddedFullscreenButton)return;
 
 try{
@@ -3109,17 +2821,13 @@ const doc=gameFrame.contentDocument;
 if(
 
 !panel||
-
 !button.isConnected||
-
 !embeddedButtonFits(button,panel)
 
 ){
 
 useFallbackControls(
-
 doc?!!findGameHome(doc):false
-
 );
 
 }
@@ -3156,24 +2864,15 @@ const doc=frame.contentDocument;
 
 if(!doc)return;
 
-doc.addEventListener(
-
-"click",
-
-event=>{
+doc.addEventListener("click",event=>{
 
 if(frame!==gameFrame)return;
 
 if(
-
 event.ctrlKey||
-
 event.metaKey||
-
 event.shiftKey||
-
 event.altKey
-
 )return;
 
 const target=event.target;
@@ -3185,67 +2884,50 @@ const link=target.closest("a[href]");
 if(link&&isMenuURL(link.href)){
 
 event.preventDefault();
-
 event.stopImmediatePropagation();
 
 goHome();
-
 return;
 
 }
 
 const homeControl=target.closest(
-
 "[data-fairy-home]"
-
 );
 
 if(homeControl){
 
 event.preventDefault();
-
 event.stopImmediatePropagation();
 
 goHome();
 
 }
 
-},
-
-true
-
-);
-
-/* Поддержка Escape внутри игры */
+},true);
 
 doc.addEventListener("keydown",event=>{
 
 if(frame!==gameFrame)return;
-
 if(event.key!=="Escape")return;
-
 if(event.defaultPrevented)return;
 
 if(pseudoFullscreen){
 
-disablePseudoFullscreen();
-
+leaveFullscreen();
 return;
 
 }
 
 if(!nativeFullscreenElement()){
-
 goHome();
-
 }
 
 });
 
 }catch(e){
 
-/* Некоторые браузеры ограничивают
-   доступ к локальным HTML-файлам. */
+// Браузер ограничил доступ к документу игры.
 
 }
 
@@ -3258,9 +2940,7 @@ goHome();
 function findCard(filename){
 
 return cards.find(card=>
-
 card.getAttribute("href")===filename
-
 );
 
 }
@@ -3272,44 +2952,7 @@ openingGeneration++;
 clearTimeout(openingTimeout);
 
 openingTimeout=null;
-
 opening=false;
-
-}
-
-function clearGameObservers(){
-
-clearTimeout(layoutTimer);
-
-layoutTimer=null;
-
-if(gameResizeObserver){
-
-gameResizeObserver.disconnect();
-
-gameResizeObserver=null;
-
-}
-
-if(gameMutationObserver){
-
-gameMutationObserver.disconnect();
-
-gameMutationObserver=null;
-
-}
-
-if(embeddedFullscreenButton){
-
-try{
-
-embeddedFullscreenButton.remove();
-
-}catch(e){}
-
-embeddedFullscreenButton=null;
-
-}
 
 }
 
@@ -3318,7 +2961,6 @@ function openGame(card,addHistory=true){
 if(!card||gameFrame)return;
 
 cancelOpening();
-
 clearGameObservers();
 
 activeCard=card;
@@ -3340,33 +2982,29 @@ loadingIcon.textContent=icon;
 document.title=label+" — Мой волшебный мир";
 
 gameLoading.hidden=false;
-
 menuScreen.hidden=true;
-
 gameShell.hidden=false;
 
 gameShell.classList.remove("fallback");
 
 fullscreenButton.hidden=true;
-
 homeButton.hidden=true;
 
 root.classList.add("game-open");
 
 document.querySelectorAll(".particle").forEach(
-
 particle=>particle.remove()
-
 );
+
+// Полный экран здесь не отключается.
+// Основная страница остаётся загруженной.
 
 if(addHistory){
 
 try{
 
 history.pushState({
-
 fairyGame:filename
-
 },"",location.href);
 
 }catch(e){}
@@ -3378,11 +3016,9 @@ const frame=document.createElement("iframe");
 gameFrame=frame;
 
 frame.id="gameFrame";
-
 frame.title=label;
 
 frame.setAttribute("allow","autoplay");
-
 frame.setAttribute("loading","eager");
 
 frame.addEventListener("load",()=>{
@@ -3393,9 +3029,6 @@ clearTimeout(loadingTimeout);
 
 clearGameObservers();
 
-/* Если игра открыла index.html внутри себя,
-   возвращаемся в уже работающее меню. */
-
 try{
 
 const currentURL=frame.contentWindow.location.href;
@@ -3403,15 +3036,11 @@ const currentURL=frame.contentWindow.location.href;
 if(isMenuURL(currentURL)){
 
 goHome();
-
 return;
 
 }
 
 }catch(e){}
-
-/* Убираем временный резервный режим,
-   чтобы проверить игру на полной ширине. */
 
 gameShell.classList.remove("fallback");
 
@@ -3432,9 +3061,7 @@ sendSettingsToGame();
 try{
 
 frame.focus({
-
 preventScroll:true
-
 });
 
 }catch(e){}
@@ -3464,9 +3091,7 @@ showNotice(
 try{
 
 loadingHome.focus({
-
 preventScroll:true
-
 });
 
 }catch(e){}
@@ -3475,6 +3100,7 @@ preventScroll:true
 
 /* ======================================
    ЗАКРЫТИЕ ИГРЫ
+   БЕЗ ОТКЛЮЧЕНИЯ ПОЛНОГО ЭКРАНА
 ====================================== */
 
 function closeGame(){
@@ -3490,9 +3116,7 @@ clearGameObservers();
 const oldFrame=gameFrame;
 
 postToGame({
-
 type:"FAIRY_CLOSE"
-
 });
 
 gameFrame=null;
@@ -3502,9 +3126,7 @@ try{
 const gameWindow=oldFrame.contentWindow;
 
 if(gameWindow.speechSynthesis){
-
 gameWindow.speechSynthesis.cancel();
-
 }
 
 const doc=oldFrame.contentDocument;
@@ -3512,13 +3134,7 @@ const doc=oldFrame.contentDocument;
 if(doc){
 
 doc.querySelectorAll("audio,video").forEach(
-
-item=>{
-
-item.pause();
-
-}
-
+item=>item.pause()
 );
 
 }
@@ -3532,7 +3148,6 @@ oldFrame.remove();
 gameContent.replaceChildren();
 
 gameShell.hidden=true;
-
 gameLoading.hidden=false;
 
 gameShell.classList.remove("fallback");
@@ -3540,7 +3155,6 @@ gameShell.classList.remove("fallback");
 menuScreen.hidden=false;
 
 fullscreenButton.hidden=false;
-
 homeButton.hidden=false;
 
 root.classList.remove("game-open");
@@ -3552,6 +3166,9 @@ const previousCard=activeCard;
 activeCard=null;
 
 const scrollToRestore=savedScroll;
+
+// Не вызываем exitFullscreen.
+// Не удаляем fairyFullscreen.
 
 updateFullscreenButton();
 
@@ -3566,9 +3183,7 @@ if(previousCard){
 try{
 
 previousCard.focus({
-
 preventScroll:true
-
 });
 
 }catch(e){}
@@ -3590,9 +3205,7 @@ function goHome(){
 if(!gameFrame)return;
 
 const hasGameHistory=!!(
-
 history.state&&history.state.fairyGame
-
 );
 
 closeGame();
@@ -3620,13 +3233,9 @@ historyGoingBack=false;
 try{
 
 history.replaceState(
-
 {fairyMenu:true},
-
 "",
-
 location.href
-
 );
 
 }catch(error){}
@@ -3637,18 +3246,12 @@ location.href
 
 }
 
-homeButton.addEventListener(
-"click",
-goHome
-);
+homeButton.addEventListener("click",goHome);
 
-loadingHome.addEventListener(
-"click",
-goHome
-);
+loadingHome.addEventListener("click",goHome);
 
 /* ======================================
-   КНОПКА НАЗАД БРАУЗЕРА
+   НАЗАД И ВПЕРЁД В БРАУЗЕРЕ
 ====================================== */
 
 window.addEventListener("popstate",event=>{
@@ -3668,21 +3271,14 @@ const card=findCard(state.fairyGame);
 if(!card){
 
 closeGame();
-
 return;
 
 }
 
-if(gameFrame&&activeCard===card){
-
-return;
-
-}
+if(gameFrame&&activeCard===card)return;
 
 if(gameFrame){
-
 closeGame();
-
 }
 
 openGame(card,false);
@@ -3696,7 +3292,11 @@ closeGame();
 });
 
 /* ======================================
-   НАЖАТИЯ НА КАРТОЧКИ ИГР
+   КАРТОЧКИ ИГР
+
+   ГЛАВНОЕ ИСПРАВЛЕНИЕ:
+   ВОССТАНОВЛЕНИЕ ПОЛНОГО ЭКРАНА
+   СРАЗУ В МОМЕНТ НАЖАТИЯ
 ====================================== */
 
 cards.forEach(card=>{
@@ -3706,13 +3306,9 @@ card.addEventListener("click",event=>{
 if(
 
 event.ctrlKey||
-
 event.metaKey||
-
 event.shiftKey||
-
 event.altKey||
-
 event.button!==0
 
 )return;
@@ -3720,6 +3316,11 @@ event.button!==0
 event.preventDefault();
 
 if(opening||gameFrame||historyGoingBack)return;
+
+// Восстанавливаем полный экран ДО озвучки.
+// Не помещать этот вызов в setTimeout.
+
+restoreFullscreen();
 
 opening=true;
 
@@ -3732,11 +3333,8 @@ const rect=card.getBoundingClientRect();
 magic(
 
 rect.left+rect.width/2,
-
 rect.top+rect.height/2,
-
 ["✨","💖","⭐","🦋"],
-
 12
 
 );
@@ -3748,13 +3346,9 @@ let finished=false;
 function start(){
 
 if(
-
 finished||
-
 generation!==openingGeneration||
-
 gameFrame
-
 )return;
 
 finished=true;
@@ -3767,45 +3361,24 @@ openGame(card);
 
 if(sound&&"speechSynthesis" in window){
 
-openingTimeout=setTimeout(
-
-start,
-
-2400
-
-);
+openingTimeout=setTimeout(start,2400);
 
 speak(name,()=>{
 
 if(
-
 finished||
-
 generation!==openingGeneration
-
 )return;
 
 clearTimeout(openingTimeout);
 
-openingTimeout=setTimeout(
-
-start,
-
-100
-
-);
+openingTimeout=setTimeout(start,100);
 
 });
 
 }else{
 
-openingTimeout=setTimeout(
-
-start,
-
-250
-
-);
+openingTimeout=setTimeout(start,250);
 
 }
 
@@ -3823,8 +3396,7 @@ if(event.key!=="Escape")return;
 
 if(pseudoFullscreen){
 
-disablePseudoFullscreen();
-
+leaveFullscreen();
 return;
 
 }
@@ -3838,19 +3410,16 @@ goHome();
 });
 
 /* ======================================
-   СОСТОЯНИЕ СТРАНИЦЫ
+   ВОЗВРАЩЕНИЕ НА СТРАНИЦУ
 ====================================== */
 
 window.addEventListener("pageshow",()=>{
 
 if(!gameFrame){
-
 cancelOpening();
-
 }
 
 updateFullscreenButton();
-
 scheduleLayoutCheck();
 
 });
@@ -3858,62 +3427,76 @@ scheduleLayoutCheck();
 window.addEventListener("pagehide",()=>{
 
 cancelOpening();
-
 stopMenuAudio();
+
+// Сохранённое предпочтение не сбрасываем.
 
 });
 
-document.addEventListener(
-
-"visibilitychange",
-
-()=>{
+document.addEventListener("visibilitychange",()=>{
 
 if(document.hidden){
 
 stopSpeech();
+
+}else{
+
+updateFullscreenButton();
+scheduleLayoutCheck();
 
 }
 
 postToGame({
 
 type:"FAIRY_VISIBILITY",
-
 hidden:document.hidden
 
 });
 
-}
-
-);
+});
 
 /* ======================================
-   ЗАПУСК
+   ЗАПУСК САЙТА
 ====================================== */
+
+// Восстановление всех трёх настроек.
 
 sound=loadSetting("fairySound")!=="false";
 
 night=loadSetting("fairyNight")==="true";
 
+fullscreenWanted=
+loadSetting("fairyFullscreen")==="true";
+
 updateSound();
-
 updateNight();
-
 updateFullscreenButton();
 
 createStars();
 
-/* Если старая игра открыла главную
-   страницу внутри игрового окна. */
+// Если нет поддержки настоящего полного экрана,
+// восстанавливаем резервный режим окна.
+
+if(
+
+fullscreenWanted&&
+!root.requestFullscreen&&
+!root.webkitRequestFullscreen
+
+){
+
+enablePseudoFullscreen(false);
+
+}
+
+// Защита от открытия меню внутри самого меню.
 
 if(window.parent!==window){
 
 try{
 
 window.parent.postMessage({
-
 type:"FAIRY_HOME"
-
 },gameTargetOrigin());
 
 }catch(e){}
@@ -3921,7 +3504,6 @@ type:"FAIRY_HOME"
 }else{
 
 const initialGame=
-
 history.state&&history.state.fairyGame;
 
 if(initialGame){
@@ -3936,11 +3518,11 @@ openGame(card,false);
 
 try{
 
-history.replaceState({
-
-fairyMenu:true
-
-},"",location.href);
+history.replaceState(
+{fairyMenu:true},
+"",
+location.href
+);
 
 }catch(e){}
 
@@ -3950,17 +3532,18 @@ fairyMenu:true
 
 try{
 
-history.replaceState({
-
-fairyMenu:true
-
-},"",location.href);
+history.replaceState(
+{fairyMenu:true},
+"",
+location.href
+);
 
 }catch(e){}
 
 }
 
 }
+
 </script>
 
 </body>
