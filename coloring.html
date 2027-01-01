@@ -1,1 +1,1126 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Волшебная раскраска</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(
+    160deg,
+    #bceaff,
+    #e5e1ff,
+    #ffd5eb
+  );
+  color: #795594;
+  padding: 12px;
+  padding-bottom: 30px;
+  user-select: none;
+}
+
+button, a {
+  touch-action: manipulation;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.game {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+h1 {
+  font-size: clamp(19px, 5vw, 30px);
+  margin: 8px 0;
+  color: #9553aa;
+  text-shadow: 0 2px 2px white;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 20px;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  font-size: 29px;
+  box-shadow: 0 5px 0 #d5bce9;
+}
+
+.icon:active,
+.picture:active,
+.action:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.pictures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin: 17px 0 12px;
+}
+
+.picture {
+  width: 58px;
+  height: 58px;
+  border-radius: 20px;
+  background: white;
+  font-size: 32px;
+  box-shadow: 0 4px 0 #d7c6ef;
+  border: 3px solid transparent;
+}
+
+.picture.selected {
+  background: #fff0f8;
+  border-color: #ff76b3;
+  transform: scale(1.09);
+}
+
+.paper {
+  position: relative;
+  background: white;
+  border-radius: 32px;
+  border: 6px solid #ffffff;
+  box-shadow:
+    0 8px 0 #d8c5ee,
+    0 12px 25px #9165ae30;
+  overflow: hidden;
+  margin: 12px auto 18px;
+  max-width: 480px;
+}
+
+#drawing {
+  width: 100%;
+  display: block;
+  max-height: 47vh;
+  max-height: 47dvh;
+}
+
+#drawing [data-part] {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.message {
+  font-size: 19px;
+  min-height: 28px;
+  font-weight: bold;
+  margin: 12px 0;
+  color: #8c529f;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  padding: 14px;
+  background: #ffffffa8;
+  border-radius: 28px;
+  max-width: 480px;
+  margin: auto;
+}
+
+.color {
+  aspect-ratio: 1;
+  width: 100%;
+  border: 4px solid white;
+  border-radius: 50%;
+  box-shadow: 0 4px 5px #836aa644;
+  position: relative;
+}
+
+.color.active {
+  outline: 4px solid #9151cd;
+  transform: scale(1.09);
+}
+
+.color.active::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-shadow: 0 1px 4px #333;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.action {
+  flex: 1;
+  max-width: 145px;
+  padding: 12px 5px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 #d1b6e7;
+  color: #85519e;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.action span {
+  display: block;
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  font-size: 25px;
+  animation: magic 850ms ease-out forwards;
+}
+
+@keyframes magic {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(.5);
+  }
+  to {
+    opacity: 0;
+    transform:
+      translate(var(--x), var(--y))
+      rotate(120deg)
+      scale(1.4);
+  }
+}
+
+.footer {
+  font-size: 17px;
+  color: #945788;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+@media (max-width: 370px) {
+  .picture {
+    width: 52px;
+    height: 52px;
+    font-size: 27px;
+  }
+
+  .palette {
+    gap: 9px;
+    padding: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+<header>
+  <a class="icon" href="index.html"
+     aria-label="Домой">🏠</a>
+
+  <h1>🎨 Раскраска</h1>
+
+  <button class="icon" id="sound"
+          aria-label="Звук">🔊</button>
+</header>
+
+<div class="pictures" id="pictures"></div>
+
+<div class="paper">
+  <svg id="drawing"
+       xmlns="http://www.w3.org/2000/svg"
+       viewBox="0 0 400 400">
+  </svg>
+</div>
+
+<div class="message" id="message">
+  Выбери любимый цвет! 🩷
+</div>
+
+<div class="palette" id="palette"></div>
+
+<div class="actions">
+
+  <button class="action" id="undo">
+    <span>↩️</span>
+    Назад
+  </button>
+
+  <button class="action" id="reset">
+    <span>🧽</span>
+    Сначала
+  </button>
+
+  <button class="action" id="save">
+    <span>💾</span>
+    Сохранить
+  </button>
+
+</div>
+
+<div class="footer">
+  Папа тебя очень любит! 🩷
+</div>
+
+</main>
+
+<script>
+const drawing = document.getElementById("drawing");
+const palette = document.getElementById("palette");
+const pictures = document.getElementById("pictures");
+const message = document.getElementById("message");
+const soundButton = document.getElementById("sound");
+
+const colors = [
+  ["#ff82bc", "Розовый"],
+  ["#65baff", "Голубой"],
+  ["#355cff", "Синий"],
+  ["#bb80ff", "Фиолетовый"],
+  ["#ff5252", "Красный"],
+  ["#ff9d35", "Оранжевый"],
+  ["#ffdf32", "Жёлтый"],
+  ["#64dd89", "Зелёный"],
+  ["#42e3d6", "Бирюзовый"],
+  ["#bd8359", "Коричневый"],
+  ["#ffc9a7", "Персиковый"],
+  ["#ffffff", "Белый"]
+];
+
+const praise = [
+  "Умничка моя!",
+  "Как красиво!",
+  "Моя маленькая художница!",
+  "Папа тебя очень любит!",
+  "Какая ты молодец!",
+  "Вот это красота!",
+  "Моя маленькая принцесса!",
+  "У тебя всё получается!",
+  "Папа тобой гордится!",
+  "Ты моё солнышко!",
+  "Волшебная красота!",
+  "Какой красивый цвет!",
+  "Папина радость!",
+  "Ты моя любимая девочка!"
+];
+
+let currentColor = colors[0][0];
+let currentPicture = 0;
+let soundEnabled = true;
+let lastSpeech = -Infinity;
+let history = [];
+let saved = {};
+let partNumber = 0;
+
+try {
+  saved = JSON.parse(
+    localStorage.getItem("magicColoringV1")
+  ) || {};
+} catch (e) {}
+
+function remember() {
+  try {
+    localStorage.setItem(
+      "magicColoringV1",
+      JSON.stringify(saved)
+    );
+  } catch (e) {}
+}
+
+function speak(text, force = false) {
+  if (!soundEnabled ||
+      !("speechSynthesis" in window)) return;
+
+  const now = Date.now();
+
+  if (!force && now - lastSpeech < 3000) return;
+
+  lastSpeech = now;
+
+  try {
+    speechSynthesis.cancel();
+
+    const voiceMessage =
+      new SpeechSynthesisUtterance(text);
+
+    voiceMessage.lang = "ru-RU";
+    voiceMessage.rate = 0.88;
+    voiceMessage.pitch = 0.88;
+    voiceMessage.volume = 1;
+
+    const voices = speechSynthesis.getVoices()
+      .filter(v => /^ru/i.test(v.lang));
+
+    const male = voices.find(v =>
+      /Pavel|Dmitry|Yuri|Maxim|Павел|Максим|Дмитрий|\bmale\b/i
+      .test(v.name)
+    );
+
+    if (male || voices.length) {
+      voiceMessage.voice = male || voices[0];
+    }
+
+    speechSynthesis.speak(voiceMessage);
+  } catch (e) {}
+}
+
+soundButton.onclick = () => {
+  soundEnabled = !soundEnabled;
+
+  soundButton.textContent =
+    soundEnabled ? "🔊" : "🔇";
+
+  if (soundEnabled) {
+    speak("Давай рисовать!", true);
+  } else if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+};
+
+function sparks(x, y) {
+  const symbols = ["⭐","✨","💖","🌟","🩷"];
+
+  for (let i = 0; i < 8; i++) {
+    const star = document.createElement("span");
+
+    star.className = "sparkle";
+
+    star.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    star.style.left = x + "px";
+    star.style.top = y + "px";
+
+    star.style.setProperty(
+      "--x",
+      (Math.random() * 150 - 75) + "px"
+    );
+
+    star.style.setProperty(
+      "--y",
+      (-25 - Math.random() * 110) + "px"
+    );
+
+    document.body.appendChild(star);
+
+    setTimeout(() => star.remove(), 900);
+  }
+}
+
+function part(shape) {
+  const id = partNumber++;
+
+  const fill =
+    saved[currentPicture]?.[id] || "#ffffff";
+
+  return `<${shape}
+    data-part="${id}"
+    fill="${fill}"
+    stroke="#665078"
+    stroke-width="5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />`;
+}
+
+function circle(x, y, r) {
+  return part(
+    `circle cx="${x}" cy="${y}" r="${r}"`
+  );
+}
+
+function ellipse(x, y, rx, ry, angle = 0) {
+  return part(
+    `ellipse cx="${x}" cy="${y}"
+    rx="${rx}" ry="${ry}"
+    transform="rotate(${angle} ${x} ${y})"`
+  );
+}
+
+function path(d) {
+  return part(`path d="${d}"`);
+}
+
+function rect(x, y, w, h, r = 8) {
+  return part(
+    `rect x="${x}" y="${y}"
+    width="${w}" height="${h}" rx="${r}"`
+  );
+}
+
+function line(d) {
+  return `<path d="${d}"
+    fill="none"
+    stroke="#665078"
+    stroke-width="5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    pointer-events="none"/>`;
+}
+
+function eye(x, y, r = 10) {
+  return `
+    <g pointer-events="none">
+      <circle cx="${x}" cy="${y}"
+        r="${r}" fill="#493657"/>
+      <circle cx="${x-3}" cy="${y-4}"
+        r="${r*.34}" fill="white"/>
+    </g>`;
+}
+
+function heart(x, y, size) {
+  return part(
+    `path transform="translate(${x} ${y})
+    scale(${size})"
+    vector-effect="non-scaling-stroke"
+    d="M0 25
+    C-12 12 -35 0 -30 -18
+    C-26 -32 -8 -32 0 -20
+    C8 -32 26 -32 30 -18
+    C35 0 12 12 0 25Z"`
+  );
+}
+
+function star(x, y, r) {
+  const points = [];
+
+  for (let i = 0; i < 10; i++) {
+    const angle = i * Math.PI / 5 - Math.PI / 2;
+    const radius = i % 2 ? r * .5 : r;
+
+    points.push(
+      (x + Math.cos(angle) * radius) + "," +
+      (y + Math.sin(angle) * radius)
+    );
+  }
+
+  return part(
+    `polygon points="${points.join(" ")}"`
+  );
+}
+
+/* СОБАЧКА */
+
+function dog() {
+  return `
+    ${heart(55,55,.85)}
+    ${star(345,55,30)}
+
+    ${path(`M265 260
+      Q335 275 340 215
+      Q380 260 330 300
+      Q290 320 260 295Z`)}
+
+    ${ellipse(200,283,94,82)}
+    ${ellipse(200,300,53,57)}
+
+    ${ellipse(125,344,48,30)}
+    ${ellipse(275,344,48,30)}
+
+    ${ellipse(88,145,53,89,23)}
+    ${ellipse(312,145,53,89,-23)}
+
+    ${ellipse(200,158,120,110)}
+
+    ${ellipse(146,135,42,49,-15)}
+
+    ${eye(150,143,14)}
+    ${eye(250,143,14)}
+
+    ${ellipse(200,202,66,45)}
+
+    ${path(`M170 206
+      Q200 235 230 206
+      L224 242
+      Q200 270 176 242Z`)}
+
+    ${path(`M175 183
+      Q200 168 225 183
+      Q225 205 200 211
+      Q175 205 175 183Z`)}
+
+    ${line("M200 210 L200 226")}
+
+    ${rect(125,250,150,32,15)}
+    ${heart(200,289,.76)}
+  `;
+}
+
+/* ЛОШАДКА */
+
+function horse() {
+  return `
+    ${star(60,55,30)}
+    ${heart(340,55,.9)}
+
+    ${path(`M210 175
+      Q330 155 325 320
+      Q310 367 260 354
+      L208 286Z`)}
+
+    ${path(`M245 168
+      Q355 165 350 245
+      Q338 225 310 240
+      Q360 275 332 335
+      Q310 305 280 310
+      L232 213Z`)}
+
+    ${path(`M112 115
+      Q68 63 105 30
+      Q152 40 157 105Z`)}
+
+    ${path(`M225 100
+      Q250 27 286 33
+      Q310 80 270 133Z`)}
+
+    ${path(`M115 100
+      Q178 52 250 105
+      Q290 140 265 230
+      Q247 314 172 315
+      Q85 310 88 239
+      Q72 150 115 100Z`)}
+
+    ${path(`M110 105
+      Q160 45 247 80
+      Q297 100 288 160
+      Q245 135 224 150
+      Q200 110 175 140
+      Q145 115 110 145Z`)}
+
+    ${ellipse(177,264,97,58)}
+
+    ${eye(132,180,14)}
+    ${eye(228,180,14)}
+
+    ${ellipse(134,254,12,16)}
+    ${ellipse(220,254,12,16)}
+
+    ${line("M146 284 Q176 305 208 284")}
+
+    ${heart(182,171,.61)}
+    ${heart(75,343,.85)}
+    ${star(175,357,24)}
+  `;
+}
+
+/* ПРИНЦЕССА */
+
+function princess() {
+  return `
+    ${star(56,72,30)}
+    ${star(348,96,31)}
+    ${heart(55,205,.85)}
+    ${heart(345,211,.85)}
+
+    ${path(`M114 137
+      Q96 46 200 49
+      Q310 45 286 145
+      L305 246
+      Q260 272 200 230
+      Q135 270 94 244Z`)}
+
+    ${ellipse(200,144,78,76)}
+
+    ${path(`M123 132
+      Q109 64 200 65
+      Q285 63 278 138
+      Q229 131 203 101
+      Q180 131 123 132Z`)}
+
+    ${path(`M142 83
+      L128 24
+      L171 52
+      L200 12
+      L229 52
+      L272 24
+      L258 83Z`)}
+
+    ${circle(200,55,13)}
+
+    ${eye(167,146,11)}
+    ${eye(233,146,11)}
+
+    ${ellipse(147,171,15,10)}
+    ${ellipse(253,171,15,10)}
+
+    ${line("M177 175 Q200 199 223 175")}
+
+    ${path(`M155 217
+      Q115 208 86 265
+      Q78 286 99 298
+      Q125 286 152 251Z`)}
+
+    ${path(`M245 217
+      Q285 208 314 265
+      Q322 286 301 298
+      Q275 286 248 251Z`)}
+
+    ${path(`M153 213
+      Q200 228 247 213
+      L257 273
+      L143 273Z`)}
+
+    ${path(`M144 264
+      Q84 302 53 362
+      Q200 400 347 362
+      Q316 302 256 264Z`)}
+
+    ${path(`M166 266
+      Q143 329 126 376
+      Q200 389 274 376
+      Q257 329 234 266Z`)}
+
+    ${rect(140,252,120,28,12)}
+    ${heart(200,251,.79)}
+    ${heart(200,329,.91)}
+    ${star(104,337,19)}
+    ${star(296,337,19)}
+  `;
+}
+
+/* ЗАМОК */
+
+function castle() {
+  return `
+    ${circle(58,57,32)}
+
+    ${path(`M280 71
+      Q270 43 300 42
+      Q320 15 344 43
+      Q382 42 374 72Z`)}
+
+    ${line("M200 19 L200 100")}
+
+    ${path(`M200 20
+      L264 39
+      L200 59Z`)}
+
+    ${rect(128,130,144,215,4)}
+
+    ${path(`M115 146
+      L200 63
+      L285 146Z`)}
+
+    ${rect(42,188,101,168,5)}
+    ${rect(257,188,101,168,5)}
+
+    ${path("M28 192 L92 106 L156 192Z")}
+    ${path("M244 192 L308 106 L372 192Z")}
+
+    ${rect(65,211,54,65,24)}
+    ${rect(281,211,54,65,24)}
+
+    ${rect(172,159,56,66,25)}
+
+    ${path(`M106 355
+      L106 255
+      L137 255
+      L137 274
+      L172 274
+      L172 255
+      L228 255
+      L228 274
+      L263 274
+      L263 255
+      L294 255
+      L294 355Z`)}
+
+    ${path(`M160 356
+      L160 315
+      Q200 268 240 315
+      L240 356Z`)}
+
+    ${line("M200 297 L200 354")}
+
+    ${heart(200,113,.57)}
+
+    ${path(`M13 356
+      Q200 335 387 356
+      L387 384
+      L13 384Z`)}
+  `;
+}
+
+/* БАБОЧКА */
+
+function butterfly() {
+  return `
+    ${line("M186 112 Q145 53 155 28")}
+    ${line("M214 112 Q255 53 245 28")}
+
+    ${circle(155,28,13)}
+    ${circle(245,28,13)}
+
+    ${path(`M185 165
+      Q115 32 55 57
+      Q1 86 30 171
+      Q56 235 182 220Z`)}
+
+    ${path(`M215 165
+      Q285 32 345 57
+      Q399 86 370 171
+      Q344 235 218 220Z`)}
+
+    ${path(`M183 210
+      Q46 185 39 288
+      Q38 371 122 358
+      Q172 348 188 271Z`)}
+
+    ${path(`M217 210
+      Q354 185 361 288
+      Q362 371 278 358
+      Q228 348 212 271Z`)}
+
+    ${circle(100,139,44)}
+    ${circle(300,139,44)}
+
+    ${heart(106,286,1.25)}
+    ${heart(294,286,1.25)}
+
+    ${ellipse(200,237,29,104)}
+
+    ${circle(200,129,42)}
+
+    ${eye(185,122,7)}
+    ${eye(215,122,7)}
+
+    ${line("M185 142 Q200 155 215 142")}
+
+    ${circle(200,207,17)}
+    ${circle(200,250,17)}
+    ${circle(200,293,17)}
+  `;
+}
+
+/* ЦВЕТОЧЕК */
+
+function flower() {
+  let petals = "";
+
+  for (let i = 0; i < 8; i++) {
+    const angle = i * 45;
+    const radians = angle * Math.PI / 180;
+
+    const x = 200 + Math.sin(radians) * 91;
+    const y = 159 - Math.cos(radians) * 91;
+
+    petals += ellipse(x,y,39,55,angle);
+  }
+
+  return `
+    ${path(`M187 202
+      Q170 280 189 371
+      L214 371
+      Q194 290 213 202Z`)}
+
+    ${path(`M187 328
+      Q82 340 55 263
+      Q151 242 187 328Z`)}
+
+    ${path(`M208 345
+      Q312 356 346 277
+      Q250 259 208 345Z`)}
+
+    ${petals}
+
+    ${circle(200,159,67)}
+
+    ${eye(175,150,10)}
+    ${eye(225,150,10)}
+
+    ${line("M170 179 Q200 210 230 179")}
+
+    ${heart(52,61,.8)}
+    ${star(348,55,27)}
+  `;
+}
+
+/* СЕРДЕЧКО */
+
+function bigHeart() {
+  return `
+    ${star(52,47,30)}
+    ${star(348,47,30)}
+
+    ${path(`M200 357
+      C160 319 26 231 26 139
+      C26 40 145 27 200 110
+      C255 27 374 40 374 139
+      C374 231 240 319 200 357Z`)}
+
+    ${path(`M200 304
+      C166 274 80 214 80 151
+      C80 89 158 79 200 147
+      C242 79 320 89 320 151
+      C320 214 234 274 200 304Z`)}
+
+    ${eye(159,179,13)}
+    ${eye(241,179,13)}
+
+    ${ellipse(130,210,21,14)}
+    ${ellipse(270,210,21,14)}
+
+    ${line("M165 215 Q200 253 235 215")}
+
+    ${heart(58,326,.96)}
+    ${heart(342,326,.96)}
+  `;
+}
+
+const images = [
+  { icon:"🐶", name:"Собачка", draw:dog },
+  { icon:"🐴", name:"Лошадка", draw:horse },
+  { icon:"👸", name:"Принцесса", draw:princess },
+  { icon:"🏰", name:"Замок", draw:castle },
+  { icon:"🦋", name:"Бабочка", draw:butterfly },
+  { icon:"🌸", name:"Цветочек", draw:flower },
+  { icon:"❤️", name:"Сердечко", draw:bigHeart }
+];
+
+function renderDrawing() {
+  partNumber = 0;
+
+  drawing.innerHTML =
+    images[currentPicture].draw();
+
+  drawing.setAttribute(
+    "aria-label",
+    images[currentPicture].name
+  );
+}
+
+function renderPictures() {
+  pictures.innerHTML = "";
+
+  images.forEach((image,index) => {
+    const button = document.createElement("button");
+
+    button.className =
+      "picture" +
+      (index === currentPicture ? " selected" : "");
+
+    button.textContent = image.icon;
+    button.setAttribute("aria-label", image.name);
+
+    button.onclick = () => {
+      currentPicture = index;
+      history = [];
+
+      renderPictures();
+      renderDrawing();
+
+      message.textContent =
+        image.name + " " + image.icon;
+
+      speak(image.name, true);
+    };
+
+    pictures.appendChild(button);
+  });
+}
+
+function renderColors() {
+  palette.innerHTML = "";
+
+  colors.forEach(([color,name]) => {
+    const button = document.createElement("button");
+
+    button.className =
+      "color" +
+      (color === currentColor ? " active" : "");
+
+    button.style.backgroundColor = color;
+    button.setAttribute("aria-label", name);
+
+    button.onclick = () => {
+      currentColor = color;
+
+      renderColors();
+
+      message.textContent =
+        name + " цвет! 🎨";
+
+      speak(name, true);
+    };
+
+    palette.appendChild(button);
+  });
+}
+
+function saveHistory() {
+  history.push({
+    ...(saved[currentPicture] || {})
+  });
+
+  if (history.length > 100) {
+    history.shift();
+  }
+}
+
+drawing.addEventListener("click", event => {
+  const target = event.target.closest("[data-part]");
+
+  if (!target) return;
+
+  if (target.getAttribute("fill") === currentColor) {
+    return;
+  }
+
+  saveHistory();
+
+  const id = target.getAttribute("data-part");
+
+  if (!saved[currentPicture]) {
+    saved[currentPicture] = {};
+  }
+
+  saved[currentPicture][id] = currentColor;
+
+  target.setAttribute("fill", currentColor);
+
+  remember();
+
+  sparks(event.clientX, event.clientY);
+
+  const phrase =
+    praise[Math.floor(Math.random() * praise.length)];
+
+  message.textContent = phrase + " 🩷";
+
+  speak(phrase);
+});
+
+document.getElementById("undo").onclick = () => {
+  if (!history.length) return;
+
+  saved[currentPicture] = history.pop();
+
+  remember();
+  renderDrawing();
+
+  message.textContent = "Давай ещё! 🌈";
+};
+
+document.getElementById("reset").onclick = () => {
+  saveHistory();
+
+  saved[currentPicture] = {};
+
+  remember();
+  renderDrawing();
+
+  message.textContent = "Рисуем заново! 🎨";
+
+  speak("Давай раскрасим ещё раз!", true);
+};
+
+document.getElementById("save").onclick = () => {
+  const copy = drawing.cloneNode(true);
+
+  copy.setAttribute("width","1200");
+  copy.setAttribute("height","1200");
+
+  const svgText =
+    new XMLSerializer().serializeToString(copy);
+
+  const blob = new Blob(
+    [svgText],
+    { type:"image/svg+xml;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const image = new Image();
+
+  image.onload = () => {
+    try {
+      const canvas = document.createElement("canvas");
+
+      canvas.width = 1200;
+      canvas.height = 1200;
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "white";
+      ctx.fillRect(0,0,1200,1200);
+
+      ctx.drawImage(image,0,0,1200,1200);
+
+      const link = document.createElement("a");
+
+      link.download =
+        "risunok-" + (currentPicture + 1) + ".png";
+
+      link.href = canvas.toDataURL("image/png");
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      message.textContent =
+        "Твой рисунок готов! 💖";
+
+      speak("Какая красота! Папа тобой гордится!", true);
+    } catch (e) {
+      message.textContent =
+        "Не удалось сохранить рисунок";
+    }
+
+    URL.revokeObjectURL(url);
+  };
+
+  image.onerror = () => {
+    URL.revokeObjectURL(url);
+    message.textContent =
+      "Не удалось сохранить рисунок";
+  };
+
+  image.src = url;
+};
+
+renderPictures();
+renderColors();
+renderDrawing();
+</script>
+
+</body>
+</html>
