@@ -2,241 +2,1210 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Сказочное королевство</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<title>Мой волшебный мир</title>
 
 <style>
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+*{
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  background: linear-gradient(
-    180deg,
-    #a9dcff,
-    #e4d5ff,
-    #ffd5eb
-  );
-  overflow-x: hidden;
+body{
+margin:0;
+min-height:100vh;
+min-height:100dvh;
+font-family:"Trebuchet MS",Arial,sans-serif;
+background:linear-gradient(
+180deg,
+#89d6ff 0%,
+#c9edff 28%,
+#ffe1f2 60%,
+#f2dcff 100%
+);
+background-attachment:fixed;
+overflow-x:hidden;
+transition:background 1s;
+touch-action:manipulation;
 }
 
-header {
-  padding: 20px 10px 10px;
+body.night{
+background:linear-gradient(
+180deg,
+#202457,
+#49468e,
+#8269b7,
+#d69ad8
+);
+background-attachment:fixed;
 }
 
-.castle {
-  font-size: 90px;
-  animation: float 4s ease-in-out infinite;
+button,a{
+-webkit-tap-highlight-color:transparent;
+touch-action:manipulation;
+user-select:none;
 }
 
-h1 {
-  color: #8549b5;
-  font-size: 28px;
-  margin: 8px 0;
-  text-shadow: 2px 2px white;
+button{
+border:none;
+cursor:pointer;
+font-family:inherit;
 }
 
-.subtitle {
-  color: #925da9;
-  font-size: 20px;
-  margin: 10px;
+#sky{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none;
+z-index:0;
 }
 
-.games {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  padding: 18px;
-  max-width: 650px;
-  margin: auto;
+.cloud{
+position:absolute;
+font-size:85px;
+opacity:.85;
+animation:cloudMove 35s linear infinite;
 }
 
-.card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 165px;
-  border-radius: 30px;
-  border: 5px solid white;
-  text-decoration: none;
-  box-shadow: 0 8px 0 #00000015;
-  transition: transform 0.15s;
-  touch-action: manipulation;
+.cloud1{
+top:5%;
+left:-120px;
 }
 
-.card:active {
-  transform: scale(0.92);
+.cloud2{
+top:24%;
+left:-120px;
+animation-delay:-17s;
+font-size:65px;
 }
 
-.icon {
-  font-size: 75px;
-  margin-bottom: 10px;
+.cloud3{
+top:55%;
+left:-120px;
+animation-delay:-8s;
+font-size:100px;
 }
 
-.name {
-  font-size: 20px;
-  font-weight: bold;
-  color: #724492;
+@keyframes cloudMove{
+from{transform:translateX(0)}
+to{transform:translateX(calc(100vw + 240px))}
 }
 
-.dog {
-  background: linear-gradient(#fff0ba, #ffd69a);
+.star{
+position:absolute;
+font-size:20px;
+animation:twinkle 3s infinite;
 }
 
-.horse {
-  background: linear-gradient(#ffe0f2, #ffaad7);
+@keyframes twinkle{
+0%,100%{
+opacity:.25;
+transform:scale(.7) rotate(0deg);
+}
+50%{
+opacity:1;
+transform:scale(1.25) rotate(20deg);
+}
 }
 
-.balloons {
-  background: linear-gradient(#d5f5ff, #8edaff);
+.toolbar{
+position:relative;
+z-index:10;
+display:flex;
+justify-content:space-between;
+max-width:620px;
+margin:auto;
+padding:14px 16px 0;
+padding-top:max(14px,env(safe-area-inset-top));
 }
 
-.puzzles {
-  background: linear-gradient(#e9d6ff, #c9abff);
+.control{
+width:56px;
+height:56px;
+border-radius:50%;
+background:rgba(255,255,255,.9);
+font-size:28px;
+box-shadow:
+0 5px 0 #ffffff60,
+0 7px 15px #6788b944;
+transition:transform .2s;
 }
 
-.soon {
-  background: #ffffff75;
-  border-style: dashed;
-  opacity: 0.75;
+.control:active{
+transform:scale(.87);
 }
 
-.soon .icon {
-  font-size: 60px;
+main{
+position:relative;
+z-index:2;
+width:100%;
+max-width:620px;
+margin:auto;
+padding:0 15px 35px;
 }
 
-.soon .name {
-  font-size: 18px;
+.scene{
+position:relative;
+height:205px;
+overflow:hidden;
+margin-top:-15px;
+border-radius:35px;
 }
 
-footer {
-  font-size: 35px;
-  padding: 15px 0 30px;
+.sun{
+position:absolute;
+right:8%;
+top:12px;
+font-size:55px;
+animation:sunPulse 4s ease-in-out infinite;
 }
 
-.star {
-  position: fixed;
-  pointer-events: none;
-  z-index: -1;
-  animation: sparkle 3s infinite;
+@keyframes sunPulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.12)}
 }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+.rainbow{
+position:absolute;
+left:5%;
+top:28px;
+font-size:85px;
+transform:rotate(-12deg);
+opacity:.9;
 }
 
-@keyframes sparkle {
-  0%, 100% {
-    opacity: 0.3;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.2);
-  }
+.hill{
+position:absolute;
+bottom:-38px;
+border-radius:50% 50% 0 0;
 }
 
-@media (max-width: 360px) {
-  .games {
-    gap: 12px;
-    padding: 12px;
-  }
-
-  .card {
-    min-height: 145px;
-  }
-
-  .icon {
-    font-size: 60px;
-  }
-
-  .name {
-    font-size: 17px;
-  }
-
-  h1 {
-    font-size: 24px;
-  }
+.hill1{
+left:-15%;
+width:90%;
+height:120px;
+background:linear-gradient(#bcf2a1,#72d990);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-  }
+.hill2{
+right:-20%;
+width:100%;
+height:105px;
+background:linear-gradient(#b1efa4,#83dca2);
+}
+
+.castle{
+position:absolute;
+bottom:26px;
+left:50%;
+transform:translateX(-50%);
+font-size:125px;
+filter:drop-shadow(0 8px 5px #72549b33);
+z-index:3;
+background:transparent;
+padding:0;
+line-height:1.1;
+animation:castleFloat 5s ease-in-out infinite;
+}
+
+@keyframes castleFloat{
+0%,100%{
+transform:translateX(-50%) translateY(0);
+}
+50%{
+transform:translateX(-50%) translateY(-5px);
+}
+}
+
+.tree{
+position:absolute;
+bottom:16px;
+font-size:53px;
+z-index:4;
+}
+
+.tree1{left:3%}
+.tree2{right:3%}
+
+.garden{
+position:absolute;
+bottom:3px;
+width:100%;
+text-align:center;
+font-size:23px;
+z-index:5;
+white-space:nowrap;
+}
+
+.butterfly{
+position:absolute;
+font-size:31px;
+z-index:6;
+pointer-events:none;
+animation:butterflyFly 6s ease-in-out infinite;
+}
+
+.b1{
+left:15%;
+top:75px;
+}
+
+.b2{
+right:18%;
+top:48px;
+animation-delay:-3s;
+}
+
+@keyframes butterflyFly{
+0%,100%{
+transform:translate(0,0) rotate(-15deg);
+}
+25%{
+transform:translate(24px,-22px) rotate(15deg);
+}
+50%{
+transform:translate(38px,3px) rotate(-10deg);
+}
+75%{
+transform:translate(12px,18px) rotate(15deg);
+}
+}
+
+.dedication{
+position:relative;
+margin:13px 0 22px;
+padding:20px 10px 23px;
+border-radius:32px;
+text-align:center;
+background:linear-gradient(
+145deg,
+#fffafd,
+#fff0f9,
+#edf7ff
+);
+border:3px solid #ffffff;
+box-shadow:
+0 8px 0 #e9b8df88,
+0 14px 25px #9363aa25,
+inset 0 0 20px #ffffff;
+}
+
+.dedication:before{
+content:"✨";
+position:absolute;
+left:12px;
+top:12px;
+font-size:22px;
+animation:twinkle 3s infinite;
+}
+
+.dedication:after{
+content:"✨";
+position:absolute;
+right:12px;
+bottom:12px;
+font-size:22px;
+animation:twinkle 3s infinite;
+animation-delay:1s;
+}
+
+.heart{
+display:inline-block;
+font-size:43px;
+background:transparent;
+padding:0;
+animation:heartbeat 1.8s infinite;
+filter:drop-shadow(0 5px 5px #f593bc66);
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+15%{transform:scale(1.14)}
+30%{transform:scale(1)}
+45%{transform:scale(1.1)}
+}
+
+.dedication h1{
+margin:8px 0;
+font-family:Georgia,serif;
+font-style:italic;
+font-size:clamp(23px,6.2vw,34px);
+line-height:1.3;
+color:#c34b91;
+text-shadow:0 2px 0 #ffffff;
+}
+
+.dedication p{
+margin:7px 5px;
+font-family:Georgia,serif;
+font-style:italic;
+font-size:clamp(18px,4.8vw,25px);
+line-height:1.45;
+color:#7963ae;
+}
+
+.decor{
+margin-top:10px;
+font-size:20px;
+letter-spacing:7px;
+}
+
+.games{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:17px 13px;
+}
+
+.card{
+position:relative;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-height:155px;
+padding:15px 5px;
+border-radius:30px;
+text-decoration:none;
+border:3px solid #ffffffdd;
+overflow:hidden;
+box-shadow:
+0 7px 0 var(--shadow),
+0 12px 20px #81509524;
+transition:transform .18s,box-shadow .18s;
+}
+
+.card:active{
+transform:translateY(5px) scale(.96);
+box-shadow:
+0 2px 0 var(--shadow),
+0 5px 12px #81509522;
+}
+
+.card:before{
+content:"";
+position:absolute;
+width:70%;
+height:36%;
+top:5px;
+left:15%;
+border-radius:50%;
+background:linear-gradient(
+rgba(255,255,255,.5),
+transparent
+);
+pointer-events:none;
+}
+
+.icon{
+position:relative;
+font-size:clamp(60px,17vw,90px);
+line-height:1.2;
+filter:drop-shadow(0 6px 3px #67438224);
+animation:floatIcon 4s ease-in-out infinite;
+}
+
+.card:nth-child(even) .icon{
+animation-delay:-2s;
+}
+
+@keyframes floatIcon{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+}
+
+.label{
+position:relative;
+font-size:clamp(17px,4.7vw,24px);
+font-weight:bold;
+color:#594470;
+text-align:center;
+margin-top:8px;
+text-shadow:0 1px 0 #ffffffaa;
+}
+
+.corner{
+position:absolute;
+top:10px;
+right:10px;
+font-size:19px;
+animation:twinkle 3s infinite;
+}
+
+.dog{
+background:linear-gradient(145deg,#fff2c8,#ffd39b);
+--shadow:#eab67a;
+}
+
+.horse{
+background:linear-gradient(145deg,#d3f2ff,#9edbff);
+--shadow:#72b9e4;
+}
+
+.balloons{
+background:linear-gradient(145deg,#ffd8eb,#ffacd5);
+--shadow:#ef8cba;
+}
+
+.puzzle{
+background:linear-gradient(145deg,#cbffea,#9ce6c5);
+--shadow:#74cea9;
+}
+
+.princess{
+background:linear-gradient(145deg,#f4dcff,#d2adfa);
+--shadow:#b58ae4;
+}
+
+.paint{
+background:linear-gradient(145deg,#fff9b9,#ffe691);
+--shadow:#e6c55f;
+}
+
+.papa{
+grid-column:1/-1;
+background:linear-gradient(
+120deg,
+#ffcae7,
+#ead4ff,
+#bfe5ff
+);
+--shadow:#ca9cde;
+min-height:175px;
+}
+
+.papa .icon{
+font-size:clamp(63px,18vw,100px);
+}
+
+.papa .label{
+font-size:25px;
+color:#945089;
+}
+
+.bottom{
+text-align:center;
+font-size:29px;
+padding-top:30px;
+padding-bottom:env(safe-area-inset-bottom);
+letter-spacing:8px;
+}
+
+.particle{
+position:fixed;
+z-index:100;
+pointer-events:none;
+font-size:30px;
+animation:magic 1.5s ease-out forwards;
+}
+
+@keyframes magic{
+0%{
+opacity:1;
+transform:translate(-50%,-50%) scale(.4);
+}
+60%{opacity:1}
+100%{
+opacity:0;
+transform:
+translate(var(--x),var(--y))
+scale(1.3)
+rotate(35deg);
+}
+}
+
+.bubble{
+position:absolute;
+width:48px;
+height:48px;
+border-radius:50%;
+border:2px solid #ffffffcc;
+background:radial-gradient(
+circle at 30% 25%,
+#ffffffee 0%,
+#ffffff55 15%,
+#ffcef477 50%,
+#bfeaff88 75%,
+#ffffffbb 100%
+);
+box-shadow:
+inset 0 0 12px #ffffff,
+0 4px 12px #937fc433;
+z-index:8;
+animation:bubbleFloat 4s ease-in-out infinite;
+}
+
+@keyframes bubbleFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-17px)}
+}
+
+.bubble1{
+left:5%;
+top:16px;
+}
+
+.bubble2{
+right:5%;
+top:85px;
+animation-delay:-2s;
+}
+
+.bubble3{
+left:22%;
+top:45px;
+width:38px;
+height:38px;
+animation-delay:-1s;
+}
+
+.night .hill1,
+.night .hill2{
+filter:brightness(.7);
+}
+
+.night .cloud{
+opacity:.25;
+}
+
+.night .card{
+box-shadow:
+0 7px 0 var(--shadow),
+0 0 20px #ffffff33;
+}
+
+.night .dedication{
+box-shadow:
+0 7px 0 #d2a7ed,
+0 0 30px #ffffff66;
+}
+
+.night .rainbow{
+opacity:.35;
+}
+
+@media(min-width:550px){
+.games{
+gap:22px;
+}
+.card{
+min-height:195px;
+}
+.scene{
+height:240px;
+}
+.castle{
+font-size:155px;
+}
+}
+
+@media(max-width:350px){
+main{
+padding-left:10px;
+padding-right:10px;
+}
+.card{
+min-height:135px;
+}
+.label{
+font-size:16px;
+}
+.icon{
+font-size:55px;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{
+animation:none!important;
+transition:none!important;
+}
+.particle{
+display:none;
+}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="castle">🏰</div>
-  <h1>Сказочное королевство</h1>
-  <div class="subtitle">✨ Выбирай игру ✨</div>
-</header>
+<div id="sky" aria-hidden="true">
+<div class="cloud cloud1">☁️</div>
+<div class="cloud cloud2">☁️</div>
+<div class="cloud cloud3">☁️</div>
+</div>
 
-<main class="games">
+<div class="toolbar">
 
-  <a class="card dog" href="bublik.html">
-    <div class="icon">🐶</div>
-    <div class="name">Бублик</div>
-  </a>
+<button class="control"
+id="soundButton"
+aria-label="Выключить звук"
+onclick="toggleSound()">
+🔊
+</button>
 
-  <a class="card horse" href="horse.html">
-    <div class="icon">🐴</div>
-    <div class="name">Лошадка</div>
-  </a>
+<button class="control"
+id="nightButton"
+aria-label="Включить ночь"
+onclick="toggleNight()">
+🌙
+</button>
 
-  <a class="card balloons" href="balloons.html">
-    <div class="icon">🎈</div>
-    <div class="name">Шарики</div>
-  </a>
+</div>
 
-  <a class="card puzzles" href="puzzles.html">
-    <div class="icon">🧩</div>
-    <div class="name">Пазлы</div>
-  </a>
+<main>
 
-  <div class="card soon">
-    <div class="icon">👑</div>
-    <div class="name">Скоро</div>
-  </div>
+<div class="scene">
 
-  <div class="card soon">
-    <div class="icon">🎨</div>
-    <div class="name">Скоро</div>
-  </div>
+<div class="sun" id="sun">🌞</div>
+
+<div class="rainbow">🌈</div>
+
+<div class="hill hill1"></div>
+<div class="hill hill2"></div>
+
+<button class="castle"
+aria-label="Волшебный замок"
+onclick="castleMagic(event)">
+🏰
+</button>
+
+<div class="tree tree1">🌳</div>
+<div class="tree tree2">🌳</div>
+
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+
+<div class="garden">
+🌷🌼🌸🌻🌷🌼🌸🌻
+</div>
+
+<button class="bubble bubble1"
+aria-label="Лопнуть пузырёк"
+onclick="popBubble(this,event)">
+</button>
+
+<button class="bubble bubble2"
+aria-label="Лопнуть пузырёк"
+onclick="popBubble(this,event)">
+</button>
+
+<button class="bubble bubble3"
+aria-label="Лопнуть пузырёк"
+onclick="popBubble(this,event)">
+</button>
+
+</div>
+
+<section class="dedication">
+
+<button class="heart"
+aria-label="Послушать посвящение"
+onclick="love(event)">
+💗
+</button>
+
+<h1>Моей любимой доченьке!</h1>
+
+<p>
+Этот волшебный мир<br>
+создан для тебя.
+</p>
+
+<div class="decor">
+🩵 ✨ 🩷
+</div>
+
+</section>
+
+<nav class="games" aria-label="Игры">
+
+<a class="card dog"
+href="bublik.html"
+data-voice="Собачка Бублик!">
+
+<span class="corner">✨</span>
+<span class="icon">🐶</span>
+<span class="label">Бублик</span>
+
+</a>
+
+<a class="card horse"
+href="horse.html"
+data-voice="Лошадка!">
+
+<span class="corner">💙</span>
+<span class="icon">🐴</span>
+<span class="label">Лошадка</span>
+
+</a>
+
+<a class="card balloons"
+href="balloons.html"
+data-voice="Воздушные шарики!">
+
+<span class="corner">✨</span>
+<span class="icon">🎈</span>
+<span class="label">Шарики</span>
+
+</a>
+
+<a class="card puzzle"
+href="puzzles.html"
+data-voice="Собираем пазлы!">
+
+<span class="corner">⭐</span>
+<span class="icon">🧩</span>
+<span class="label">Пазлы</span>
+
+</a>
+
+<a class="card princess"
+href="princess.html"
+data-voice="Маленькая принцесса!">
+
+<span class="corner">👑</span>
+<span class="icon">👸</span>
+<span class="label">Принцесса</span>
+
+</a>
+
+<a class="card paint"
+href="coloring.html"
+data-voice="Давай рисовать!">
+
+<span class="corner">🌈</span>
+<span class="icon">🎨</span>
+<span class="label">Раскраска</span>
+
+</a>
+
+<a class="card papa"
+href="papa.html"
+data-voice="Папа и дочка!">
+
+<span class="corner">💖</span>
+<span class="icon">👨‍👧</span>
+<span class="label">Папа и дочка</span>
+
+</a>
+
+</nav>
+
+<div class="bottom" aria-hidden="true">
+🌸 🦋 💗 🦋 🌸
+</div>
 
 </main>
 
-<footer>🌸 🦋 💖 🦋 🌸</footer>
-
 <script>
-for (let i = 0; i < 18; i++) {
-  const star = document.createElement("div");
 
-  star.className = "star";
-  star.textContent = "✨";
-  star.setAttribute("aria-hidden", "true");
+let sound=true;
+let night=false;
+let audio=null;
+let opening=false;
 
-  star.style.left = Math.random() * 95 + "%";
-  star.style.top = Math.random() * 95 + "%";
-  star.style.fontSize = 12 + Math.random() * 18 + "px";
-  star.style.animationDelay = Math.random() * 3 + "s";
+const sky=document.getElementById("sky");
 
-  document.body.appendChild(star);
+const soundButton=document.getElementById("soundButton");
+const nightButton=document.getElementById("nightButton");
+
+function saveSetting(key,value){
+try{
+localStorage.setItem(key,value);
+}catch(e){}
 }
+
+function loadSetting(key){
+try{
+return localStorage.getItem(key);
+}catch(e){
+return null;
+}
+}
+
+function speak(text,done){
+
+if(!sound || !("speechSynthesis" in window)){
+if(done)done();
+return;
+}
+
+try{
+
+speechSynthesis.cancel();
+
+const message=new SpeechSynthesisUtterance(text);
+
+message.lang="ru-RU";
+message.rate=.88;
+message.pitch=1.1;
+message.volume=1;
+
+const voices=speechSynthesis.getVoices();
+
+const russian=voices.find(
+voice=>voice.lang.toLowerCase().startsWith("ru")
+);
+
+if(russian){
+message.voice=russian;
+}
+
+if(done){
+message.onend=done;
+message.onerror=done;
+}
+
+speechSynthesis.speak(message);
+
+}catch(e){
+if(done)done();
+}
+
+}
+
+function melody(notes=[523,659,784]){
+
+if(!sound)return;
+
+try{
+
+const AC=window.AudioContext||window.webkitAudioContext;
+
+if(!AC)return;
+
+if(!audio){
+audio=new AC();
+}
+
+if(audio.state==="suspended"){
+audio.resume();
+}
+
+notes.forEach((frequency,i)=>{
+
+const oscillator=audio.createOscillator();
+const gain=audio.createGain();
+
+oscillator.type="sine";
+oscillator.frequency.value=frequency;
+
+oscillator.connect(gain);
+gain.connect(audio.destination);
+
+const time=audio.currentTime+i*.13;
+
+gain.gain.setValueAtTime(.045,time);
+gain.gain.exponentialRampToValueAtTime(
+.001,time+.35
+);
+
+oscillator.start(time);
+oscillator.stop(time+.37);
+
+});
+
+}catch(e){}
+
+}
+
+function createStars(){
+
+for(let i=0;i<27;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+
+star.textContent=
+Math.random()>.5?"✨":"⭐";
+
+star.style.left=Math.random()*96+"%";
+star.style.top=Math.random()*98+"%";
+
+star.style.fontSize=
+(10+Math.random()*15)+"px";
+
+star.style.animationDelay=
+(-Math.random()*4)+"s";
+
+star.style.animationDuration=
+(2+Math.random()*4)+"s";
+
+sky.appendChild(star);
+
+}
+
+}
+
+function magic(x,y,symbols,count=15){
+
+for(let i=0;i<count;i++){
+
+const particle=document.createElement("div");
+
+particle.className="particle";
+
+particle.textContent=
+symbols[Math.floor(Math.random()*symbols.length)];
+
+particle.style.left=x+"px";
+particle.style.top=y+"px";
+
+particle.style.setProperty(
+"--x",
+(-110+Math.random()*220)+"px"
+);
+
+particle.style.setProperty(
+"--y",
+(-40-Math.random()*190)+"px"
+);
+
+particle.style.fontSize=
+(18+Math.random()*20)+"px";
+
+document.body.appendChild(particle);
+
+setTimeout(()=>{
+particle.remove();
+},1600);
+
+}
+
+}
+
+function love(event){
+
+melody([523,659,784,1047,784,1047]);
+
+magic(
+event.clientX,
+event.clientY,
+["💗","💖","💕","✨","🩷","🩵"],
+24
+);
+
+speak(
+"Моей любимой доченьке! Этот волшебный мир создан для тебя!"
+);
+
+}
+
+function castleMagic(event){
+
+melody([523,659,784,1047,1319]);
+
+magic(
+event.clientX,
+event.clientY,
+["⭐","✨","🌟","💖","🦋"],
+25
+);
+
+speak("Добро пожаловать в волшебный замок!");
+
+}
+
+function popBubble(element,event){
+
+if(element.disabled)return;
+
+element.disabled=true;
+
+melody([880,1319]);
+
+magic(
+event.clientX,
+event.clientY,
+["🫧","✨","🩵","🩷"],
+9
+);
+
+element.style.visibility="hidden";
+
+setTimeout(()=>{
+
+element.style.visibility="visible";
+element.disabled=false;
+
+},2200);
+
+}
+
+function updateSound(){
+
+soundButton.textContent=sound?"🔊":"🔇";
+
+soundButton.setAttribute(
+"aria-label",
+sound?"Выключить звук":"Включить звук"
+);
+
+}
+
+function toggleSound(){
+
+sound=!sound;
+
+saveSetting("fairySound",String(sound));
+
+updateSound();
+
+if(sound){
+
+melody();
+speak("Звук включён!");
+
+}else{
+
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+}
+
+}
+
+}
+
+function updateNight(){
+
+document.body.classList.toggle("night",night);
+
+document.getElementById("sun").textContent=
+night?"🌙":"🌞";
+
+nightButton.textContent=night?"☀️":"🌙";
+
+nightButton.setAttribute(
+"aria-label",
+night?"Включить день":"Включить ночь"
+);
+
+}
+
+function toggleNight(){
+
+night=!night;
+
+saveSetting("fairyNight",String(night));
+
+updateNight();
+
+if(night){
+
+melody([784,659,523]);
+
+speak("Наступила волшебная ночь!");
+
+}else{
+
+melody([523,659,784]);
+
+speak("Доброе утро, солнышко!");
+
+}
+
+const rect=nightButton.getBoundingClientRect();
+
+magic(
+rect.left+rect.width/2,
+rect.top+rect.height/2,
+night?["⭐","🌙","✨"]:["🌞","🌈","🦋"],
+12
+);
+
+}
+
+document.querySelectorAll(".card").forEach(card=>{
+
+card.addEventListener("click",event=>{
+
+if(
+event.ctrlKey||
+event.metaKey||
+event.shiftKey||
+event.altKey
+)return;
+
+event.preventDefault();
+
+if(opening)return;
+
+opening=true;
+
+const url=card.href;
+
+const name=card.dataset.voice;
+
+const rect=card.getBoundingClientRect();
+
+magic(
+rect.left+rect.width/2,
+rect.top+rect.height/2,
+["✨","💖","⭐","🦋"],
+12
+);
+
+melody();
+
+let finished=false;
+
+function openGame(){
+
+if(finished)return;
+
+finished=true;
+
+window.location.href=url;
+
+}
+
+if(sound && "speechSynthesis" in window){
+
+const fallback=setTimeout(openGame,2400);
+
+speak(name,()=>{
+
+clearTimeout(fallback);
+
+setTimeout(openGame,100);
+
+});
+
+}else{
+
+setTimeout(openGame,250);
+
+}
+
+});
+
+});
+
+window.addEventListener("pageshow",()=>{
+
+opening=false;
+
+});
+
+window.addEventListener("pagehide",()=>{
+
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+}
+
+});
+
+sound=loadSetting("fairySound")!=="false";
+
+night=loadSetting("fairyNight")==="true";
+
+updateSound();
+updateNight();
+createStars();
+
 </script>
 
 </body>
