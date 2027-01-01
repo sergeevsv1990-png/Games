@@ -2,623 +2,2653 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Моя лошадка 🐴</title>
+<meta name="viewport"
+ content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Моя любимая лошадка</title>
 
 <style>
 * {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  margin: 0;
-  min-height: 100dvh;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(#a6dcff, #ffe0f2);
-  text-align: center;
-  overflow-x: hidden;
-  color: #8254b5;
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(160deg,#fff3e1,#ffe5ed,#e4e6ff);
+    font-family: "Trebuchet MS",Arial,sans-serif;
+    color: #61435a;
+    padding: 12px;
+    user-select: none;
 }
 
-button {
-  border: none;
-  cursor: pointer;
-  touch-action: manipulation;
-  font-family: inherit;
+.app {
+    max-width: 1080px;
+    margin: auto;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 18px;
-}
-
-.round {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: white;
-  font-size: 30px;
-  display: grid;
-  place-items: center;
-  text-decoration: none;
-  box-shadow: 0 5px 0 #d8b9ef;
-}
-
-.round:active {
-  transform: scale(.9);
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 5px 3px 14px;
 }
 
 h1 {
-  font-size: clamp(21px, 5vw, 32px);
-  margin: 0;
-  color: #915bc5;
-  text-shadow: 0 2px white;
+    font-size: clamp(21px,4vw,34px);
+    margin: 0;
+    color: #9e5076;
 }
+
+button {
+    border: none;
+    background: white;
+    color: #66485d;
+    border-radius: 18px;
+    box-shadow: 0 4px 0 #e4cbd8;
+    padding: 12px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform .15s,background .15s;
+    touch-action: manipulation;
+}
+
+button:hover {
+    background: #fff4c8;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #e4cbd8;
+}
+
+button.selected {
+    background: #ffda89;
+    box-shadow: 0 4px 0 #e8af55;
+}
+
+.soundbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffffaa;
+    padding: 7px 10px;
+    border-radius: 25px;
+}
+
+.soundbar button {
+    padding: 8px 10px;
+    font-size: 21px;
+    border-radius: 50%;
+    box-shadow: none;
+}
+
+input[type=range] {
+    width: 90px;
+    accent-color: #df77a2;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.stat {
+    background: #ffffffcf;
+    border: 2px solid white;
+    border-radius: 18px;
+    padding: 11px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.statTitle {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin-bottom: 7px;
+}
+
+.track {
+    height: 12px;
+    border-radius: 15px;
+    background: #eee5ed;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    width: 80%;
+    border-radius: 15px;
+    transition: width .6s;
+}
+
+#foodBar {background:linear-gradient(90deg,#ffaa58,#ffcf67)}
+#waterBar {background:linear-gradient(90deg,#65bdef,#8de7ff)}
+#cleanBar {background:linear-gradient(90deg,#70d9bb,#a5ed95)}
+#happyBar {background:linear-gradient(90deg,#f681aa,#ffabc7)}
 
 .scene {
-  position: relative;
-  width: 94%;
-  max-width: 650px;
-  height: clamp(295px, 46dvh, 480px);
-  margin: 5px auto 18px;
-  overflow: hidden;
-  border: 6px solid white;
-  border-radius: 35px;
-  background: linear-gradient(
-    #8bd6ff 0%,
-    #d6f5ff 63%,
-    #b9ed95 63%,
-    #79d779 100%
-  );
-  box-shadow: 0 8px 20px #8058aa30;
+    position: relative;
+    background: #a9e4ff;
+    border: 5px solid white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px #92658c24;
+    touch-action: manipulation;
 }
 
-.sun {
-  position: absolute;
-  right: 5%;
-  top: 5%;
-  font-size: 55px;
-  animation: sunshine 5s infinite alternate;
+#world {
+    width: 100%;
+    display: block;
 }
 
-@keyframes sunshine {
-  to { transform: rotate(25deg) scale(1.1); }
+.message {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffffeb;
+    padding: 10px 18px;
+    border-radius: 22px;
+    font-size: clamp(12px,2.2vw,18px);
+    font-weight: bold;
+    white-space: nowrap;
+    max-width: 94%;
+    text-align: center;
+    pointer-events: none;
+    box-shadow: 0 3px 12px #00000012;
 }
 
-.cloud {
-  position: absolute;
-  font-size: 65px;
-  animation: clouds 8s ease-in-out infinite alternate;
-}
-
-.c1 {
-  left: 3%;
-  top: 3%;
-}
-
-.c2 {
-  left: 44%;
-  top: 12%;
-  font-size: 45px;
-  animation-delay: -4s;
-}
-
-@keyframes clouds {
-  to { transform: translateX(25px); }
-}
-
-.castle {
-  position: absolute;
-  left: 3%;
-  bottom: 32%;
-  font-size: 75px;
-}
-
-.tree {
-  position: absolute;
-  right: 2%;
-  bottom: 30%;
-  font-size: 75px;
-}
-
-.flowers {
-  position: absolute;
-  bottom: 3%;
-  width: 100%;
-  font-size: clamp(23px, 7vw, 36px);
-  white-space: nowrap;
-}
-
-.horse-wrap {
-  position: absolute;
-  bottom: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
+.score {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    background: #ffffffdb;
+    padding: 8px 13px;
+    border-radius: 16px;
+    font-size: 15px;
+    font-weight: bold;
+    pointer-events: none;
 }
 
 #horse {
-  position: relative;
-  display: block;
-  background: transparent;
-  padding: 0;
-  font-size: clamp(125px, 38vw, 200px);
-  line-height: 1.2;
-  filter: drop-shadow(0 9px 5px #49743b40);
-  animation: breathe 2s ease-in-out infinite;
-}
-
-@keyframes breathe {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
-#horse.jump {
-  animation: jump .7s ease-in-out;
-}
-
-@keyframes jump {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(-65px) rotate(-10deg); }
-  70% { transform: translateY(-25px) rotate(8deg); }
-}
-
-#horse.eat {
-  animation: eat .45s ease-in-out 3;
-}
-
-@keyframes eat {
-  50% { transform: rotate(-13deg) translateY(8px); }
-}
-
-#horse.dance {
-  animation: dance .4s ease-in-out 4;
-}
-
-@keyframes dance {
-  0%, 100% { transform: rotate(0); }
-  25% { transform: rotate(-12deg) scale(1.08); }
-  75% { transform: rotate(12deg) scale(1.08); }
-}
-
-#crown {
-  position: absolute;
-  top: -10%;
-  left: 5%;
-  font-size: 48px;
-  display: none;
-  pointer-events: none;
-  transform: rotate(-15deg);
-}
-
-#message {
-  min-height: 40px;
-  font-size: 23px;
-  font-weight: bold;
-  margin: 5px 0 12px;
-  color: #9550b5;
+    cursor: pointer;
 }
 
 .controls {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 13px;
-  width: 92%;
-  max-width: 550px;
-  margin: auto;
-  padding-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+    margin: 15px 0;
 }
 
-.action {
-  background: white;
-  border-radius: 25px;
-  padding: 12px 2px;
-  font-size: 48px;
-  box-shadow: 0 6px 0 #dab4ef;
-  transition: transform .15s;
+.controls button {
+    font-size: clamp(13px,2.3vw,18px);
 }
 
-.action:nth-child(odd) {
-  background: #fff0f8;
+#jumpButton {
+    background: #b9edaa;
+    box-shadow: 0 4px 0 #87cb79;
 }
 
-.action:nth-child(even) {
-  background: #edf9ff;
+.care {
+    background: #ffffff85;
+    border: 2px solid #ffffffbb;
+    border-radius: 25px;
+    padding: 14px;
+    margin-top: 18px;
 }
 
-.action span {
-  display: block;
-  font-size: 14px;
-  font-weight: bold;
-  color: #9258b7;
-  margin-top: 5px;
+.care h2 {
+    font-size: 19px;
+    margin: 0 0 12px;
 }
 
-.action:active {
-  transform: translateY(5px) scale(.93);
-  box-shadow: 0 2px 0 #dab4ef;
+.careGrid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
 }
 
-.particle {
-  position: absolute;
-  pointer-events: none;
-  z-index: 10;
-  font-size: 35px;
-  animation: fly 1.5s ease-out forwards;
+.careGrid button {
+    min-height: 90px;
+    font-size: 14px;
 }
 
-@keyframes fly {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) scale(.5);
-  }
-  50% {
-    opacity: 1;
-    transform: translate(var(--x), -65px) scale(1.3);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x), -145px) scale(.8);
-  }
+.icon {
+    display: block;
+    font-size: 34px;
+    margin-bottom: 6px;
 }
 
-#food {
-  position: absolute;
-  left: 15%;
-  bottom: 25%;
-  font-size: 55px;
-  z-index: 5;
-  pointer-events: none;
-  display: none;
+.footer {
+    text-align: center;
+    padding: 16px 5px;
+    font-size: 13px;
+    opacity: .8;
 }
 
-#food.show {
-  display: block;
-  animation: food 1.2s forwards;
-}
-
-@keyframes food {
-  0% { transform: scale(.3); }
-  40% { transform: scale(1.3); }
-  100% {
-    transform: translate(35px, -15px) scale(0);
-  }
-}
-
-#rainbow {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 110px;
-  opacity: 0;
-  transition: opacity .5s;
-  pointer-events: none;
-}
-
-#rainbow.visible {
-  opacity: 1;
-}
-
-@media (max-height: 700px) {
-  .scene {
-    height: 290px;
-  }
-
-  .action {
-    font-size: 40px;
-    padding: 8px 2px;
-  }
-
-  .header {
-    padding: 8px 12px;
-  }
+@media(max-width:600px) {
+    body {padding: 7px}
+    .stats {grid-template-columns:repeat(2,1fr);gap:6px}
+    .stat {font-size:12px;padding:8px}
+    .care {padding:10px}
+    .careGrid {gap:7px}
+    .careGrid button {font-size:11px;padding:6px;min-height:76px}
+    .controls {gap:6px}
+    .controls button {padding:10px 4px;font-size:12px}
+    .icon {font-size:28px}
+    .scene {border-radius:19px;border-width:3px}
+    .message {padding:7px 10px;top:6px}
+    .score {font-size:11px;padding:5px 8px}
+    header {justify-content:center}
 }
 </style>
 </head>
 
 <body>
 
-<div class="header">
-  <a href="index.html" class="round" aria-label="Домой">🏠</a>
-  <h1>Моя лошадка</h1>
-  <button class="round" id="sound" aria-label="Звук">🔊</button>
+<div class="app">
+
+<header>
+    <h1>🐴 Моя лошадка Искорка</h1>
+
+    <div class="soundbar">
+        <button id="soundButton" title="Звуки">🔊</button>
+        <input id="volume" type="range" min="0" max="100" value="55"
+               aria-label="Громкость">
+        <button id="musicButton" title="Музыка">🎵</button>
+    </div>
+</header>
+
+<div class="stats">
+
+    <div class="stat">
+        <div class="statTitle">
+            <span>🥕 Сытость</span>
+            <span id="foodValue">80%</span>
+        </div>
+        <div class="track"><div class="fill" id="foodBar"></div></div>
+    </div>
+
+    <div class="stat">
+        <div class="statTitle">
+            <span>💧 Вода</span>
+            <span id="waterValue">80%</span>
+        </div>
+        <div class="track"><div class="fill" id="waterBar"></div></div>
+    </div>
+
+    <div class="stat">
+        <div class="statTitle">
+            <span>✨ Чистота</span>
+            <span id="cleanValue">90%</span>
+        </div>
+        <div class="track"><div class="fill" id="cleanBar"></div></div>
+    </div>
+
+    <div class="stat">
+        <div class="statTitle">
+            <span>💕 Радость</span>
+            <span id="happyValue">95%</span>
+        </div>
+        <div class="track"><div class="fill" id="happyBar"></div></div>
+    </div>
+
 </div>
 
 <div class="scene" id="scene">
 
-  <div class="sun">☀️</div>
-  <div class="cloud c1">☁️</div>
-  <div class="cloud c2">☁️</div>
+<svg id="world" viewBox="0 0 1000 480"
+ xmlns="http://www.w3.org/2000/svg">
 
-  <div id="rainbow">🌈</div>
+<defs>
 
-  <div class="castle">🏰</div>
-  <div class="tree">🌳</div>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#79cdf8"/>
+        <stop offset="1" stop-color="#e0f8ff"/>
+    </linearGradient>
 
-  <div class="horse-wrap">
-    <button id="horse" aria-label="Погладить лошадку">
-      🐎
-      <span id="crown">👑</span>
-    </button>
-  </div>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a8e673"/>
+        <stop offset="1" stop-color="#65bd5d"/>
+    </linearGradient>
 
-  <div id="food"></div>
+    <linearGradient id="coat" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="#efaf6c"/>
+        <stop offset=".48" stop-color="#ce8249"/>
+        <stop offset="1" stop-color="#a95a32"/>
+    </linearGradient>
 
-  <div class="flowers">
-    🌷 🌼 🌸 🌻 🌷 🌺 🌼
-  </div>
+    <linearGradient id="mane" x1="0" y1="0" x2=".7" y2="1">
+        <stop offset="0" stop-color="#79402f"/>
+        <stop offset="1" stop-color="#3d242c"/>
+    </linearGradient>
 
-</div>
+    <linearGradient id="muzzle" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffddbb"/>
+        <stop offset="1" stop-color="#e9ad91"/>
+    </linearGradient>
 
-<div id="message" aria-live="polite">
-  Поиграй со мной! 💕
+    <radialGradient id="sunGlow">
+        <stop offset="0" stop-color="#fff9bc"/>
+        <stop offset="1" stop-color="#ffdb62"/>
+    </radialGradient>
+
+    <g id="cloud">
+        <ellipse cx="0" cy="0" rx="65" ry="22" fill="white"/>
+        <circle cx="-29" cy="-14" r="27" fill="white"/>
+        <circle cx="9" cy="-23" r="36" fill="white"/>
+        <circle cx="43" cy="-11" r="24" fill="white"/>
+    </g>
+
+    <g id="tree">
+        <path d="M-10 0 L-6 -83 L8 -88 L13 0Z"
+              fill="#98613f"/>
+        <path d="M0 -35 L-24 -62 M3 -46 L29 -74"
+              fill="none" stroke="#98613f" stroke-width="8"/>
+        <circle cx="-29" cy="-82" r="37" fill="#63b85d"/>
+        <circle cx="28" cy="-80" r="40" fill="#6cc45a"/>
+        <circle cx="0" cy="-112" r="43" fill="#7dce5b"/>
+        <circle cx="-13" cy="-100" r="31" fill="#9adb65"/>
+        <circle cx="31" cy="-95" r="15" fill="#8ed969"/>
+        <circle cx="-23" cy="-89" r="6" fill="#f17b65"/>
+        <circle cx="25" cy="-111" r="6" fill="#ef735d"/>
+        <circle cx="6" cy="-72" r="6" fill="#f98c65"/>
+    </g>
+
+    <g id="flower">
+        <path d="M0 0 Q-2 -11 0 -18"
+              stroke="#41984e" stroke-width="3" fill="none"/>
+        <ellipse cx="-5" cy="-7" rx="6" ry="3"
+                 transform="rotate(25 -5 -7)" fill="#50a34d"/>
+        <circle cx="-5" cy="-18" r="4" fill="currentColor"/>
+        <circle cx="5" cy="-18" r="4" fill="currentColor"/>
+        <circle cx="0" cy="-23" r="4" fill="currentColor"/>
+        <circle cx="0" cy="-13" r="4" fill="currentColor"/>
+        <circle cx="0" cy="-18" r="3.5" fill="#ffcf39"/>
+    </g>
+
+    <g id="fence">
+        <rect x="-43" y="-81" width="15" height="81"
+              rx="4" fill="#ad693b"/>
+        <rect x="28" y="-81" width="15" height="81"
+              rx="4" fill="#ad693b"/>
+        <rect x="-49" y="-69" width="98" height="16"
+              rx="5" fill="#fff7df" stroke="#c38859" stroke-width="2"/>
+        <rect x="-49" y="-38" width="98" height="14"
+              rx="5" fill="#fff7df" stroke="#c38859" stroke-width="2"/>
+        <path d="M-26 -68 L-15 -54 M0 -68 L11 -54
+                 M25 -68 L36 -54 M-26 -37 L-15 -25
+                 M0 -37 L11 -25 M25 -37 L36 -25"
+              stroke="#ed796d" stroke-width="9"/>
+        <circle cx="-35" cy="-82" r="9" fill="#ffd45e"/>
+        <circle cx="35" cy="-82" r="9" fill="#ffd45e"/>
+    </g>
+
+</defs>
+
+<!-- НЕБО -->
+
+<rect width="1000" height="480" fill="url(#sky)"/>
+
+<g id="sun">
+    <circle cx="854" cy="82" r="70" fill="#fff6a6" opacity=".22"/>
+    <circle cx="854" cy="82" r="49" fill="url(#sunGlow)"/>
+    <ellipse cx="840" cy="77" rx="4" ry="6" fill="#b98035"/>
+    <ellipse cx="869" cy="77" rx="4" ry="6" fill="#b98035"/>
+    <path d="M840 92 Q854 108 869 92"
+          fill="none" stroke="#b98035" stroke-width="4"
+          stroke-linecap="round"/>
+    <ellipse cx="829" cy="89" rx="8" ry="4" fill="#ffad78"/>
+    <ellipse cx="878" cy="89" rx="8" ry="4" fill="#ffad78"/>
+</g>
+
+<g id="clouds" opacity=".9"></g>
+
+<!-- ДАЛЬНИЕ ХОЛМЫ -->
+
+<path d="M0 262 Q147 119 315 237
+         Q480 117 650 236 Q850 105 1000 223
+         L1000 480 L0 480Z" fill="#9bd5ac"/>
+
+<path d="M0 288 Q190 153 410 267
+         Q630 156 810 259 Q940 201 1000 251
+         L1000 480 L0 480Z" fill="#87ca83"/>
+
+<g id="trees"></g>
+
+<path d="M0 300 Q200 278 400 299
+         Q700 276 1000 300 L1000 480 L0 480Z"
+      fill="url(#grass)"/>
+
+<g id="farFlowers"></g>
+
+<!-- ДОРОЖКА -->
+
+<path d="M0 352 Q300 342 570 353
+         Q800 342 1000 350 L1000 419
+         Q650 429 360 416 Q160 424 0 416Z"
+      fill="#eccc8e"/>
+
+<path d="M0 365 Q350 355 1000 362"
+      fill="none" stroke="#f6dba7" stroke-width="9"
+      opacity=".8"/>
+
+<g id="stones"></g>
+
+<g id="obstacle" visibility="hidden">
+    <ellipse cx="0" cy="0" rx="55" ry="8"
+             fill="#705733" opacity=".15"/>
+    <use href="#fence"/>
+</g>
+
+<!-- ТЕНЬ -->
+
+<ellipse id="shadow" cx="300" cy="391" rx="127" ry="15"
+         fill="#513a28" opacity=".22"/>
+
+<!-- ЛОШАДКА -->
+
+<g id="horse" transform="translate(300 386)">
+
+<g id="horseBody">
+
+    <!-- Дальняя задняя нога -->
+
+    <g id="backFar" transform="translate(-67 -116)">
+        <path d="M-25 -6 Q-34 25 -10 51
+                 L9 60 Q24 37 19 6Z"
+              fill="#9c512e" stroke="#814329" stroke-width="3"/>
+        <g id="backFarLower" transform="translate(0 49)">
+            <path d="M-10 -4 Q-19 9 -9 30
+                     L-6 61 L11 61 L12 29
+                     Q18 13 10 0Z"
+                  fill="#a95c35" stroke="#814329" stroke-width="3"/>
+            <path d="M-8 37 L11 37 L12 60 L-6 60Z"
+                  fill="#e9d5bd"/>
+            <path d="M-8 54 L13 54 Q22 59 20 67
+                     L-10 67 Q-14 60 -8 54Z"
+                  fill="#45353a"/>
+        </g>
+    </g>
+
+    <!-- Дальняя передняя нога -->
+
+    <g id="frontFar" transform="translate(57 -115)">
+        <path d="M-17 -5 Q-24 16 -9 51
+                 L11 55 Q23 15 16 -6Z"
+              fill="#a75b34" stroke="#814329" stroke-width="3"/>
+        <g id="frontFarLower" transform="translate(0 49)">
+            <path d="M-10 -4 L-8 58 L10 58
+                     L13 15 L10 -4Z"
+                  fill="#a75b34" stroke="#814329" stroke-width="3"/>
+            <path d="M-9 35 L11 35 L10 58 L-8 58Z"
+                  fill="#e9d5bd"/>
+            <path d="M-9 53 L12 53 Q22 59 20 66
+                     L-10 66 Q-14 60 -9 53Z"
+                  fill="#45353a"/>
+        </g>
+    </g>
+
+    <!-- Хвост -->
+
+    <g transform="translate(-91 -155)">
+        <g id="tail">
+            <path d="M7 1
+                     C-39 -26 -72 -9 -74 24
+                     C-74 47 -90 70 -111 83
+                     Q-87 85 -72 70
+                     Q-81 90 -97 99
+                     C-56 102 -35 79 -32 49
+                     Q-28 10 7 23Z"
+                  fill="url(#mane)" stroke="#48282a" stroke-width="4"/>
+            <path d="M-5 7 Q-48 -2 -52 35
+                     Q-56 68 -79 78"
+                  stroke="#995e40" stroke-width="7"
+                  fill="none" stroke-linecap="round"/>
+            <path d="M-9 15 Q-39 11 -42 45"
+                  stroke="#bb7950" stroke-width="3"
+                  fill="none" stroke-linecap="round"/>
+
+            <!-- Бантик -->
+            <path d="M-4 10 Q-37 -10 -30 16
+                     Q-27 27 -7 19
+                     Q17 37 17 12 Q16 0 -4 10Z"
+                  fill="#ee6797" stroke="#b84373" stroke-width="2"/>
+            <circle cx="-6" cy="15" r="7" fill="#ffb0cd"/>
+        </g>
+    </g>
+
+    <!-- Туловище -->
+
+    <path d="M-93 -156
+             C-73 -184 -29 -182 9 -173
+             C38 -176 81 -182 99 -152
+             C116 -127 104 -99 78 -82
+             C55 -63 -8 -65 -45 -74
+             C-86 -75 -115 -99 -112 -128
+             Q-110 -146 -93 -156Z"
+          fill="url(#coat)" stroke="#924b2d" stroke-width="4"/>
+
+    <path d="M-93 -150 Q-63 -180 -16 -163"
+          stroke="#f5c08a" stroke-width="10"
+          fill="none" stroke-linecap="round" opacity=".7"/>
+
+    <path d="M-40 -88 Q16 -68 62 -90"
+          stroke="#f4ad70" stroke-width="8"
+          fill="none" stroke-linecap="round" opacity=".6"/>
+
+    <!-- Пятнышки -->
+
+    <path d="M-73 -154 Q-48 -167 -32 -151
+             Q-27 -136 -50 -128
+             Q-82 -127 -73 -154Z"
+          fill="#fae1bf" opacity=".94"/>
+
+    <ellipse cx="-83" cy="-120" rx="9" ry="7"
+             fill="#f4d1a6"/>
+
+    <path d="M5 -170 Q30 -178 45 -164
+             Q51 -145 32 -141
+             Q5 -137 5 -170Z"
+          fill="#f8ddb8"/>
+
+    <!-- Ближняя задняя нога -->
+
+    <g id="backNear" transform="translate(-65 -116)">
+        <path d="M-29 -12
+                 Q-35 17 -19 37
+                 Q-12 46 -10 54
+                 L12 55
+                 Q27 30 24 9
+                 L16 -11Z"
+              fill="url(#coat)" stroke="#95502e" stroke-width="3"/>
+        <path d="M-21 2 Q-25 24 -10 37"
+              stroke="#e9a369" stroke-width="6"
+              fill="none" stroke-linecap="round"/>
+        <g id="backNearLower" transform="translate(0 49)">
+            <path d="M-11 -5 Q-18 8 -11 23
+                     L-8 61 L12 61 L11 27
+                     Q19 11 11 -4Z"
+                  fill="#c97945" stroke="#95502e" stroke-width="3"/>
+            <path d="M-10 31 Q0 37 12 31
+                     L12 59 L-8 59Z"
+                  fill="#fff1db"/>
+            <path d="M-10 54 L13 54
+                     Q24 59 21 67 L-11 67
+                     Q-15 60 -10 54Z"
+                  fill="#49353a" stroke="#3b2a30" stroke-width="2"/>
+            <path d="M-5 58 L10 58"
+                  stroke="#897079" stroke-width="3"
+                  stroke-linecap="round"/>
+        </g>
+    </g>
+
+    <!-- Ближняя передняя нога -->
+
+    <g id="frontNear" transform="translate(65 -115)">
+        <path d="M-22 -12 Q-24 14 -13 42
+                 L-10 54 L12 54
+                 Q24 24 20 -9Z"
+              fill="url(#coat)" stroke="#95502e" stroke-width="3"/>
+
+        <path d="M-13 1 L-6 31"
+              stroke="#ecab71" stroke-width="6"
+              stroke-linecap="round"/>
+
+        <g id="frontNearLower" transform="translate(0 49)">
+            <path d="M-11 -5 Q-15 8 -10 18
+                     L-8 59 L12 59
+                     L14 12 L11 -5Z"
+                  fill="#c97945" stroke="#95502e" stroke-width="3"/>
+            <path d="M-10 28 Q0 33 13 28
+                     L12 58 L-8 58Z"
+                  fill="#fff1db"/>
+            <path d="M-10 53 L13 53 Q24 59 22 66
+                     L-11 66 Q-15 60 -10 53Z"
+                  fill="#49353a" stroke="#3b2a30" stroke-width="2"/>
+            <path d="M-5 58 L10 58"
+                  stroke="#897079" stroke-width="3"
+                  stroke-linecap="round"/>
+        </g>
+    </g>
+
+    <!-- Шея и голова -->
+
+    <g id="neckGroup">
+
+        <!-- Грива -->
+
+        <g id="maneGroup">
+            <path d="M100 -245
+                     Q65 -258 43 -229
+                     L27 -233 L32 -214
+                     Q5 -216 2 -195
+                     L15 -199
+                     Q-5 -186 -12 -167
+                     Q11 -176 24 -167
+                     Q14 -157 13 -147
+                     Q52 -149 72 -177
+                     L109 -215Z"
+                  fill="url(#mane)" stroke="#4d2b2b" stroke-width="4"/>
+
+            <path d="M86 -237 Q51 -234 42 -205
+                     Q30 -184 13 -177"
+                  fill="none" stroke="#a76743"
+                  stroke-width="7" stroke-linecap="round"/>
+
+            <path d="M68 -234 Q41 -223 33 -205"
+                  fill="none" stroke="#c08658"
+                  stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Шея -->
+
+        <path d="M32 -153
+                 Q56 -192 73 -221
+                 Q89 -246 114 -233
+                 L141 -209
+                 Q119 -187 112 -148
+                 Q106 -116 82 -101
+                 Q52 -110 32 -153Z"
+              fill="url(#coat)" stroke="#94502f" stroke-width="4"/>
+
+        <path d="M91 -211 Q87 -176 70 -150"
+              fill="none" stroke="#f4b97f"
+              stroke-width="9" stroke-linecap="round" opacity=".65"/>
+
+        <!-- Грудь -->
+
+        <path d="M111 -171 Q109 -124 85 -104
+                 Q101 -145 97 -165Z"
+              fill="#ffe3bc"/>
+
+        <!-- Голова -->
+
+        <g id="head">
+
+            <!-- Дальнее ушко -->
+
+            <path d="M106 -239
+                     Q94 -269 111 -284
+                     Q127 -270 125 -241Z"
+                  fill="#ac623c" stroke="#8c482c" stroke-width="3"/>
+
+            <path d="M109 -251 Q104 -267 111 -275
+                     Q119 -264 117 -251Z"
+                  fill="#efac99"/>
+
+            <!-- Ближнее ушко -->
+
+            <g id="ear">
+                <path d="M82 -232
+                         Q66 -259 78 -282
+                         Q99 -276 104 -242Z"
+                      fill="#d58b51" stroke="#94502f" stroke-width="4"/>
+                <path d="M83 -245 Q74 -262 80 -273
+                         Q94 -263 95 -245Z"
+                      fill="#f5b0a1"/>
+            </g>
+
+            <!-- Основная форма головы -->
+
+            <path d="M83 -244
+                     C104 -260 135 -252 148 -231
+                     Q154 -218 165 -208
+                     L188 -190
+                     C201 -175 195 -154 176 -147
+                     Q156 -139 136 -151
+                     L112 -164
+                     Q89 -165 77 -184
+                     C64 -203 65 -228 83 -244Z"
+                  fill="url(#coat)" stroke="#914b2d" stroke-width="4"/>
+
+            <!-- Белая полоска -->
+
+            <path d="M119 -248
+                     Q139 -247 145 -231
+                     Q149 -214 161 -207
+                     L179 -184
+                     L163 -175
+                     Q153 -199 135 -210
+                     Q123 -221 119 -248Z"
+                  fill="#fff0d9"/>
+
+            <!-- Щека -->
+
+            <ellipse cx="104" cy="-183" rx="18" ry="11"
+                     fill="#ed927b" opacity=".75"/>
+
+            <ellipse cx="99" cy="-186" rx="8" ry="4"
+                     fill="#ffb4a0" opacity=".6"/>
+
+            <!-- Чёлка -->
+
+            <g id="forelock">
+                <path d="M78 -245
+                         Q105 -271 135 -248
+                         Q151 -238 151 -218
+                         Q137 -232 128 -230
+                         Q135 -218 128 -207
+                         Q111 -229 95 -226
+                         Q78 -225 70 -213
+                         Q65 -231 78 -245Z"
+                      fill="url(#mane)" stroke="#4d2b2b" stroke-width="3"/>
+
+                <path d="M83 -238 Q106 -255 130 -237"
+                      fill="none" stroke="#a86b48"
+                      stroke-width="6" stroke-linecap="round"/>
+            </g>
+
+            <!-- Глаз -->
+
+            <g transform="translate(111 -206)">
+                <g id="eye">
+                    <ellipse rx="15" ry="18" fill="#fff9f2"
+                             stroke="#693c2c" stroke-width="3"/>
+                    <ellipse cx="3" cy="1" rx="11" ry="15"
+                             fill="#673e2b"/>
+                    <ellipse cx="5" cy="2" rx="8" ry="12"
+                             fill="#29232d"/>
+                    <circle cx="8" cy="-5" r="5" fill="white"/>
+                    <circle cx="0" cy="7" r="2.5" fill="white"/>
+                </g>
+
+                <path d="M-16 -7 Q-10 -23 8 -17"
+                      fill="none" stroke="#4b2c2c" stroke-width="3.5"
+                      stroke-linecap="round"/>
+
+                <path d="M-12 -12 L-19 -17 M-7 -16 L-11 -22"
+                      stroke="#4b2c2c" stroke-width="3"
+                      stroke-linecap="round"/>
+
+                <path id="closedEye" d="M-13 0 Q0 12 13 0"
+                      stroke="#4b2c2c" stroke-width="4"
+                      fill="none" visibility="hidden"
+                      stroke-linecap="round"/>
+            </g>
+
+            <!-- Мордочка -->
+
+            <g id="muzzleGroup">
+                <path d="M150 -194
+                         Q172 -200 187 -187
+                         Q208 -170 189 -153
+                         Q174 -138 151 -148
+                         Q136 -157 140 -176
+                         Q143 -187 150 -194Z"
+                      fill="url(#muzzle)" stroke="#a96349" stroke-width="3"/>
+
+                <ellipse id="nostril" cx="178" cy="-176"
+                         rx="8" ry="5"
+                         transform="rotate(18 178 -176)"
+                         fill="#77433e"/>
+
+                <ellipse cx="158" cy="-181" rx="5" ry="3"
+                         fill="#fff2dd" opacity=".75"/>
+
+                <path id="mouth" d="M154 -160 Q168 -149 184 -159"
+                      fill="none" stroke="#804036"
+                      stroke-width="3.5" stroke-linecap="round"/>
+
+                <ellipse id="openMouth" cx="169" cy="-156"
+                         rx="12" ry="7" fill="#7d353a"
+                         visibility="hidden"/>
+
+                <circle cx="148" cy="-171" r="1.8" fill="#bd7c61"/>
+                <circle cx="154" cy="-167" r="1.5" fill="#bd7c61"/>
+                <circle cx="147" cy="-164" r="1.5" fill="#bd7c61"/>
+            </g>
+
+            <!-- Уздечка -->
+
+            <path d="M89 -238 Q76 -196 107 -172
+                     L143 -164"
+                  stroke="#d94f7e" stroke-width="8"
+                  fill="none" stroke-linecap="round"/>
+
+            <path d="M145 -195 Q135 -174 144 -153"
+                  stroke="#e86492" stroke-width="8"
+                  fill="none" stroke-linecap="round"/>
+
+            <circle cx="108" cy="-172" r="7"
+                    fill="#ffd367" stroke="#a8752e" stroke-width="2"/>
+        </g>
+
+        <!-- Ожерелье -->
+
+        <path d="M56 -183 Q78 -157 114 -161"
+              stroke="#e95e8c" stroke-width="10"
+              fill="none" stroke-linecap="round"/>
+
+        <path d="M98 -155 L106 -145 L98 -133 L90 -145Z"
+              fill="#ffd966" stroke="#bb8135" stroke-width="2"/>
+
+    </g>
+
+</g>
+</g>
+
+<!-- Передние цветочки -->
+
+<g id="flowers"></g>
+
+<!-- Эффекты ухода -->
+
+<g id="effects" pointer-events="none"></g>
+
+</svg>
+
+<div class="message" id="message">Привет! Я Искорка! 💕</div>
+<div class="score">🏆 Прыжки: <span id="score">0</span></div>
+
 </div>
 
 <div class="controls">
+    <button id="idleButton" class="selected">🌿 Отдых</button>
+    <button id="walkButton">🐴 Шагом</button>
+    <button id="runButton">🏇 Галоп</button>
+    <button id="jumpButton">⬆ Прыжок</button>
+</div>
 
-  <button class="action" onclick="feed('🥕')">
-    🥕
-    <span>Морковка</span>
-  </button>
+<div class="care">
+    <h2>💗 Позаботься об Искорке</h2>
 
-  <button class="action" onclick="feed('🍎')">
-    🍎
-    <span>Яблочко</span>
-  </button>
+    <div class="careGrid">
+        <button data-action="carrot">
+            <span class="icon">🥕</span>Морковка
+        </button>
 
-  <button class="action" onclick="pet()">
-    💖
-    <span>Погладить</span>
-  </button>
+        <button data-action="apple">
+            <span class="icon">🍎</span>Яблочко
+        </button>
 
-  <button class="action" onclick="jump()">
-    ⭐
-    <span>Прыгать</span>
-  </button>
+        <button data-action="drink">
+            <span class="icon">🪣</span>Напоить
+        </button>
 
-  <button class="action" onclick="dress()">
-    👑
-    <span>Нарядить</span>
-  </button>
+        <button data-action="pet">
+            <span class="icon">🤗</span>Погладить
+        </button>
 
-  <button class="action" onclick="dance()">
-    🎵
-    <span>Танцевать</span>
-  </button>
+        <button data-action="brush">
+            <span class="icon">🪮</span>Причесать
+        </button>
 
-  <button class="action" onclick="wash()">
-    🫧
-    <span>Помыть</span>
-  </button>
+        <button data-action="wash">
+            <span class="icon">🧽</span>Помыть
+        </button>
 
-  <button class="action" onclick="magic()">
-    🌈
-    <span>Радуга</span>
-  </button>
+        <button data-action="neigh">
+            <span class="icon">🐴</span>Ржание
+        </button>
 
-  <button class="action" onclick="flowers()">
-    🌸
-    <span>Цветочки</span>
-  </button>
+        <button data-action="love">
+            <span class="icon">💖</span>Обнять
+        </button>
+    </div>
+</div>
+
+<div class="footer">
+    Нажми на лошадку, чтобы погладить её.<br>
+    Пробел — прыжок. Стрелка вправо — галоп.<br>
+    Искорка сама перепрыгнет препятствие, если ты не успеешь!
+</div>
 
 </div>
 
 <script>
-const horse = document.getElementById("horse");
-const scene = document.getElementById("scene");
-const message = document.getElementById("message");
-const food = document.getElementById("food");
-const crown = document.getElementById("crown");
-const rainbow = document.getElementById("rainbow");
-const soundButton = document.getElementById("sound");
+"use strict";
 
-let soundEnabled = true;
-let audioContext;
-let animationTimeout;
-let rainbowTimeout;
-let foodTimeout;
-let wearingCrown = false;
+const $ = id => document.getElementById(id);
 
-function playSound(notes) {
-  if (!soundEnabled) return;
+const random = (a,b) => a + Math.random() * (b-a);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 
-  try {
-    if (!audioContext) {
-      const Audio = window.AudioContext ||
-                    window.webkitAudioContext;
+const SVG = "http://www.w3.org/2000/svg";
 
-      if (!Audio) return;
-      audioContext = new Audio();
+function svgElement(name,attrs,parent) {
+    const el = document.createElementNS(SVG,name);
+
+    for(const key in attrs) {
+        el.setAttribute(key,attrs[key]);
     }
 
-    if (audioContext.state === "suspended") {
-      audioContext.resume();
-    }
-
-    notes.forEach((frequency, i) => {
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-
-      oscillator.type = "sine";
-      oscillator.frequency.value = frequency;
-
-      const start = audioContext.currentTime + i * .15;
-
-      gain.gain.setValueAtTime(.001, start);
-      gain.gain.exponentialRampToValueAtTime(.08, start + .03);
-      gain.gain.exponentialRampToValueAtTime(.001, start + .28);
-
-      oscillator.connect(gain);
-      gain.connect(audioContext.destination);
-
-      oscillator.start(start);
-      oscillator.stop(start + .3);
-    });
-  } catch (error) {
-    // Игра продолжает работать без звука.
-  }
+    if(parent) parent.appendChild(el);
+    return el;
 }
 
-soundButton.onclick = () => {
-  soundEnabled = !soundEnabled;
-  soundButton.textContent = soundEnabled ? "🔊" : "🔇";
+// =============================================
+// СОХРАНЕНИЕ
+// =============================================
 
-  if (soundEnabled) {
-    playSound([523, 659]);
-  }
+let saved = {};
+
+try {
+    saved = JSON.parse(localStorage.getItem("iskorkaGameV1") || "{}") || {};
+} catch(e) {}
+
+const stats = {
+    food: 82,
+    water: 85,
+    clean: 92,
+    happy: 95
 };
 
-function animateHorse(name, duration) {
-  clearTimeout(animationTimeout);
-
-  horse.className = "";
-  void horse.offsetWidth;
-  horse.className = name;
-
-  animationTimeout = setTimeout(() => {
-    horse.className = "";
-  }, duration);
+for(const key in stats) {
+    if(Number.isFinite(saved[key])) {
+        stats[key] = clamp(saved[key],0,100);
+    }
 }
 
-function particles(symbols, count = 12) {
-  for (let i = 0; i < count; i++) {
-    const item = document.createElement("div");
+let score = Number.isFinite(saved.score) ? saved.score : 0;
 
-    item.className = "particle";
+let soundEnabled = saved.sound !== false;
+let musicEnabled = saved.music === true;
+let volume = Number.isFinite(saved.volume)
+    ? clamp(saved.volume,0,100) : 55;
 
-    item.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
+$("volume").value = volume;
+$("score").textContent = score;
 
-    item.style.left = 20 + Math.random() * 55 + "%";
-    item.style.bottom = 20 + Math.random() * 25 + "%";
+function save() {
+    try {
+        localStorage.setItem("iskorkaGameV1",JSON.stringify({
+            ...stats,
+            score,
+            sound:soundEnabled,
+            music:musicEnabled,
+            volume
+        }));
+    } catch(e) {}
+}
 
-    item.style.setProperty(
-      "--x",
-      Math.random() * 120 - 60 + "px"
+function updateStats() {
+    for(const key in stats) {
+        stats[key] = clamp(stats[key],0,100);
+        const n = Math.round(stats[key]);
+
+        $(key+"Bar").style.width = n+"%";
+        $(key+"Value").textContent = n+"%";
+    }
+}
+
+updateStats();
+
+// =============================================
+// ЗВУКОВОЙ ДВИЖОК
+// Все звуки создаются математически.
+// Никаких внешних аудиофайлов.
+// =============================================
+
+let audio = null;
+let master = null;
+let noiseBuffer = null;
+let musicBus = null;
+let greeted = false;
+
+function initAudio() {
+    if(!audio) {
+        const AudioClass =
+            window.AudioContext || window.webkitAudioContext;
+
+        if(!AudioClass) return;
+
+        try {
+            audio = new AudioClass();
+
+            master = audio.createGain();
+            musicBus = audio.createGain();
+
+            const compressor = audio.createDynamicsCompressor();
+
+            compressor.threshold.value = -15;
+            compressor.knee.value = 15;
+            compressor.ratio.value = 5;
+            compressor.attack.value = 0.005;
+            compressor.release.value = 0.2;
+
+            master.connect(compressor);
+            compressor.connect(audio.destination);
+
+            musicBus.connect(master);
+
+            master.gain.value = soundEnabled ? volume/100 : 0;
+            musicBus.gain.value = musicEnabled ? 1 : 0;
+
+            noiseBuffer = audio.createBuffer(
+                1,
+                audio.sampleRate*3,
+                audio.sampleRate
+            );
+
+            const data = noiseBuffer.getChannelData(0);
+
+            for(let i=0;i<data.length;i++) {
+                data[i] = Math.random()*2-1;
+            }
+        } catch(e) {
+            audio = null;
+            return;
+        }
+    }
+
+    if(audio.state === "suspended") {
+        audio.resume().catch(()=>{});
+    }
+}
+
+function audioReady() {
+    return audio && master && soundEnabled && volume > 0;
+}
+
+function soundUI() {
+    $("soundButton").textContent =
+        soundEnabled && volume > 0 ? "🔊" : "🔇";
+
+    $("musicButton").textContent =
+        musicEnabled ? "🎶" : "🎵";
+
+    $("musicButton").classList.toggle("selected",musicEnabled);
+
+    if(audio && master) {
+        master.gain.setTargetAtTime(
+            soundEnabled ? volume/100 : 0,
+            audio.currentTime,
+            0.025
+        );
+
+        musicBus.gain.setTargetAtTime(
+            musicEnabled ? 1 : 0,
+            audio.currentTime,
+            0.04
+        );
+    }
+}
+
+soundUI();
+
+document.addEventListener("pointerdown",e=>{
+    initAudio();
+
+    if(!greeted) {
+        greeted = true;
+
+        if(!e.target.closest(".soundbar") &&
+           !e.target.closest("[data-action]")) {
+            neigh(true);
+        }
+    }
+},{capture:true});
+
+$("soundButton").onclick = ()=>{
+    initAudio();
+    soundEnabled = !soundEnabled;
+
+    if(soundEnabled && volume === 0) {
+        volume = 55;
+        $("volume").value = volume;
+    }
+
+    soundUI();
+    save();
+
+    if(soundEnabled) bell();
+};
+
+$("musicButton").onclick = ()=>{
+    initAudio();
+    musicEnabled = !musicEnabled;
+
+    if(musicEnabled) soundEnabled = true;
+
+    soundUI();
+    save();
+};
+
+$("volume").oninput = e=>{
+    initAudio();
+    volume = Number(e.target.value);
+    soundEnabled = volume > 0;
+    soundUI();
+    save();
+};
+
+// Универсальный синтезатор тона
+
+function tone(
+    frequency,
+    endFrequency,
+    duration,
+    level,
+    type="sine",
+    delay=0,
+    destination=null
+) {
+    if(!audioReady()) return;
+
+    const t = audio.currentTime + delay;
+
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = type;
+
+    oscillator.frequency.setValueAtTime(
+        Math.max(1,frequency),t
     );
 
-    item.style.fontSize = 22 + Math.random() * 22 + "px";
-    item.style.animationDelay = Math.random() * .4 + "s";
-    item.style.opacity = "0";
+    oscillator.frequency.exponentialRampToValueAtTime(
+        Math.max(1,endFrequency),
+        t+duration
+    );
 
-    scene.appendChild(item);
+    gain.gain.setValueAtTime(0.0001,t);
 
-    setTimeout(() => item.remove(), 2100);
-  }
+    gain.gain.exponentialRampToValueAtTime(
+        Math.max(0.0002,level),
+        t+Math.min(0.012,duration*.2)
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.0001,t+duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(destination || master);
+
+    oscillator.start(t);
+    oscillator.stop(t+duration+.03);
 }
 
-function feed(type) {
-  clearTimeout(foodTimeout);
+// Фильтрованный шум
 
-  food.textContent = type;
-  food.className = "";
+function noise(
+    duration,
+    level,
+    frequency,
+    delay=0,
+    filterType="bandpass",
+    endFrequency=null,
+    resonance=.8
+) {
+    if(!audioReady()) return;
 
-  void food.offsetWidth;
+    const t = audio.currentTime+delay;
 
-  food.className = "show";
+    const source = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
 
-  foodTimeout = setTimeout(() => {
-    food.className = "";
-  }, 1200);
+    source.buffer = noiseBuffer;
+    source.loop = true;
 
-  animateHorse("eat", 1400);
+    filter.type = filterType;
+    filter.Q.value = resonance;
 
-  message.textContent = "Ням-ням! Спасибо! 😋";
+    filter.frequency.setValueAtTime(frequency,t);
 
-  particles(["💗", "✨", "💕"], 8);
+    if(endFrequency) {
+        filter.frequency.exponentialRampToValueAtTime(
+            endFrequency,t+duration
+        );
+    }
 
-  playSound([392, 523, 659]);
+    gain.gain.setValueAtTime(.0001,t);
+
+    gain.gain.linearRampToValueAtTime(
+        level,t+Math.min(.022,duration*.25)
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        .0001,t+duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+
+    source.start(t,random(0,1.5));
+    source.stop(t+duration+.02);
 }
 
-function pet() {
-  message.textContent = "Я тебя люблю! 💕";
+// =============================================
+// РЖАНИЕ ЛОШАДКИ
+// Несколько гармоник, изменение высоты,
+// вибрация, носовой резонанс и выдох.
+// =============================================
 
-  animateHorse("dance", 1600);
+let neighUntil = 0;
+let lastNeighTime = -10000;
 
-  particles(["💖", "💕", "💗", "❤️"], 15);
+function neigh(short=false) {
+    if(!audioReady()) return;
 
-  playSound([523, 659, 784, 659]);
+    const now = performance.now();
+
+    if(now-lastNeighTime < 700) return;
+
+    lastNeighTime = now;
+
+    const start = audio.currentTime+.015;
+    const duration = short ? 1.15 : random(1.85,2.35);
+    const pitch = random(.90,1.09);
+
+    neighUntil = now + duration*1000;
+
+    const voice = audio.createGain();
+    const lowpass = audio.createBiquadFilter();
+    const nasal = audio.createBiquadFilter();
+
+    lowpass.type = "lowpass";
+    lowpass.frequency.value = 3500;
+    lowpass.Q.value = 1.2;
+
+    nasal.type = "peaking";
+    nasal.frequency.value = 1250;
+    nasal.Q.value = 2.1;
+    nasal.gain.value = 7;
+
+    voice.connect(nasal);
+    nasal.connect(lowpass);
+    lowpass.connect(master);
+
+    voice.gain.setValueAtTime(.0001,start);
+
+    const points = [
+        [0,245],
+        [.04,320],
+        [.12,540],
+        [.22,680],
+        [.30,625],
+        [.37,590],
+        [.46,475],
+        [.53,520],
+        [.61,435],
+        [.70,380],
+        [.80,320],
+        [.91,245],
+        [1,155]
+    ];
+
+    function baseFrequency(p) {
+        for(let i=1;i<points.length;i++) {
+            if(p<=points[i][0]) {
+                const a = points[i-1];
+                const b = points[i];
+                const k = (p-a[0])/(b[0]-a[0]);
+
+                return a[1]+(b[1]-a[1])*k;
+            }
+        }
+
+        return 155;
+    }
+
+    const parts = [
+        [1,.115],
+        [2,.056],
+        [3,.030],
+        [4,.013],
+        [5,.006]
+    ];
+
+    const oscillators = [];
+
+    for(const [harmonic,level] of parts) {
+        const oscillator = audio.createOscillator();
+        const gain = audio.createGain();
+
+        oscillator.type = "sine";
+        gain.gain.value = level;
+
+        oscillator.connect(gain);
+        gain.connect(voice);
+
+        oscillators.push({oscillator,harmonic});
+    }
+
+    const samples = 170;
+
+    for(let i=0;i<=samples;i++) {
+        const p = i/samples;
+        const seconds = p*duration;
+        const t = start+seconds;
+
+        const vibrato =
+            Math.sin(seconds*2*Math.PI*(5.7+p*2.4))
+            * (10+p*21);
+
+        const wobble =
+            p>.3
+            ? Math.sin((p-.3)*Math.PI*15)*33
+            : 0;
+
+        const f = Math.max(
+            120,
+            (baseFrequency(p)+vibrato+wobble)*pitch
+        );
+
+        const pulse =
+            p<.30
+            ? 1
+            : .64+.36*Math.sin((p-.3)*Math.PI*15);
+
+        const fadeIn = Math.min(1,p*13);
+        const fadeOut = Math.min(1,(1-p)*4.5);
+
+        const amplitude = Math.max(
+            .0001,
+            fadeIn*fadeOut*pulse
+        );
+
+        voice.gain.linearRampToValueAtTime(amplitude,t);
+
+        for(const part of oscillators) {
+            part.oscillator.frequency.linearRampToValueAtTime(
+                f*part.harmonic,t
+            );
+        }
+    }
+
+    for(const part of oscillators) {
+        part.oscillator.start(start);
+        part.oscillator.stop(start+duration+.03);
+    }
+
+    noise(.23,.065,1450,0);
+    noise(duration*.55,.025,2300,.14);
+    noise(.38,.07,800,duration-.24,"bandpass",380);
 }
 
-function jump() {
-  message.textContent = "Прыг-скок! ⭐";
+// Фырканье
 
-  animateHorse("jump", 700);
+function snort() {
+    if(!audioReady()) return;
 
-  particles(["⭐", "✨", "🌟"], 10);
+    noise(.55,.15,680,0,"bandpass",230,1);
 
-  playSound([330, 440, 554, 740]);
+    const count = Math.floor(random(5,9));
+
+    for(let i=0;i<count;i++) {
+        noise(
+            random(.07,.12),
+            .11,
+            random(450,950),
+            i*.057
+        );
+
+        tone(
+            random(105,145),
+            65,
+            .085,
+            .045,
+            "triangle",
+            i*.057
+        );
+    }
 }
 
-function dress() {
-  wearingCrown = !wearingCrown;
+// Спокойное дыхание
 
-  crown.style.display = wearingCrown ? "block" : "none";
-
-  message.textContent = wearingCrown
-    ? "Какая красавица! 👑"
-    : "Умница! 💖";
-
-  particles(["👑", "✨", "💎"], 10);
-
-  playSound([523, 659, 784, 1047]);
+function breathing() {
+    noise(.85,.055,460,0,"bandpass",850);
+    noise(.95,.07,740,.83,"bandpass",290);
 }
 
-function dance() {
-  message.textContent = "Танцуем вместе! 🎵";
+// Цокот копыт
 
-  animateHorse("dance", 1600);
+function hoof(strength=1) {
+    const pitch = random(.87,1.13);
 
-  particles(["🎵", "🎶", "💖", "✨"], 15);
+    tone(175*pitch,72*pitch,.105,.155*strength,"triangle");
 
-  playSound([
-    523, 587, 659, 523,
-    659, 784, 659, 523
-  ]);
+    tone(470*pitch,260*pitch,.047,.045*strength,"sine");
+
+    noise(.055,.095*strength,1250,0,"bandpass",570);
+
+    noise(.075,.055*strength,350,.014,"lowpass");
 }
 
-function wash() {
-  message.textContent = "Чистенькая! 🫧";
+// Прыжок
 
-  particles(["🫧", "💧", "🫧", "✨"], 24);
+function jumpSound() {
+    hoof(1.1);
+    noise(.39,.075,380,.03,"bandpass",2200);
 
-  animateHorse("jump", 700);
-
-  playSound([784, 659, 880, 784]);
+    tone(245,510,.24,.035,"sine",.02);
 }
 
-function magic() {
-  message.textContent = "Волшебство! 🌈";
+// Приземление
 
-  clearTimeout(rainbowTimeout);
+function landingSound() {
+    hoof(1.15);
 
-  rainbow.classList.add("visible");
+    tone(100,48,.19,.115,"sine");
 
-  rainbowTimeout = setTimeout(() => {
-    rainbow.classList.remove("visible");
-  }, 5000);
+    noise(.18,.12,320,0,"lowpass");
 
-  particles(["🌈", "⭐", "🦋", "✨", "💖"], 20);
-
-  playSound([523, 587, 659, 698, 784, 880, 988, 1047]);
+    tone(145,65,.11,.10,"triangle",.085);
+    noise(.085,.08,750,.085);
 }
 
-function flowers() {
-  message.textContent = "Цветочки для тебя! 🌸";
+// Хруст яблока и морковки
 
-  particles(["🌸", "🌷", "🌼", "🌺", "🦋"], 22);
+function crunch(apple=false) {
+    for(let bite=0;bite<4;bite++) {
+        const d = bite*.31;
 
-  animateHorse("dance", 1600);
+        noise(.11,.17,apple?2100:3200,d,"highpass");
 
-  playSound([659, 784, 880, 1047, 880]);
+        noise(.15,.12,850,d+.025,"bandpass",350);
+
+        for(let i=0;i<5;i++) {
+            const f = random(650,2400);
+
+            tone(f,f*.45,.028,.028,"triangle",
+                d+random(0,.09));
+        }
+
+        tone(180,95,.10,.042,"triangle",d+.07);
+    }
 }
 
-horse.onclick = pet;
+// Питьё воды
+
+function drinking() {
+    noise(1.35,.065,900,0,"bandpass",450);
+
+    for(let i=0;i<8;i++) {
+        const d = i*.17;
+        const f = random(220,390);
+
+        tone(f,f*1.9,.115,.065,"sine",d);
+        tone(f*.65,f*.43,.13,.035,"sine",d+.06);
+
+        noise(.09,.045,1400,d+.03);
+    }
+}
+
+// Щётка
+
+function brushing() {
+    for(let i=0;i<5;i++) {
+        noise(
+            .28,.09,
+            i%2 ? 2600 : 1300,
+            i*.26,
+            "bandpass",
+            i%2 ? 800 : 2800,
+            .55
+        );
+    }
+}
+
+// Мытьё и мыльные пузырьки
+
+function washing() {
+    noise(1.8,.14,1800,0,"bandpass",800,.4);
+
+    for(let i=0;i<18;i++) {
+        const f = random(280,1150);
+        const d = random(0,1.7);
+
+        tone(f,f*1.75,.085,.035,"sine",d);
+        noise(.07,.045,random(800,2200),d);
+    }
+}
+
+// Колокольчики
+
+function bell() {
+    const frequencies = [659.25,830.61,987.77,1318.51];
+
+    frequencies.forEach((f,i)=>{
+        tone(f,f,.52,.065,"sine",i*.105);
+        tone(f*2,f*2,.26,.015,"sine",i*.105);
+    });
+}
+
+// Щебет птиц
+
+function bird() {
+    if(!audioReady()) return;
+
+    const f = random(1400,2400);
+
+    for(let i=0;i<3;i++) {
+        const d = i*.12;
+
+        tone(f,f*1.38,.10,.022,"sine",d);
+
+        tone(f*1.38,f*.99,.075,.014,"sine",d+.075);
+    }
+}
+
+// Тихая фоновая мелодия
+
+const melody = [
+    523.25,659.25,783.99,659.25,
+    587.33,698.46,880,783.99,
+    659.25,783.99,1046.5,783.99,
+    587.33,659.25,523.25,0,
+    440,523.25,659.25,523.25,
+    392,493.88,587.33,493.88,
+    440,523.25,659.25,587.33,
+    523.25,392,523.25,0
+];
+
+let melodyIndex = 0;
+
+setInterval(()=>{
+    if(document.hidden || !musicEnabled || !audioReady()) return;
+
+    const f = melody[melodyIndex];
+
+    if(f) {
+        tone(f,f,.85,.045,"sine",0,musicBus);
+        tone(f*2,f*2,.32,.009,"sine",0,musicBus);
+
+        if(melodyIndex%4===0) {
+            tone(f/2,f/2,1.5,.032,"sine",0,musicBus);
+        }
+    }
+
+    melodyIndex = (melodyIndex+1)%melody.length;
+},440);
+
+// =============================================
+// СОЗДАНИЕ МИРА
+// =============================================
+
+const clouds = [];
+const trees = [];
+const flowers = [];
+const stones = [];
+
+for(let i=0;i<6;i++) {
+    const el = svgElement("use",{
+        href:"#cloud"
+    },$("clouds"));
+
+    clouds.push({
+        el,
+        x:i*245-80,
+        y:random(55,155),
+        scale:random(.48,1.15),
+        speed:random(4,10)
+    });
+}
+
+for(let i=0;i<9;i++) {
+    const el = svgElement("use",{
+        href:"#tree"
+    },$("trees"));
+
+    trees.push({
+        el,
+        x:i*155-80,
+        y:random(290,315),
+        scale:random(.52,.96)
+    });
+}
+
+const flowerColors = [
+    "#fffdf5",
+    "#ff92b6",
+    "#e9aaff",
+    "#fff197",
+    "#ffb584"
+];
+
+for(let i=0;i<76;i++) {
+    const near = i<40;
+
+    const el = svgElement("use",{
+        href:"#flower",
+        color:flowerColors[
+            Math.floor(Math.random()*flowerColors.length)
+        ]
+    },near ? $("flowers") : $("farFlowers"));
+
+    flowers.push({
+        el,
+        x:random(-30,1100),
+        y:near ? random(437,485) : random(314,344),
+        scale:near ? random(.6,1.1) : random(.35,.72),
+        factor:near ? 1.15 : .7
+    });
+}
+
+for(let i=0;i<42;i++) {
+    const el = svgElement("ellipse",{
+        rx:random(2,7),
+        ry:random(1,3),
+        fill:Math.random()>.5 ? "#d9ae70" : "#f5dcae",
+        opacity:.7
+    },$("stones"));
+
+    stones.push({
+        el,
+        x:random(-20,1080),
+        y:random(365,412)
+    });
+}
+
+// =============================================
+// СОСТОЯНИЕ ИГРЫ
+// =============================================
+
+let mode = "idle";
+let speed = 0;
+let phase = 0;
+let previousStep = -1;
+
+let horseX = 300;
+let horseY = 386;
+
+let jumpTime = -1;
+const jumpDuration = 1.26;
+const jumpHeight = 144;
+
+let jumpOffset = 0;
+let autoLift = 0;
+
+let obstacleX = 1160;
+let obstacleActive = false;
+let obstaclePassed = false;
+
+let lastInteraction = performance.now();
+let messageTimer = null;
+
+let action = "";
+let actionStart = 0;
+let actionDuration = 0;
+
+let blinkTime = 0;
+let nextBlink = random(2,5);
+
+const effects = [];
+
+function say(text,duration=3000) {
+    $("message").textContent = text;
+
+    clearTimeout(messageTimer);
+
+    messageTimer = setTimeout(()=>{
+        if(mode==="run") {
+            $("message").textContent = "Ура! Скачем по лугу! 🏇";
+        } else if(mode==="walk") {
+            $("message").textContent = "Как хорошо гулять! 🌼";
+        } else {
+            $("message").textContent = "Погладь меня! 💕";
+        }
+    },duration);
+}
+
+function interact() {
+    lastInteraction = performance.now();
+    initAudio();
+}
+
+// =============================================
+// ЧАСТИЦЫ И ВИЗУАЛЬНЫЕ ЭФФЕКТЫ
+// =============================================
+
+function particle(symbol,x,y,options={}) {
+    const el = svgElement("text",{
+        x:0,
+        y:0,
+        "text-anchor":"middle",
+        "font-size":options.size || random(20,35)
+    },$("effects"));
+
+    el.textContent = symbol;
+
+    effects.push({
+        el,
+        x,y,
+        vx:options.vx ?? random(-35,35),
+        vy:options.vy ?? random(-95,-45),
+        gravity:options.gravity ?? 0,
+        life:options.life ?? random(1,1.6),
+        age:-(options.delay || 0),
+        spin:random(-24,24)
+    });
+
+    el.setAttribute("opacity",0);
+}
+
+function burst(symbol,count=8,x=350,y=205) {
+    for(let i=0;i<count;i++) {
+        particle(
+            symbol,
+            x+random(-75,65),
+            y+random(-25,35),
+            {delay:i*.085}
+        );
+    }
+}
+
+function dust(x,y) {
+    for(let i=0;i<5;i++) {
+        const el = svgElement("ellipse",{
+            rx:random(5,13),
+            ry:random(3,8),
+            fill:"#f5dcab"
+        },$("effects"));
+
+        effects.push({
+            el,
+            x:x+random(-13,13),
+            y:y+random(-3,3),
+            vx:random(-100,-30),
+            vy:random(-40,-10),
+            gravity:10,
+            life:random(.24,.5),
+            age:0,
+            spin:0
+        });
+    }
+}
+
+function updateEffects(dt) {
+    for(let i=effects.length-1;i>=0;i--) {
+        const p = effects[i];
+
+        p.age += dt;
+
+        if(p.age<0) continue;
+
+        if(p.age>=p.life) {
+            p.el.remove();
+            effects.splice(i,1);
+            continue;
+        }
+
+        p.vy += p.gravity*dt;
+        p.x += p.vx*dt;
+        p.y += p.vy*dt;
+
+        const k = p.age/p.life;
+        const scale = .8+Math.sin(k*Math.PI)*.28;
+
+        p.el.setAttribute(
+            "transform",
+            `translate(${p.x} ${p.y}) rotate(${p.spin*p.age}) scale(${scale})`
+        );
+
+        p.el.setAttribute(
+            "opacity",
+            Math.min(1,(1-k)*2.2)
+        );
+    }
+}
+
+// =============================================
+// ДЕЙСТВИЯ ПО УХОДУ
+// =============================================
+
+function doAction(type) {
+    interact();
+
+    setMode("idle",false);
+
+    action = type;
+    actionStart = performance.now();
+    actionDuration = 1800;
+
+    switch(type) {
+
+        case "carrot":
+            stats.food += 22;
+            stats.happy += 7;
+
+            say("Хрум-хрум! Вкусная морковка! 🥕");
+
+            crunch(false);
+
+            for(let i=0;i<4;i++) {
+                particle("🥕",505,243,{
+                    vx:-14,
+                    vy:-19,
+                    delay:i*.30,
+                    life:.65,
+                    size:35
+                });
+            }
+
+            burst("💗",4,400,170);
+            break;
+
+        case "apple":
+            stats.food += 18;
+            stats.happy += 12;
+
+            say("Ммм! Я люблю яблочки! 🍎");
+
+            crunch(true);
+
+            for(let i=0;i<4;i++) {
+                particle("🍎",500,240,{
+                    vx:-12,
+                    vy:-21,
+                    delay:i*.30,
+                    life:.65,
+                    size:34
+                });
+            }
+
+            burst("❤️",5,400,165);
+            break;
+
+        case "drink":
+            stats.water += 35;
+            stats.happy += 5;
+
+            say("Буль-буль! Спасибо за водичку! 💧");
+
+            drinking();
+
+            particle("🪣",476,295,{
+                vx:0,vy:-3,life:1.8,size:58
+            });
+
+            for(let i=0;i<12;i++) {
+                particle("💧",random(448,500),265,{
+                    delay:i*.10,
+                    size:20,
+                    life:.8,
+                    vy:random(-40,-20)
+                });
+            }
+            break;
+
+        case "pet":
+            stats.happy += 14;
+
+            say("Как приятно! Погладь ещё! 💕");
+
+            snort();
+
+            burst("💕",9,365,175);
+
+            particle("🤚",388,174,{
+                vx:-25,vy:7,life:1.2,size:42
+            });
+            break;
+
+        case "brush":
+            stats.clean += 20;
+            stats.happy += 10;
+
+            say("Теперь у меня красивая грива! ✨");
+
+            brushing();
+
+            burst("✨",13,292,222);
+
+            for(let i=0;i<5;i++) {
+                particle("🪮",345,202,{
+                    vx:-85,
+                    vy:35,
+                    life:.43,
+                    delay:i*.25,
+                    size:43
+                });
+            }
+            break;
+
+        case "wash":
+            stats.clean = 100;
+            stats.happy += 12;
+
+            say("Ура! Я снова чистенькая! 🫧");
+
+            washing();
+
+            actionDuration = 2300;
+
+            for(let i=0;i<28;i++) {
+                particle(
+                    Math.random()>.5 ? "🫧" : "💧",
+                    random(195,447),
+                    random(160,290),
+                    {
+                        delay:random(0,1.45),
+                        size:random(17,38),
+                        life:random(.8,1.5)
+                    }
+                );
+            }
+
+            particle("🧽",300,217,{
+                vx:38,vy:15,life:1.5,size:52
+            });
+            break;
+
+        case "neigh":
+            stats.happy += 4;
+
+            say("И-и-и-го-го-го! 🐴",2800);
+
+            neigh();
+
+            actionDuration=2400;
+
+            burst("🎶",6,460,160);
+            break;
+
+        case "love":
+            stats.happy = 100;
+
+            say("Я тоже тебя очень люблю! 💖",3500);
+
+            bell();
+
+            snort();
+
+            burst("💖",18,327,204);
+            burst("✨",8,350,152);
+            break;
+    }
+
+    updateStats();
+    save();
+}
+
+document.querySelectorAll("[data-action]").forEach(button=>{
+    button.addEventListener("click",()=>{
+        doAction(button.dataset.action);
+    });
+});
+
+$("horse").addEventListener("click",e=>{
+    e.stopPropagation();
+    doAction("pet");
+});
+
+// =============================================
+// ДВИЖЕНИЕ И ПРЫЖКИ
+// =============================================
+
+function setMode(newMode,announce=true) {
+    if(announce) interact();
+
+    const previousMode = mode;
+
+    mode = newMode;
+
+    if(announce) action = "";
+
+    $("idleButton").classList.toggle("selected",mode==="idle");
+    $("walkButton").classList.toggle("selected",mode==="walk");
+    $("runButton").classList.toggle("selected",mode==="run");
+
+    if(mode!=="run") {
+        obstacleActive = false;
+        obstacleX = 1160;
+        obstaclePassed = false;
+        $("obstacle").setAttribute("visibility","hidden");
+    }
+
+    if(mode==="idle" && announce) {
+        say("Отдохнём на полянке! 🌿");
+
+        if(previousMode==="run") breathing();
+        else snort();
+    }
+
+    if(mode==="walk" && announce) {
+        say("Пойдём гулять! 🌼");
+    }
+
+    if(mode==="run") {
+        if(previousMode!=="run") {
+            obstacleX = 1160;
+            obstacleActive = true;
+            obstaclePassed = false;
+        }
+
+        if(announce) {
+            say("Давай поскачем! Вперёд! 🏇");
+            neigh(true);
+        }
+    }
+}
+
+function jump(automatic=false) {
+    if(!automatic) interact();
+
+    if(jumpTime>=0 || autoLift>8) return;
+
+    jumpTime=0;
+
+    jumpSound();
+
+    if(!automatic) {
+        say("Ух ты! Как высоко! ⭐",1700);
+
+        stats.happy += 2;
+        updateStats();
+    }
+
+    dust(horseX-65,horseY);
+}
+
+function updateJump(dt) {
+    let manualHeight=0;
+
+    if(jumpTime>=0) {
+        jumpTime += dt;
+
+        const progress = Math.min(1,jumpTime/jumpDuration);
+
+        manualHeight =
+            Math.sin(progress*Math.PI)*jumpHeight;
+
+        if(progress>=1) {
+            jumpTime=-1;
+
+            if(autoLift<12) {
+                landingSound();
+
+                dust(horseX+58,horseY);
+                dust(horseX-62,horseY);
+            }
+        }
+    }
+
+    let assistance=0;
+
+    if(mode==="run" && obstacleActive) {
+        const distance = obstacleX-horseX;
+
+        // Автоматическая страховка:
+        // даже если игрок нажал слишком рано,
+        // лошадка не врежется в препятствие.
+
+        if(distance<205 && distance>-205) {
+            const p = (205-distance)/410;
+
+            assistance =
+                150*Math.pow(Math.sin(Math.PI*p),.72);
+        }
+    }
+
+    const previousLift=autoLift;
+    autoLift=assistance;
+
+    if(previousLift>0 && autoLift===0 && jumpTime<0) {
+        landingSound();
+        dust(horseX+55,horseY);
+    }
+
+    jumpOffset=Math.max(manualHeight,autoLift);
+}
+
+function updateObstacle(dt) {
+    if(mode!=="run") return;
+
+    obstacleActive=true;
+
+    obstacleX-=speed*dt;
+
+    $("obstacle").setAttribute("visibility","visible");
+
+    $("obstacle").setAttribute(
+        "transform",
+        `translate(${obstacleX} 386)`
+    );
+
+    const distance = obstacleX-horseX;
+
+    if(distance<212 && distance>180 &&
+       jumpTime<0 && autoLift<8) {
+        jump(true);
+    }
+
+    if(distance<-125 && !obstaclePassed) {
+        obstaclePassed=true;
+
+        score++;
+
+        $("score").textContent=score;
+
+        stats.happy+=4;
+        updateStats();
+
+        say("Молодец! Получилось! ⭐",1700);
+
+        burst("⭐",7,320,130);
+
+        bell();
+        save();
+    }
+
+    if(obstacleX<-100) {
+        obstacleX=random(1120,1390);
+        obstaclePassed=false;
+    }
+}
+
+$("idleButton").onclick=()=>setMode("idle");
+$("walkButton").onclick=()=>setMode("walk");
+$("runButton").onclick=()=>setMode("run");
+$("jumpButton").onclick=()=>jump();
+
+$("scene").addEventListener("click",e=>{
+    if(e.target.closest("#horse")) return;
+
+    if(mode!=="idle") jump();
+});
+
+document.addEventListener("keydown",e=>{
+    if(e.target.tagName==="INPUT") return;
+    if(e.repeat) return;
+
+    if(e.code==="Space") {
+        e.preventDefault();
+        jump();
+    }
+
+    if(e.code==="ArrowRight") {
+        e.preventDefault();
+        setMode("run");
+    }
+
+    if(e.code==="ArrowLeft") {
+        e.preventDefault();
+        setMode("walk");
+    }
+
+    if(e.code==="ArrowDown") {
+        e.preventDefault();
+        setMode("idle");
+    }
+});
+
+// =============================================
+// АНИМАЦИЯ ЛОШАДКИ
+// =============================================
+
+function leg(
+    upperId,
+    lowerId,
+    x,
+    y,
+    angle,
+    bend
+) {
+    $(upperId).setAttribute(
+        "transform",
+        `translate(${x} ${y}) rotate(${angle})`
+    );
+
+    $(lowerId).setAttribute(
+        "transform",
+        `translate(0 49) rotate(${bend})`
+    );
+}
+
+function animateHorse(time,dt,now) {
+    const moving = speed>8;
+    const running = mode==="run";
+
+    if(action && now-actionStart>actionDuration) {
+        action="";
+    }
+
+    const actionProgress = action
+        ? clamp((now-actionStart)/actionDuration,0,1)
+        : 0;
+
+    const actionWave=Math.sin(actionProgress*Math.PI);
+
+    const movement = clamp(speed/105,0,1);
+
+    phase += dt*(running ? 10.2 : 6.5)*movement;
+
+    const cycle = Math.sin(phase);
+    const opposite = Math.sin(phase+Math.PI);
+
+    const legRange=(running ? 34 : 20)*movement;
+
+    let frontA=cycle*legRange;
+    let frontB=opposite*legRange;
+    let backA=opposite*legRange;
+    let backB=cycle*legRange;
+
+    let frontBendA=Math.max(0,-Math.cos(phase))*32*movement;
+    let frontBendB=Math.max(0,Math.cos(phase))*32*movement;
+    let backBendA=-Math.max(0,Math.cos(phase))*28*movement;
+    let backBendB=-Math.max(0,-Math.cos(phase))*28*movement;
+
+    const airborne=clamp(jumpOffset/85,0,1);
+
+    function mix(a,b,k) {
+        return a+(b-a)*k;
+    }
+
+    frontA=mix(frontA,-46,airborne);
+    frontB=mix(frontB,-34,airborne);
+
+    backA=mix(backA,38,airborne);
+    backB=mix(backB,28,airborne);
+
+    frontBendA=mix(frontBendA,90,airborne);
+    frontBendB=mix(frontBendB,74,airborne);
+
+    backBendA=mix(backBendA,-59,airborne);
+    backBendB=mix(backBendB,-43,airborne);
+
+    leg("backFar","backFarLower",-67,-116,backB,backBendB);
+    leg("frontFar","frontFarLower",57,-115,frontB,frontBendB);
+
+    leg("backNear","backNearLower",-65,-116,backA,backBendA);
+    leg("frontNear","frontNearLower",65,-115,frontA,frontBendA);
+
+    let bob = moving
+        ? -Math.abs(Math.sin(phase))*(running?10:5)*movement
+        : Math.sin(time*2.1)*1.7;
+
+    bob *= 1-airborne;
+
+    let bodyRotation = moving
+        ? Math.sin(phase*2)*1.7*movement
+        : Math.sin(time*1.6)*.55;
+
+    if(jumpOffset>5) {
+        const p=jumpTime>=0
+            ? clamp(jumpTime/jumpDuration,0,1)
+            : .5;
+
+        bodyRotation += -Math.cos(p*Math.PI)*9*airborne;
+    }
+
+    $("horse").setAttribute(
+        "transform",
+        `translate(${horseX} ${horseY-jumpOffset+bob})`
+    );
+
+    $("horseBody").setAttribute(
+        "transform",
+        `rotate(${bodyRotation} 0 -120)`
+    );
+
+    $("shadow").setAttribute(
+        "rx",
+        127-jumpOffset*.35
+    );
+
+    $("shadow").setAttribute(
+        "opacity",
+        .22-jumpOffset*.00085
+    );
+
+    // Хвост
+
+    let tailAngle =
+        Math.sin(time*2.7)*9+
+        Math.sin(time*5.2)*4;
+
+    if(moving) {
+        tailAngle+=22*movement+Math.sin(phase)*8;
+    }
+
+    if(action==="brush" || action==="pet") {
+        tailAngle+=Math.sin(time*9)*12;
+    }
+
+    $("tail").setAttribute(
+        "transform",
+        `rotate(${tailAngle})`
+    );
+
+    // Грива
+
+    const maneAngle =
+        Math.sin(time*3.5)*2+
+        (moving ? Math.sin(phase)*5-4 : 0);
+
+    $("maneGroup").setAttribute(
+        "transform",
+        `rotate(${maneAngle} 85 -225)`
+    );
+
+    $("forelock").setAttribute(
+        "transform",
+        `rotate(${Math.sin(time*4)*2+movement*4} 106 -243)`
+    );
+
+    // Шея
+
+    let neckAngle =
+        Math.sin(time*1.7)*1.6+
+        movement*Math.sin(phase)*3.3;
+
+    let headAngle=Math.sin(time*1.8)*1.5;
+
+    const isEating=action==="carrot" || action==="apple";
+    const drinkingNow=action==="drink";
+
+    if(isEating) {
+        neckAngle+=12*actionWave;
+        headAngle+=Math.sin(time*17)*2.7;
+    }
+
+    if(drinkingNow) {
+        neckAngle+=27*actionWave;
+        headAngle+=8*actionWave;
+    }
+
+    if(action==="pet" || action==="love") {
+        neckAngle+=7*actionWave;
+        headAngle+=5*actionWave;
+    }
+
+    if(action==="wash") {
+        headAngle+=Math.sin(time*15)*2;
+    }
+
+    const neighing=now<neighUntil;
+
+    if(neighing) {
+        neckAngle-=10;
+        headAngle-=5+Math.sin(time*16)*2;
+    }
+
+    neckAngle-=airborne*5;
+
+    $("neckGroup").setAttribute(
+        "transform",
+        `rotate(${neckAngle} 60 -145)`
+    );
+
+    $("head").setAttribute(
+        "transform",
+        `rotate(${headAngle} 95 -205)`
+    );
+
+    // Ушки
+
+    const earAngle =
+        Math.sin(time*2.4)*3+
+        Math.pow(Math.max(0,Math.sin(time*1.8)),12)*14;
+
+    $("ear").setAttribute(
+        "transform",
+        `rotate(${earAngle} 90 -240)`
+    );
+
+    // Моргание
+
+    nextBlink-=dt;
+
+    if(nextBlink<0) {
+        blinkTime=.17;
+        nextBlink=random(2.4,5.8);
+    }
+
+    blinkTime-=dt;
+
+    const eyesClosed =
+        blinkTime>0 ||
+        ((action==="pet" || action==="love")
+         && actionProgress>.18
+         && actionProgress<.82);
+
+    $("eye").setAttribute(
+        "visibility",eyesClosed?"hidden":"visible"
+    );
+
+    $("closedEye").setAttribute(
+        "visibility",eyesClosed?"visible":"hidden"
+    );
+
+    // Ноздри и рот
+
+    $("nostril").setAttribute(
+        "ry",
+        5+Math.sin(time*(running?8:3))*.7+
+        (neighing?1.7:0)
+    );
+
+    $("openMouth").setAttribute(
+        "visibility",
+        neighing?"visible":"hidden"
+    );
+
+    $("mouth").setAttribute(
+        "visibility",
+        neighing?"hidden":"visible"
+    );
+
+    if(neighing) {
+        $("openMouth").setAttribute(
+            "ry",5+Math.abs(Math.sin(time*19))*5
+        );
+    }
+
+    const chew=isEating
+        ? Math.sin(time*22)*3
+        : drinkingNow ? Math.sin(time*13)*1.5 : 0;
+
+    $("muzzleGroup").setAttribute(
+        "transform",
+        `translate(0 ${chew})`
+    );
+
+    // Звук копыт в такт движению
+
+    if(moving && jumpOffset<6) {
+        const step=Math.floor(phase/Math.PI);
+
+        if(step!==previousStep) {
+            previousStep=step;
+
+            hoof(running ? 1 : .68);
+
+            if(running) {
+                dust(horseX-65,horseY-2);
+
+                setTimeout(()=>{
+                    if(mode==="run" && jumpOffset<6) {
+                        hoof(.62);
+                    }
+                },88);
+            }
+        }
+    }
+}
+
+// =============================================
+// ДВИЖУЩИЙСЯ ПЕЙЗАЖ
+// =============================================
+
+function animateWorld(dt) {
+    for(const c of clouds) {
+        c.x-=(c.speed+speed*.052)*dt;
+
+        if(c.x<-115) {
+            c.x=1320;
+            c.y=random(55,145);
+        }
+
+        c.el.setAttribute(
+            "transform",
+            `translate(${c.x} ${c.y}) scale(${c.scale})`
+        );
+    }
+
+    for(const tree of trees) {
+        tree.x-=speed*.36*dt;
+
+        if(tree.x<-110) {
+            tree.x+=1395;
+            tree.scale=random(.5,.95);
+        }
+
+        tree.el.setAttribute(
+            "transform",
+            `translate(${tree.x} ${tree.y}) scale(${tree.scale})`
+        );
+    }
+
+    for(const flower of flowers) {
+        flower.x-=speed*flower.factor*dt;
+
+        if(flower.x<-30) flower.x+=1130;
+
+        flower.el.setAttribute(
+            "transform",
+            `translate(${flower.x} ${flower.y}) scale(${flower.scale})`
+        );
+    }
+
+    for(const stone of stones) {
+        stone.x-=speed*dt;
+
+        if(stone.x<-20) stone.x+=1100;
+
+        stone.el.setAttribute("cx",stone.x);
+        stone.el.setAttribute("cy",stone.y);
+    }
+}
+
+// =============================================
+// ЖИВОЕ ПОВЕДЕНИЕ ЛОШАДКИ
+// =============================================
+
+setInterval(()=>{
+    if(document.hidden) return;
+
+    if(mode==="run") {
+        stats.food-=.65;
+        stats.water-=.9;
+        stats.clean-=.4;
+    } else if(mode==="walk") {
+        stats.food-=.25;
+        stats.water-=.35;
+        stats.clean-=.15;
+    } else {
+        stats.food-=.08;
+        stats.water-=.1;
+    }
+
+    if(stats.food<25 || stats.water<25) {
+        stats.happy-=.15;
+    }
+
+    // Проигрыша нет даже при пустых шкалах.
+
+    updateStats();
+    save();
+},6000);
+
+setInterval(()=>{
+    if(document.hidden || !greeted) return;
+
+    if(Math.random()<.65) bird();
+},7300);
+
+setInterval(()=>{
+    if(document.hidden || !greeted) return;
+
+    if(mode!=="idle" || action) return;
+
+    const idleSeconds =
+        (performance.now()-lastInteraction)/1000;
+
+    if(idleSeconds<12) return;
+
+    if(stats.water<30) {
+        say("Можно мне водички? 💧");
+        snort();
+    } else if(stats.food<30) {
+        say("Хочется морковки! 🥕");
+        snort();
+    } else if(stats.clean<40) {
+        say("Давай почистим мою гриву! 🪮");
+    } else {
+        const r=Math.random();
+
+        if(r<.23) {
+            neigh(true);
+            say("И-го-го! Я здесь! 🐴");
+        } else if(r<.58) {
+            snort();
+            say("Погладь меня за ушком! 💗");
+        } else if(r<.82) {
+            breathing();
+        } else {
+            say("А давай погуляем? 🌼");
+        }
+    }
+},18000);
+
+// =============================================
+// ГЛАВНЫЙ ЦИКЛ
+// =============================================
+
+let previousTime=performance.now();
+
+function frame(now) {
+    const dt=Math.min(.045,(now-previousTime)/1000);
+
+    previousTime=now;
+
+    const time=now/1000;
+
+    const targetSpeed =
+        mode==="run" ? 305 :
+        mode==="walk" ? 105 : 0;
+
+    speed+=(targetSpeed-speed)*Math.min(1,dt*5);
+
+    if(Math.abs(speed-targetSpeed)<.6) {
+        speed=targetSpeed;
+    }
+
+    animateWorld(dt);
+
+    updateObstacle(dt);
+    updateJump(dt);
+
+    animateHorse(time,dt,now);
+
+    updateEffects(dt);
+
+    requestAnimationFrame(frame);
+}
+
+document.addEventListener("visibilitychange",()=>{
+    if(document.hidden) {
+        save();
+
+        if(audio && audio.state==="running") {
+            audio.suspend().catch(()=>{});
+        }
+    } else {
+        previousTime=performance.now();
+
+        if(audio && audio.state==="suspended") {
+            audio.resume().catch(()=>{});
+        }
+    }
+});
+
+window.addEventListener("pagehide",save);
+
+requestAnimationFrame(frame);
 </script>
 
 </body>
