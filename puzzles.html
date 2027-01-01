@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сказочное королевство</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    #a9dcff,
+    #e4d5ff,
+    #ffd5eb
+  );
+  overflow-x: hidden;
+}
+
+header {
+  padding: 20px 10px 10px;
+}
+
+.castle {
+  font-size: 90px;
+  animation: float 4s ease-in-out infinite;
+}
+
+h1 {
+  color: #8549b5;
+  font-size: 28px;
+  margin: 8px 0;
+  text-shadow: 2px 2px white;
+}
+
+.subtitle {
+  color: #925da9;
+  font-size: 20px;
+  margin: 10px;
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 18px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 165px;
+  border-radius: 30px;
+  border: 5px solid white;
+  text-decoration: none;
+  box-shadow: 0 8px 0 #00000015;
+  transition: transform 0.15s;
+  touch-action: manipulation;
+}
+
+.card:active {
+  transform: scale(0.92);
+}
+
+.icon {
+  font-size: 75px;
+  margin-bottom: 10px;
+}
+
+.name {
+  font-size: 20px;
+  font-weight: bold;
+  color: #724492;
+}
+
+.dog {
+  background: linear-gradient(#fff0ba, #ffd69a);
+}
+
+.horse {
+  background: linear-gradient(#ffe0f2, #ffaad7);
+}
+
+.balloons {
+  background: linear-gradient(#d5f5ff, #8edaff);
+}
+
+.puzzles {
+  background: linear-gradient(#e9d6ff, #c9abff);
+}
+
+.soon {
+  background: #ffffff75;
+  border-style: dashed;
+  opacity: 0.75;
+}
+
+.soon .icon {
+  font-size: 60px;
+}
+
+.soon .name {
+  font-size: 18px;
+}
+
+footer {
+  font-size: 35px;
+  padding: 15px 0 30px;
+}
+
+.star {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  animation: sparkle 3s infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 360px) {
+  .games {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .card {
+    min-height: 145px;
+  }
+
+  .icon {
+    font-size: 60px;
+  }
+
+  .name {
+    font-size: 17px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="castle">🏰</div>
+  <h1>Сказочное королевство</h1>
+  <div class="subtitle">✨ Выбирай игру ✨</div>
+</header>
+
+<main class="games">
+
+  <a class="card dog" href="bublik.html">
+    <div class="icon">🐶</div>
+    <div class="name">Бублик</div>
+  </a>
+
+  <a class="card horse" href="horse.html">
+    <div class="icon">🐴</div>
+    <div class="name">Лошадка</div>
+  </a>
+
+  <a class="card balloons" href="balloons.html">
+    <div class="icon">🎈</div>
+    <div class="name">Шарики</div>
+  </a>
+
+  <a class="card puzzles" href="puzzles.html">
+    <div class="icon">🧩</div>
+    <div class="name">Пазлы</div>
+  </a>
+
+  <div class="card soon">
+    <div class="icon">👑</div>
+    <div class="name">Скоро</div>
+  </div>
+
+  <div class="card soon">
+    <div class="icon">🎨</div>
+    <div class="name">Скоро</div>
+  </div>
+
+</main>
+
+<footer>🌸 🦋 💖 🦋 🌸</footer>
+
+<script>
+for (let i = 0; i < 18; i++) {
+  const star = document.createElement("div");
+
+  star.className = "star";
+  star.textContent = "✨";
+  star.setAttribute("aria-hidden", "true");
+
+  star.style.left = Math.random() * 95 + "%";
+  star.style.top = Math.random() * 95 + "%";
+  star.style.fontSize = 12 + Math.random() * 18 + "px";
+  star.style.animationDelay = Math.random() * 3 + "s";
+
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
