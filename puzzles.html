@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Волшебные пазлы 🧩</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(160deg, #b6e4ff, #ffe0f2, #e3d2ff);
+  color: #8955b3;
+  overflow-x: hidden;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-family: inherit;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  max-width: 650px;
+  margin: auto;
+}
+
+.round {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: white;
+  font-size: 29px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #d7b8ec;
+}
+
+h1 {
+  font-size: clamp(20px, 5vw, 30px);
+  margin: 0;
+  text-shadow: 0 2px white;
+}
+
+.levels {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px auto 18px;
+}
+
+.level {
+  background: white;
+  color: #9460bf;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 12px 22px;
+  box-shadow: 0 5px 0 #d1b4e9;
+}
+
+.level.active {
+  background: #ff91c9;
+  color: white;
+  box-shadow: 0 5px 0 #e675b0;
+}
+
+.pictures {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 8px 14px 14px;
+  max-width: 600px;
+  margin: auto;
+  scrollbar-width: none;
+}
+
+.pictures::-webkit-scrollbar {
+  display: none;
+}
+
+.picture {
+  flex: 0 0 69px;
+  width: 69px;
+  height: 69px;
+  font-size: 39px;
+  background: white;
+  border-radius: 20px;
+  border: 4px solid transparent;
+  box-shadow: 0 4px 0 #d7b7eb;
+}
+
+.picture.active {
+  border-color: #ff79b8;
+  background: #fff0f8;
+}
+
+#message {
+  font-size: 20px;
+  font-weight: bold;
+  min-height: 28px;
+  margin: 8px 0 12px;
+}
+
+.board-frame {
+  position: relative;
+  width: min(92vw, 460px, 55dvh);
+  aspect-ratio: 1;
+  margin: auto;
+  padding: 7px;
+  background: white;
+  border-radius: 26px;
+  box-shadow: 0 8px 0 #d3b3eb,
+              0 14px 28px #8955b325;
+}
+
+#board {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  gap: 3px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+}
+
+.piece {
+  padding: 0;
+  position: relative;
+  background-repeat: no-repeat;
+  border-radius: 7px;
+  transition: transform .18s, filter .18s;
+  min-width: 0;
+  min-height: 0;
+}
+
+.piece.selected {
+  transform: scale(.88);
+  box-shadow: inset 0 0 0 5px #fff;
+  outline: 4px solid #ff69b4;
+  outline-offset: -4px;
+  z-index: 2;
+  filter: brightness(1.1);
+}
+
+.piece.correct {
+  animation: correct .45s ease;
+}
+
+@keyframes correct {
+  50% {
+    transform: scale(.87);
+    filter: brightness(1.3);
+  }
+}
+
+#board.finished {
+  gap: 0;
+}
+
+#board.finished .piece {
+  border-radius: 0;
+}
+
+#preview {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  border-radius: 20px;
+  display: none;
+  z-index: 5;
+  pointer-events: none;
+}
+
+#preview.show {
+  display: block;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto 15px;
+  padding: 0 10px;
+}
+
+.action {
+  width: 100px;
+  min-height: 82px;
+  border-radius: 23px;
+  background: white;
+  color: #9157b8;
+  font-size: 35px;
+  box-shadow: 0 5px 0 #d4b5eb;
+  padding: 9px 4px;
+}
+
+.action span {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.action:nth-child(2) {
+  background: #fff0f7;
+}
+
+.action:nth-child(3) {
+  background: #eaf8ff;
+}
+
+button:active,
+.round:active {
+  transform: scale(.92);
+}
+
+#stars {
+  font-size: 32px;
+  min-height: 45px;
+  padding-bottom: 15px;
+}
+
+.confetti {
+  position: fixed;
+  top: -55px;
+  z-index: 100;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(115vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 80;
+  font-size: 34px;
+  animation: sparkle .9s forwards;
+}
+
+@keyframes sparkle {
+  0% {
+    transform: translate(-50%, -50%) scale(.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -140%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 350px) {
+  .level {
+    padding: 10px 16px;
+  }
+
+  .action {
+    width: 88px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <a href="index.html" class="round" aria-label="Домой">🏠</a>
+  <h1>Волшебные пазлы</h1>
+  <button class="round" id="sound" aria-label="Звук">🔊</button>
+</div>
+
+<div class="levels">
+  <button class="level active" data-size="2">2×2</button>
+  <button class="level" data-size="3">3×3</button>
+  <button class="level" data-size="4">4×4</button>
+</div>
+
+<div class="pictures" id="pictures"></div>
+
+<div id="message" aria-live="polite">
+  Собери картинку! 💕
+</div>
+
+<div class="board-frame">
+  <div id="board"></div>
+  <img id="preview" alt="Готовая картинка">
+</div>
+
+<div class="actions">
+
+  <button class="action" onclick="showPreview()">
+    👀
+    <span>Посмотреть</span>
+  </button>
+
+  <button class="action" onclick="helpMe()">
+    🪄
+    <span>Помоги</span>
+  </button>
+
+  <button class="action" onclick="nextPicture()">
+    ➡️
+    <span>Дальше</span>
+  </button>
+
+</div>
+
+<div id="stars">🌸 💖 🌸</div>
+
+<script>
+const themes = [
+  {
+    icon: "🐶",
+    bg1: "#9bdcff",
+    bg2: "#fff0bc",
+    decor: ["🦋", "☀️", "🌷", "🌼"]
+  },
+  {
+    icon: "🐴",
+    bg1: "#b8e7ff",
+    bg2: "#b9ef9e",
+    decor: ["☁️", "🌈", "🌸", "🌻"]
+  },
+  {
+    icon: "👸",
+    bg1: "#e3c4ff",
+    bg2: "#ffbadb",
+    decor: ["⭐", "👑", "🌷", "💎"]
+  },
+  {
+    icon: "🏰",
+    bg1: "#a7ddff",
+    bg2: "#ffd4ed",
+    decor: ["☁️", "☀️", "🌳", "🌸"]
+  },
+  {
+    icon: "🦄",
+    bg1: "#c6c0ff",
+    bg2: "#ffd0ed",
+    decor: ["🌈", "⭐", "💖", "✨"]
+  },
+  {
+    icon: "🐱",
+    bg1: "#ffdaeb",
+    bg2: "#fff1c0",
+    decor: ["🦋", "☀️", "🧶", "🌷"]
+  },
+  {
+    icon: "🐰",
+    bg1: "#bceaff",
+    bg2: "#c8f5be",
+    decor: ["☁️", "🌞", "🥕", "🌼"]
+  },
+  {
+    icon: "🧸",
+    bg1: "#ffe4ae",
+    bg2: "#ffbdda",
+    decor: ["🎈", "💕", "🎁", "⭐"]
+  },
+  {
+    icon: "🦋",
+    bg1: "#ccefff",
+    bg2: "#ffc9ea",
+    decor: ["🌸", "🌞", "🌷", "🌻"]
+  },
+  {
+    icon: "🐣",
+    bg1: "#aee7ff",
+    bg2: "#fff4ae",
+    decor: ["☀️", "☁️", "🌱", "🌼"]
+  },
+  {
+    icon: "🐼",
+    bg1: "#b8f1dc",
+    bg2: "#e3f9b4",
+    decor: ["☁️", "🌞", "🎋", "🌿"]
+  },
+  {
+    icon: "🎠",
+    bg1: "#b8dfff",
+    bg2: "#ffb8df",
+    decor: ["🎈", "⭐", "🎀", "💖"]
+  }
+];
+
+const board = document.getElementById("board");
+const pictures = document.getElementById("pictures");
+const message = document.getElementById("message");
+const preview = document.getElementById("preview");
+const stars = document.getElementById("stars");
+const soundButton = document.getElementById("sound");
+
+let size = 2;
+let currentTheme = 0;
+let order = [];
+let selected = null;
+let imageURL = "";
+let finished = false;
+let soundEnabled = true;
+let audioContext;
+let previewTimeout;
+let wins = 0;
+
+function playSound(notes) {
+  if (!soundEnabled) return;
+
+  try {
+    if (!audioContext) {
+      const Audio = window.AudioContext ||
+                    window.webkitAudioContext;
+
+      if (!Audio) return;
+      audioContext = new Audio();
+    }
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    notes.forEach((frequency, i) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = frequency;
+
+      const start = audioContext.currentTime + i * .13;
+
+      gain.gain.setValueAtTime(.001, start);
+      gain.gain.exponentialRampToValueAtTime(.07, start + .025);
+      gain.gain.exponentialRampToValueAtTime(.001, start + .3);
+
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+
+      oscillator.start(start);
+      oscillator.stop(start + .32);
+    });
+  } catch (error) {}
+}
+
+soundButton.onclick = () => {
+  soundEnabled = !soundEnabled;
+  soundButton.textContent = soundEnabled ? "🔊" : "🔇";
+
+  if (soundEnabled) playSound([523, 659]);
+};
+
+function createImage(theme) {
+  const canvas = document.createElement("canvas");
+
+  canvas.width = 900;
+  canvas.height = 900;
+
+  const ctx = canvas.getContext("2d");
+
+  const gradient = ctx.createLinearGradient(0, 0, 200, 900);
+
+  gradient.addColorStop(0, theme.bg1);
+  gradient.addColorStop(1, theme.bg2);
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 900, 900);
+
+  function circle(x, y, r, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  circle(100, 90, 170, "#ffffff35");
+  circle(800, 130, 220, "#ffffff30");
+  circle(810, 810, 250, "#ffffff25");
+  circle(120, 800, 200, "#ffffff30");
+
+  for (let i = 0; i < 35; i++) {
+    const x = (i * 137 + 48) % 900;
+    const y = (i * 211 + 61) % 900;
+
+    circle(
+      x,
+      y,
+      5 + i % 12,
+      "#ffffff65"
+    );
+  }
+
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+
+  function emoji(text, x, y, fontSize) {
+    ctx.font = fontSize +
+      'px "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+
+    ctx.fillStyle = "#333333";
+    ctx.fillText(text, x, y);
+  }
+
+  emoji(theme.decor[0], 135, 135, 150);
+  emoji(theme.decor[1], 760, 130, 145);
+  emoji(theme.decor[2], 125, 770, 155);
+  emoji(theme.decor[3], 770, 770, 150);
+
+  ctx.save();
+
+  ctx.shadowColor = "#70478540";
+  ctx.shadowBlur = 20;
+  ctx.shadowOffsetY = 20;
+
+  emoji(theme.icon, 450, 470, 555);
+
+  ctx.restore();
+
+  emoji("✨", 120, 420, 80);
+  emoji("💖", 790, 480, 75);
+  emoji("⭐", 465, 110, 70);
+  emoji("🌸", 450, 805, 80);
+
+  return canvas.toDataURL("image/png");
+}
+
+function renderPictures() {
+  pictures.innerHTML = "";
+
+  themes.forEach((theme, index) => {
+    const button = document.createElement("button");
+
+    button.className =
+      "picture" + (index === currentTheme ? " active" : "");
+
+    button.textContent = theme.icon;
+
+    button.setAttribute(
+      "aria-label",
+      "Картинка " + (index + 1)
+    );
+
+    button.onclick = () => {
+      currentTheme = index;
+
+      playSound([523, 659]);
+
+      startGame();
+
+      pictures.children[index].scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center"
+      });
+    };
+
+    pictures.appendChild(button);
+  });
+}
+
+document.querySelectorAll(".level").forEach(button => {
+  button.onclick = () => {
+    size = Number(button.dataset.size);
+
+    document.querySelectorAll(".level").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    playSound([440, 659]);
+
+    startGame();
+  };
+});
+
+function shuffle() {
+  const count = size * size;
+
+  order = Array.from(
+    {length: count},
+    (_, index) => index
+  );
+
+  if (size === 2) {
+    const first = Math.floor(Math.random() * 4);
+
+    let second;
+
+    do {
+      second = Math.floor(Math.random() * 4);
+    } while (first === second);
+
+    [order[first], order[second]] =
+      [order[second], order[first]];
+
+    return;
+  }
+
+  do {
+    for (let i = count - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [order[i], order[j]] =
+        [order[j], order[i]];
+    }
+  } while (order.every((value, index) => value === index));
+}
+
+function startGame() {
+  clearTimeout(previewTimeout);
+
+  preview.classList.remove("show");
+
+  selected = null;
+  finished = false;
+
+  board.classList.remove("finished");
+
+  board.style.gridTemplateColumns =
+    `repeat(${size}, 1fr)`;
+
+  board.style.gridTemplateRows =
+    `repeat(${size}, 1fr)`;
+
+  message.textContent = "Собери картинку! 💕";
+
+  imageURL = createImage(themes[currentTheme]);
+
+  preview.src = imageURL;
+
+  shuffle();
+  renderPictures();
+  renderBoard();
+  updateStars();
+
+  showPreview(false);
+}
+
+function renderBoard() {
+  board.innerHTML = "";
+
+  order.forEach((pieceIndex, position) => {
+    const piece = document.createElement("button");
+
+    piece.className = "piece";
+
+    const column = pieceIndex % size;
+    const row = Math.floor(pieceIndex / size);
+
+    piece.style.backgroundImage = `url("${imageURL}")`;
+
+    piece.style.backgroundSize =
+      `${size * 100}% ${size * 100}%`;
+
+    piece.style.backgroundPosition =
+      `${column * 100 / (size - 1)}% ` +
+      `${row * 100 / (size - 1)}%`;
+
+    piece.setAttribute(
+      "aria-label",
+      "Пазл " + (position + 1)
+    );
+
+    if (selected === position) {
+      piece.classList.add("selected");
+    }
+
+    piece.onclick = () => choosePiece(position);
+
+    board.appendChild(piece);
+  });
+}
+
+function choosePiece(position) {
+  if (finished) {
+    nextPicture();
+    return;
+  }
+
+  if (preview.classList.contains("show")) {
+    clearTimeout(previewTimeout);
+    preview.classList.remove("show");
+    return;
+  }
+
+  if (selected === null) {
+    selected = position;
+
+    board.children[position].classList.add("selected");
+
+    message.textContent = "Нажми на другой кусочек! ✨";
+
+    playSound([523]);
+
+    return;
+  }
+
+  if (selected === position) {
+    selected = null;
+
+    board.children[position].classList.remove("selected");
+
+    message.textContent = "Собери картинку! 💕";
+
+    return;
+  }
+
+  swapPieces(selected, position);
+}
+
+function swapPieces(first, second) {
+  [order[first], order[second]] =
+    [order[second], order[first]];
+
+  selected = null;
+
+  renderBoard();
+
+  let good = false;
+
+  [first, second].forEach(position => {
+    if (order[position] === position) {
+      good = true;
+
+      const element = board.children[position];
+
+      element.classList.add("correct");
+
+      sparkle(element);
+    }
+  });
+
+  if (order.every((value, index) => value === index)) {
+    victory();
+    return;
+  }
+
+  if (good) {
+    message.textContent = "Умничка! 💖";
+    playSound([523, 659, 784]);
+  } else {
+    message.textContent = "Давай ещё! 🌸";
+    playSound([440, 523]);
+  }
+}
+
+function helpMe() {
+  if (finished) {
+    nextPicture();
+    return;
+  }
+
+  clearTimeout(previewTimeout);
+
+  preview.classList.remove("show");
+
+  const wrongPosition = order.findIndex(
+    (value, index) => value !== index
+  );
+
+  if (wrongPosition === -1) return;
+
+  const correctPiece = order.indexOf(wrongPosition);
+
+  swapPieces(wrongPosition, correctPiece);
+}
+
+function showPreview(withSound = true) {
+  if (finished) return;
+
+  clearTimeout(previewTimeout);
+
+  selected = null;
+
+  document.querySelectorAll(".piece").forEach(piece => {
+    piece.classList.remove("selected");
+  });
+
+  preview.classList.add("show");
+
+  message.textContent = "Вот такая картинка! 💕";
+
+  if (withSound) {
+    playSound([659, 784]);
+  }
+
+  previewTimeout = setTimeout(() => {
+    preview.classList.remove("show");
+
+    if (!finished) {
+      message.textContent = "Собери картинку! 💕";
+    }
+  }, 2200);
+}
+
+function nextPicture() {
+  currentTheme = (currentTheme + 1) % themes.length;
+
+  playSound([523, 659, 784]);
+
+  startGame();
+
+  pictures.children[currentTheme].scrollIntoView({
+    behavior: "smooth",
+    block: "nearest",
+    inline: "center"
+  });
+}
+
+function sparkle(element) {
+  const rect = element.getBoundingClientRect();
+
+  const item = document.createElement("div");
+
+  item.className = "spark";
+  item.textContent = "✨";
+
+  item.style.left =
+    rect.left + rect.width / 2 + "px";
+
+  item.style.top =
+    rect.top + rect.height / 2 + "px";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => item.remove(), 950);
+}
+
+function victory() {
+  finished = true;
+
+  board.classList.add("finished");
+
+  message.textContent = "Молодец! У тебя получилось! 🎉";
+
+  wins++;
+
+  updateStars();
+
+  playSound([
+    523, 659, 784, 1047,
+    784, 1047, 1319
+  ]);
+
+  celebrate();
+}
+
+function updateStars() {
+  if (wins === 0) {
+    stars.textContent = "🌸 💖 🌸";
+  } else if (wins <= 5) {
+    stars.textContent = "⭐".repeat(wins);
+  } else {
+    stars.textContent = "🏆 " + wins + " ⭐";
+  }
+}
+
+function celebrate() {
+  const symbols = [
+    "⭐", "💖", "🌸", "🎉",
+    "✨", "🦋", "💕", "🌈"
+  ];
+
+  for (let i = 0; i < 36; i++) {
+    const item = document.createElement("div");
+
+    item.className = "confetti";
+
+    item.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 93 + "vw";
+
+    item.style.fontSize =
+      22 + Math.random() * 25 + "px";
+
+    item.style.animationDuration =
+      2 + Math.random() * 2 + "s";
+
+    item.style.animationDelay =
+      Math.random() * 1.2 + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 5500);
+  }
+}
+
+startGame();
+</script>
+
+</body>
+</html>
